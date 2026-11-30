@@ -7,10 +7,35 @@
       "Bash(vercel deploy --target production *)",
       "Bash(vercel promote *)",
       "Bash(vercel rollback *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(*vercel*--prod*)",
+      "Bash(*vercel*--target?production*)",
+      "Bash(*vercel* promote*)",
+      "Bash(*vercel* rollback*)",
+      "Bash(*vercel* redeploy*)",
+      "Bash(*vercel* remove*)",
+      "Bash(*vercel* alias *)",
+      "Bash(*vercel* domains*)",
+      "Bash(*vercel* env rm*)",
+      "Bash(vc *)",
+      "Bash(git * push*)",
+      "PowerShell(*vercel*--prod*)",
+      "PowerShell(*vercel*--target?production*)",
+      "PowerShell(*vercel* promote*)",
+      "PowerShell(*vercel* rollback*)",
+      "PowerShell(*vercel* redeploy*)",
+      "PowerShell(*vercel* remove*)",
+      "PowerShell(*vercel* alias *)",
+      "PowerShell(*vercel* domains*)",
+      "PowerShell(*vercel* env rm*)",
+      "PowerShell(vc *)",
+      "PowerShell(git push*)",
+      "PowerShell(git * push*)",
+      "mcp__terminal__run_in_terminal"
     ],
     "deny": [
-      "Read(./.env*)"
+      "Read(./.env*)",
+      "Read(./**/.env*)"
     ]
   }
 }
