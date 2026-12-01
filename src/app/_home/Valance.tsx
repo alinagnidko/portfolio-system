@@ -12,7 +12,7 @@ export function Valance() {
 
   return (
     <div
-      className="relative z-10 h-valance data-no-gl:border-b-4 data-no-gl:border-accent data-no-gl:bg-curtain max-nav:h-valance-narrow"
+      className="relative z-20 h-valance data-no-gl:border-b-4 data-no-gl:border-accent data-no-gl:bg-curtain max-nav:h-valance-narrow"
       ref={boxRef}
       aria-hidden="true"
     >
