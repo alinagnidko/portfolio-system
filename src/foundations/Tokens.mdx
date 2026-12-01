@@ -1,0 +1,105 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі значення беруться з блоку `@theme` у файлі `src/app/globals.css`. Ця сторінка лише показує їх.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="Фон сторінки" colors={{ canvas: "var(--color-canvas)" }} />
+  <ColorItem title="surface" subtitle="Картки й поля" colors={{ surface: "var(--color-surface)" }} />
+  <ColorItem title="line" subtitle="Тільки декоративні лінії й рамки карток" colors={{ line: "var(--color-line)" }} />
+  <ColorItem title="accent" subtitle="Кнопки, мітки, рамки; accent-hover для наведення" colors={{ accent: "var(--color-accent)", "accent-hover": "var(--color-accent-hover)" }} />
+  <ColorItem title="ink" subtitle="Основний текст" colors={{ ink: "var(--color-ink)" }} />
+  <ColorItem title="ink-muted" subtitle="Приглушений текст, межі полів" colors={{ "ink-muted": "var(--color-ink-muted)" }} />
+  <ColorItem title="danger" subtitle="Текст помилки й межа поля з помилкою" colors={{ danger: "var(--color-danger)" }} />
+  <ColorItem title="success" subtitle="Крапка статусу «Open to full-time roles»" colors={{ success: "var(--color-success)" }} />
+  <ColorItem title="curtain" subtitle="Занавіс: світла й темна смуги" colors={{ curtain: "var(--color-curtain)", "curtain-shade": "var(--color-curtain-shade)" }} />
+</ColorPalette>
+
+## Шкала тексту
+
+Від найменшого до найбільшого: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`. Розмір `text-display` плавно змінюється з шириною екрана.
+
+<div className="text-canvas">
+  <Typeset
+    fontSizes={["var(--text-caption)", "var(--text-body)", "var(--text-lead)", "var(--text-heading)", "var(--text-display)"]}
+    fontWeight={400}
+    fontFamily="var(--font-manrope)"
+    sampleText="Portfolio · Портфоліо"
+  />
+</div>
+
+## Шрифти й стилі
+
+<div className="sb-unstyled flex flex-col gap-4 bg-canvas p-6 text-ink">
+  <div className="font-serif text-display">Alina Hnidko · Аліна</div>
+  <div className="font-display text-heading uppercase tracking-label">font-display · Афіша</div>
+  <div className="font-sans text-lead">font-sans, text-lead · Основний текст сайту</div>
+  <div className="font-sans text-body">font-sans, text-body · Звичайний абзац</div>
+  <div className="font-mono text-body text-ink-muted">font-mono, text-body · Роль і статус</div>
+  <div className="font-mono text-caption uppercase tracking-label text-accent">text-caption + tracking-label · Мітка</div>
+</div>
+
+## Радіуси
+
+<div className="sb-unstyled grid grid-cols-3 gap-4 bg-canvas p-6 font-mono text-caption text-ink">
+  <div className="rounded-control border border-ink-muted bg-surface p-6">rounded-control · кнопки, поля</div>
+  <div className="rounded-frame border border-ink-muted bg-surface p-6">rounded-frame · внутрішня рамка</div>
+  <div className="rounded-card border border-line bg-surface p-6">rounded-card · картки (прямі кути)</div>
+</div>
+
+## Жирність
+
+<div className="sb-unstyled flex flex-col gap-2 bg-canvas p-6 font-display text-lead text-ink">
+  <div className="font-normal">font-normal · Афіша</div>
+  <div className="font-medium">font-medium · Афіша</div>
+</div>
+
+## Деталі компонентів
+
+Іменовані розміри всередині компонентів. Для відступів між елементами їх не використовують.
+
+<div className="sb-unstyled flex items-center gap-6 bg-canvas p-6 font-mono text-caption text-ink">
+  <div className="relative rounded-control bg-surface p-6"><div className="absolute inset-frame rounded-frame border border-ink-muted" /><span>inset-frame · відступ рамки</span></div>
+  <div className="flex items-center gap-3"><div className="size-icon bg-accent" /><span>size-icon · значок</span></div>
+</div>
+
+## Пропорції картинок
+
+<div className="sb-unstyled grid grid-cols-4 items-start gap-4 bg-canvas p-6 font-mono text-caption text-ink">
+  <div className="aspect-cover rounded-card border border-line bg-surface p-3">aspect-cover · обкладинка роботи</div>
+  <div className="aspect-portrait rounded-card border border-line bg-surface p-3">aspect-portrait · портрет</div>
+</div>
+
+## Брейкпоінт меню
+
+`breakpoint-nav`: з цієї ширини екрана меню показується в ряд (клас із префіксом `nav:`). Колір рамки нижче змінюється на цій ширині.
+
+<div className="sb-unstyled bg-canvas p-6 font-mono text-caption text-ink">
+  <div className="border border-ink-muted p-4 nav:border-accent">Вузько: сіра рамка. Від breakpoint-nav: золота.</div>
+</div>
+
+## Перший екран
+
+Розміри сцени, лише для головного екрана: `spacing-curtain`, `spacing-curtain-narrow`, `spacing-valance`, `spacing-valance-narrow`, `spacing-valance-canvas`, `spacing-valance-canvas-narrow`, `spacing-stage`, `spacing-stage-top`, `spacing-stage-top-narrow`, `spacing-poster-height`, `container-content`, `container-poster`, `container-tagline`. Ще тут `tracking-brand` (назва в шапці), `breakpoint-phone`, анімації `animate-reveal` і `animate-cue` та тінь `drop-shadow-valance`.
+
+<div className="sb-unstyled flex items-start gap-6 bg-canvas p-6 font-mono text-caption text-ink">
+  <div className="h-valance w-curtain bg-curtain" />
+  <span>w-curtain × h-valance</span>
+</div>
+
+## Відступи
+
+Дозволені тільки ці п'ять кроків. Число в назві квадрата йде в клас: наприклад, `p-2` або `gap-4`.
+
+<div className="sb-unstyled flex items-end gap-6 bg-canvas p-6 font-mono text-caption text-ink">
+  <div className="flex flex-col items-center gap-2"><div className="size-2 bg-accent" /><span>2</span></div>
+  <div className="flex flex-col items-center gap-2"><div className="size-3 bg-accent" /><span>3</span></div>
+  <div className="flex flex-col items-center gap-2"><div className="size-4 bg-accent" /><span>4</span></div>
+  <div className="flex flex-col items-center gap-2"><div className="size-6 bg-accent" /><span>6</span></div>
+  <div className="flex flex-col items-center gap-2"><div className="size-8 bg-accent" /><span>8</span></div>
+</div>

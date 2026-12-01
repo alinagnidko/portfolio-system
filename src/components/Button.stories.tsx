@@ -1,0 +1,90 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Button } from "./Button";
+
+const description = `
+Кнопка для дії: написати, перейти до розділу, надіслати форму. Великі літери з широким трекінгом, значок кінохлопавки (можна вимкнути) і тонка внутрішня рамка. Параметри та значення за замовчуванням наведені в таблиці під прикладом.
+
+### Варіанти
+- \`primary\`, основна: заливка \`accent\`, текст \`canvas\` (контраст 8,35:1).
+- \`secondary\`, другорядна: без заливки, межа \`ink-muted\` (контраст із фоном 6,60:1), текст \`ink\` (15,45:1).
+
+### Розміри
+- \`md\`, звичайний. На екрані, вужчому за \`breakpoint-phone\`, стає компактним: менший текст і без значка.
+- \`lg\`, великий.
+
+### Стани
+- Default: як описано у варіантах. Усередині тонка напівпрозора рамка кольору тексту.
+- Hover: \`primary\` міняє заливку на \`accent-hover\` (текст 11,77:1); \`secondary\` фарбує межу й текст в \`accent\` (8,35:1).
+- Focus (клавіатура): контур \`accent\` з проміжком від кнопки (контраст із фоном 8,35:1).
+- Disabled: пунктирна межа й текст \`ink-muted\` без заливки й без внутрішньої рамки. Кнопка має \`aria-disabled\`, а не атрибут \`disabled\`: вона лишається у фокусі, а натискання й надсилання форми скасовуються. Під нею пояснення, зв'язане через \`aria-describedby\`. Вимкнене посилання показується як кнопка.
+- Значок: планка хлопавки піднімається при наведенні та фокусі активної кнопки, якщо в системі не ввімкнено зменшення руху.
+
+Контраст пораховано для фону \`canvas\`.
+
+### Токени
+Кольори \`accent\`, \`accent-hover\`, \`canvas\`, \`ink\`, \`ink-muted\`; радіуси \`rounded-control\` (кнопка) і \`rounded-frame\` (внутрішня рамка); відступ рамки \`inset-frame\`; розмір значка \`size-icon\`; шрифти \`font-display\` (кнопка) і \`font-sans\` (пояснення); жирність \`font-medium\`; трекінг \`tracking-label\`; розміри тексту \`text-body\` (кнопка) і \`text-caption\` (пояснення); відступи 2, 3, 4, 6, 8.
+
+### Коли використовувати
+- Так: для помітної дії. На одному екрані одна \`primary\`.
+- Ні: для посилання всередині тексту чи пунктів меню.
+- Вимикайте лише тоді, коли можете пояснити причину в \`disabledReason\`.
+
+### Як брати в код
+\`\`\`tsx
+import { Button } from "@/components/Button";
+
+<Button href="#box-office">Book a talk</Button>
+<Button variant="secondary" size="lg" icon={false}>Resume</Button>
+<Button type="submit" disabled disabledReason="Fill in your email first.">Send</Button>
+\`\`\`
+
+\`onClick\` можна передати лише з клієнтського компонента.
+`;
+
+const meta = {
+  title: "Components/Button",
+  component: Button,
+  tags: ["autodocs"],
+  parameters: {
+    docs: { description: { component: description } },
+  },
+  argTypes: {
+    children: { control: "text" },
+    variant: {
+      control: "select",
+      options: ["primary", "secondary"],
+      table: { defaultValue: { summary: "primary" } },
+    },
+    size: {
+      control: "select",
+      options: ["md", "lg"],
+      table: { defaultValue: { summary: "md" } },
+    },
+    disabled: { control: "boolean", table: { defaultValue: { summary: "false" } } },
+    disabledReason: {
+      control: "text",
+      table: { defaultValue: { summary: "This action is not available yet." } },
+    },
+    icon: { control: "boolean", table: { defaultValue: { summary: "true" } } },
+    href: { control: "text" },
+    type: {
+      control: "select",
+      options: ["button", "submit"],
+      table: { defaultValue: { summary: "button" } },
+    },
+    onClick: { control: false },
+  },
+  args: {
+    children: "Book a talk",
+    variant: "primary",
+    size: "md",
+    disabled: false,
+    disabledReason: "This action is not available yet.",
+    icon: true,
+  },
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};

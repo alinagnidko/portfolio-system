@@ -12,3 +12,9 @@ npm run dev
 ```
 
 Then open http://localhost:3000.
+
+## Storybook
+
+`npm run storybook` starts it at http://localhost:6006.
+
+`npm run build` also builds it into the site, where it is available at `/storybook`.
