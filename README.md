@@ -1,20 +1,39 @@
-# portfolio-system
+# Alina Hnidko — портфоліо UI/UX-дизайнера
 
-Portfolio website built with Next.js (App Router), TypeScript and Tailwind CSS.
+![Прев’ю сайту](src/app/opengraph-image.png)
 
-Site plan: [Portfolio_Website_Plan_Draft.md](Portfolio_Website_Plan_Draft.md)
+**[Відкрити сайт](https://portfolio-system-xi-cyan.vercel.app)** · **[Storybook](https://portfolio-system-xi-cyan.vercel.app/storybook/index.html)**
 
-## Run locally
+Проєктую сайти й застосунки для продуктових і сервісних команд, щоб люди швидше доходили до своєї мети. Шукаю роботу на фултайм.
+
+## Концепція
+
+Портфоліо оформлене як кінотеатр: перший екран — сцена із завісою, проєкти — афіша, послуги — розклад сеансів, контакти — квиток. Темна тема, кремовий текст, золоті акценти й червона завіса.
+
+## Що вже є
+
+- Перший екран: завіса, що розсувається й реагує на курсор
+- Меню, яке на телефоні перетворюється на квитки
+- Врахована системна настройка «зменшити рух»
+- Дизайн-токени та компоненти зі сторінками в Storybook
+
+## У планах
+
+- Кейси: Ali's Premium Dental Care, ToolShare, StudySpace
+- Розділи «Showtimes», «Backstage», резюме та контакти
+
+Детальніше: [план сайту](Portfolio_Website_Plan_Draft.md).
+
+## Технології
+
+Next.js (App Router), TypeScript, Tailwind CSS, Storybook, Vercel.
+
+## Локальний запуск
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
+npm run storybook    # http://localhost:6006
 ```
 
-Then open http://localhost:3000.
-
-## Storybook
-
-`npm run storybook` starts it at http://localhost:6006.
-
-`npm run build` also builds it into the site, where it is available at `/storybook`.
+`npm run build` також збирає Storybook у сайт, де він доступний за адресою `/storybook`.
