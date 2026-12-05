@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="top">
+      <main>
         <section aria-label="Introduction" data-intro>
           <Valance />
           <Stage>
@@ -46,7 +46,7 @@ export default function Home() {
         <BoxOffice />
       </main>
       <div className="snap-end">
-        <Footer credit="Designed and directed by Alina Hnidko" links={[behance, linkedin]} year={2026} />
+        <Footer credit="Designed and directed by Alina Hnidko" links={[behance, linkedin, { text: "Back to top ↑", href: "#top" }]} year={2026} />
       </div>
     </>
   );
