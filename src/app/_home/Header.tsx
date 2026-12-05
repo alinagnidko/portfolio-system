@@ -1,28 +1,102 @@
-import Link from "next/link";
-import { Button } from "@/components/Button";
-import { Navigation } from "@/components/Navigation";
+"use client";
 
-/** Site header: name on the left, menu in the middle, main action on the right. */
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/Button";
+import { FilmStrip } from "@/components/FilmStrip";
+import { Navigation } from "@/components/Navigation";
+import { ReelHandle } from "./ReelHandle";
+
+// "Now showing" gets its address when the projects block appears.
+const frames = [
+  { label: "Now showing" },
+  { label: "Showtimes", href: "#showtimes" },
+  { label: "Backstage", href: "#backstage" },
+  { label: "Resume", href: "#resume" },
+  { label: "Box office", href: "#box-office" },
+];
+
+/** Where the visitor is: past the first screen or not, and in which block. */
+function useScrollPosition() {
+  const [position, setPosition] = useState<{ past: boolean; active?: string; offset: number }>({
+    past: false,
+    offset: 0,
+  });
+
+  useEffect(() => {
+    let frame = 0;
+    function update() {
+      const intro = document.querySelector("[data-intro]");
+      const past = intro ? intro.getBoundingClientRect().bottom < window.innerHeight / 2 : false;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      // "Resume" is a button inside Backstage, not a block of its own.
+      const passed = frames.filter((item) => item.href !== "#resume").filter((item) => {
+        const block = item.href ? document.querySelector(item.href) : null;
+        return block !== null && block.getBoundingClientRect().top <= window.innerHeight / 2;
+      });
+      const active = atEnd ? frames.at(-1)?.href : passed.at(-1)?.href;
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setPosition({ past, active, offset: still ? 0 : -Math.round(window.scrollY / 4) });
+    }
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    }
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  return position;
+}
+
+/**
+ * Site header. It stays at the top; on wide screens it leaves after the first screen, and a film
+ * strip takes over: only its holes and a film reel show at the right edge until pointed at.
+ */
 export function Header() {
+  const { past, active, offset } = useScrollPosition();
+  // Touch screens have no hover, so a tap opens the strip.
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className="relative z-30 bg-canvas">
-      <div className="mx-auto flex w-full max-w-content items-center gap-2 px-4 py-4 phone:gap-3 phone:px-6 nav:gap-6 nav:py-6">
-        <Link
-          className="mr-auto flex flex-col rounded-control whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent nav:flex-1"
-          href="#top"
-        >
-          <span className="font-mono text-caption tracking-label text-accent max-phone:tracking-brand">DESIGN FILM STUDIO</span>
-          <span className="font-display text-lead tracking-brand text-ink nav:text-heading">
-            ALINA HNIDKO
-          </span>
-        </Link>
-        <div className="max-nav:order-last">
-          <Navigation />
+    <>
+      <header
+        className={`sticky top-0 z-30 bg-canvas transition-all duration-300 motion-reduce:transition-none ${past ? "nav:invisible nav:-translate-y-full" : ""}`}
+      >
+        <div className="mx-auto flex w-full max-w-content items-center gap-2 px-4 py-2 phone:gap-3 phone:px-6 nav:gap-6 nav:px-gutter">
+          <Link
+            className="mr-auto flex flex-col rounded-control whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent nav:flex-1"
+            href="#top"
+          >
+            <span className="font-mono text-caption tracking-label text-accent max-phone:tracking-brand">DESIGN FILM STUDIO</span>
+            <span className="font-display text-lead tracking-brand text-ink nav:text-heading">
+              ALINA HNIDKO
+            </span>
+          </Link>
+          <div className="max-nav:order-last">
+            <Navigation activeHref={active} />
+          </div>
+          <div className="flex justify-end max-tiny:hidden nav:flex-1">
+            <Button href="#box-office">Book a talk</Button>
+          </div>
         </div>
-        <div className="flex justify-end nav:flex-1">
-          <Button href="#box-office">Book a talk</Button>
-        </div>
+      </header>
+      <div
+        className={`group fixed top-0 right-0 bottom-0 z-30 transition-all duration-300 motion-reduce:transition-none max-nav:hidden ${past ? "visible film-drawer" : "invisible translate-x-full"}`}
+        data-open={open || undefined}
+        onClick={(event) => setOpen(!(event.target as Element).closest("a"))}
+        onMouseLeave={() => setOpen(false)}
+      >
+        <ReelHandle />
+        <FilmStrip items={frames} activeHref={active} offset={offset} />
       </div>
-    </header>
+    </>
   );
 }

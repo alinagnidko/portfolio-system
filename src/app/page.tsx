@@ -1,4 +1,10 @@
+import { Footer } from "@/components/Footer";
+import { Marquee } from "@/components/Marquee";
+import { Backstage } from "./_home/Backstage";
+import { BoxOffice } from "./_home/BoxOffice";
+import { behance, linkedin } from "./_home/contacts";
 import { Header } from "./_home/Header";
+import { Showtimes } from "./_home/Showtimes";
 import { Stage, StageStatus } from "./_home/Stage";
 import { Valance } from "./_home/Valance";
 
@@ -7,7 +13,7 @@ export default function Home() {
     <>
       <Header />
       <main id="top">
-        <section aria-label="Introduction">
+        <section aria-label="Introduction" data-intro>
           <Valance />
           <Stage>
             {/* Poster in a double gold frame */}
@@ -30,7 +36,18 @@ export default function Home() {
             <StageStatus />
           </Stage>
         </section>
+        <Showtimes />
+        <section className="screen-block px-4 py-section phone:px-6" aria-label="Design principle">
+          <Marquee
+            lines={["A good interface is", "like good editing:", "you don’t notice it", "until it breaks"]}
+          />
+        </section>
+        <Backstage />
+        <BoxOffice />
       </main>
+      <div className="snap-end">
+        <Footer credit="Designed and directed by Alina Hnidko" links={[behance, linkedin]} year={2026} />
+      </div>
     </>
   );
 }

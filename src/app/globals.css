@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Low screens, such as a laptop with enlarged text */
+@custom-variant short (@media (max-height: 40rem));
+
 /*
   Design tokens: the only place where values live.
   "static" keeps every variable in the CSS, so the Storybook "Tokens" page can show them.
@@ -18,6 +21,13 @@
   --color-success: #5cc46e;
   --color-curtain: #9e2a2b;
   --color-curtain-shade: #7a1e22;
+  /* Page blocks: schedule background, sign board, paper of the sign and the ticket */
+  --color-stage: #1b1612;
+  --color-divider: #3a2f26;
+  --color-board: #2a221b;
+  --color-paper: #f4eedf;
+  --color-paper-line: #cfc3ac;
+  --color-paper-muted: #6b604f;
 
   /* Type scale */
   --text-*: initial;
@@ -42,10 +52,57 @@
   --text-display--letter-spacing: 0em;
   --text-display--font-weight: 400;
 
+  /* Page blocks: item text, show time, name on the ticket, block title, sign */
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.5;
+  --text-time: 2rem;
+  --text-time--line-height: 1.2;
+  --text-ticket: 2.25rem;
+  --text-ticket--line-height: 1.3;
+  --text-title: clamp(2rem, min(5vw, 8vh), 3.25rem);
+  --text-title--line-height: 1.2;
+  --text-quote: clamp(1.75rem, 5vw, 3.5rem);
+  --text-quote--line-height: 1.2;
+
   /* Font weights */
   --font-weight-*: initial;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Sizes of the page blocks. Not for spacing between small elements. */
+  --spacing-section: clamp(1.5rem, 5vh, 3.5rem);
+  --spacing-gutter: clamp(1.5rem, 3vw, 2.5rem);
+  /* Space left above a block title after a jump from the menu */
+  --spacing-anchor: 1.5rem;
+  /* Height of the header, which stays at the top of the window */
+  --spacing-header: 4.0625rem;
+  /* Width of the film strip menu */
+  --spacing-film: 8rem;
+  /* What stays visible of the hidden strip: its holes */
+  --spacing-peek: 1rem;
+  /* The film reel at the edge, and the extra room on the right so it does not cover the blocks */
+  --spacing-reel: 2.5rem;
+  --spacing-tab: 2.5rem;
+  --animate-nudge: nudge 1.6s ease-in-out 4;
+
+  @keyframes nudge {
+    0%,
+    100% {
+      translate: 0 -50%;
+    }
+    50% {
+      translate: -0.5rem -50%;
+    }
+  }
+  --spacing-show-time: 7rem;
+  --spacing-show-title: 22rem;
+  --spacing-photo: min(26rem, calc((100svh - 9rem) * 0.8));
+  --spacing-stub: 15rem;
+  --spacing-bulbs: 0.875rem;
+  --container-sign: 68.75rem;
+  --container-box-office: 55rem;
 
   /* Named sizes for details inside components (not for spacing between elements) */
   --spacing-frame: 0.1875rem;
@@ -81,7 +138,7 @@
   --spacing-stage-top: 5.1875rem;
   --spacing-stage-top-narrow: 3rem;
   --spacing-poster-height: 24.125rem;
-  --container-content: 78rem;
+  --container-content: 90rem;
   --container-poster: 51.375rem;
   --container-tagline: 32.5rem;
 
@@ -120,12 +177,16 @@
   --breakpoint-nav: 64rem;
   /* Narrower than this is a phone: the header button becomes compact */
   --breakpoint-phone: 30rem;
+  /* Narrower than this the header has no room for its button */
+  --breakpoint-tiny: 22.5rem;
 
   /* Corner radius */
   --radius-*: initial;
   --radius-control: 4px;
   --radius-frame: 2px;
   --radius-card: 0px;
+  --radius-sign: 8px;
+  --radius-ticket: 12px;
 
   /* Image ratios */
   --aspect-*: initial;
@@ -146,6 +207,16 @@
   :root {
     color-scheme: dark;
     scroll-behavior: smooth;
+    /* Jumps stop below the header, which stays on screen */
+    scroll-padding-top: var(--spacing-header);
+  }
+
+  /* Wide screens: the header leaves after the first screen, so jumps use the whole height */
+  @media (min-width: 64rem) {
+    :root {
+      --spacing-header: 0rem;
+      scroll-snap-type: y proximity;
+    }
   }
 
   body {
@@ -200,5 +271,66 @@
   /* The extra selector makes this win over the "animation" shorthand of animate-ticket. */
   &:nth-child(n) {
     animation-delay: calc(var(--order, 0) * 70ms);
+  }
+}
+
+/* A row of light bulbs, for the sign. */
+@utility marquee-bulbs {
+  height: var(--spacing-bulbs);
+  background: radial-gradient(circle closest-side, var(--color-accent) 95%, transparent) 0 0 / 2rem 100%;
+  background-repeat: round no-repeat;
+}
+
+/* A jump from the menu skips the wide top padding of a block, so its title lands near the top. */
+@utility anchor-section {
+  scroll-margin-top: calc(var(--spacing-anchor) - var(--spacing-section));
+
+  @media (min-width: 64rem) {
+    scroll-margin-top: 0;
+  }
+}
+
+/* A jump to something at the end of a block: it lands near the bottom, with the block above it. */
+@utility anchor-bottom {
+  scroll-margin-top: calc(100svh - 4 * var(--spacing-anchor) - var(--spacing-header));
+
+  @media (min-width: 64rem) {
+    scroll-margin-top: 0;
+  }
+}
+
+/* The strip hides past the right edge and slides in when pointed at, focused or tapped. */
+@utility film-drawer {
+  translate: calc(100% - var(--spacing-peek)) 0;
+
+  &:hover,
+  &:has(:focus-visible),
+  &[data-open] {
+    translate: 0 0;
+  }
+}
+
+/* Perforation of the film strip. --film-offset moves the holes while the page scrolls. */
+@utility film-holes {
+  width: 0.5rem;
+  flex: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 5px, var(--color-ink) 5px 13px, transparent 13px 18px);
+  background-position-y: var(--film-offset, 0);
+  background-size: 100% 18px;
+}
+
+
+/*
+  On wide screens a block takes the whole window, like one frame of a film, so its neighbours are
+  not seen. The content is centred, with room on the right for the film reel.
+*/
+@utility screen-block {
+  @media (min-width: 64rem) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-right: var(--spacing-tab);
+    scroll-snap-align: start;
   }
 }
