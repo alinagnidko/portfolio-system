@@ -18,9 +18,10 @@ const frames = [
 
 /** Where the visitor is: past the first screen or not, and in which block. */
 function useScrollPosition() {
-  const [position, setPosition] = useState<{ past: boolean; active?: string; offset: number }>({
+  const [position, setPosition] = useState<{ past: boolean; active?: string; offset: number; progress: number }>({
     past: false,
     offset: 0,
+    progress: 0,
   });
 
   useEffect(() => {
@@ -36,7 +37,9 @@ function useScrollPosition() {
       });
       const active = atEnd ? frames.at(-1)?.href : passed.at(-1)?.href;
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setPosition({ past, active, offset: still ? 0 : -Math.round(window.scrollY / 4) });
+      const length = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
+      setPosition({ past, active, progress, offset: still ? 0 : -Math.round(window.scrollY / 4) });
     }
     function schedule() {
       cancelAnimationFrame(frame);
@@ -58,10 +61,10 @@ function useScrollPosition() {
 
 /**
  * Site header. It stays at the top; on wide screens it leaves after the first screen, and a film
- * strip takes over: only its holes and a film reel show at the right edge until pointed at.
+ * strip takes over: only its holes show, with a film reel as the scroll slider, at the right edge until pointed at.
  */
 export function Header() {
-  const { past, active, offset } = useScrollPosition();
+  const { past, active, offset, progress } = useScrollPosition();
   // Touch screens have no hover, so a tap opens the strip.
   const [open, setOpen] = useState(false);
 
@@ -89,13 +92,16 @@ export function Header() {
         </div>
       </header>
       <div
-        className={`group fixed top-0 right-0 bottom-0 z-30 transition-all duration-300 motion-reduce:transition-none max-nav:hidden ${past ? "visible film-drawer" : "invisible translate-x-full"}`}
+        className={`fixed top-0 right-0 bottom-0 z-30 transition-all duration-300 motion-reduce:transition-none max-nav:hidden ${past ? "visible film-drawer" : "invisible translate-x-full"}`}
         data-open={open || undefined}
         onClick={(event) => setOpen(!(event.target as Element).closest("a"))}
         onMouseLeave={() => setOpen(false)}
       >
-        <ReelHandle />
         <FilmStrip items={frames} activeHref={active} offset={offset} />
+      </div>
+      {/* Below the strip in the stacking order: the open strip covers it */}
+      <div className={`max-nav:hidden ${past ? "visible" : "invisible"}`}>
+        <ReelHandle progress={progress} onOpen={() => setOpen(true)} />
       </div>
     </>
   );

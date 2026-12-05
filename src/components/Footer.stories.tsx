@@ -8,7 +8,7 @@ const description = `
 \`title\` (за замовчуванням «The end»), \`credit\`, \`links\` (\`text\`, \`href\`), \`year\`.
 
 ### Варіанти і стани
-Один варіант. Посилання мають наведення та фокус.
+З кнопкою «Back to top» або без. Посилання й кнопка мають наведення та фокус.
 
 ### Токени
 \`surface\`, \`accent\`, \`ink-muted\`; \`text-ticket\`, \`text-caption\`, \`tracking-label\`.
@@ -30,6 +30,7 @@ const meta = {
     title: "The end",
     credit: "Designed and directed by Alina Hnidko",
     links: [{ text: "behance.net/eb38b26f", href: "https://www.behance.net/eb38b26f" }],
+    topHref: "#top",
     year: 2026,
   },
 } satisfies Meta<typeof Footer>;

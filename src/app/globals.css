@@ -85,17 +85,6 @@
   /* The film reel at the edge, and the extra room on the right so it does not cover the blocks */
   --spacing-reel: 2.5rem;
   --spacing-tab: 2.5rem;
-  --animate-nudge: nudge 1.6s ease-in-out 4;
-
-  @keyframes nudge {
-    0%,
-    100% {
-      translate: 0 -50%;
-    }
-    50% {
-      translate: -0.5rem -50%;
-    }
-  }
   --spacing-show-time: 7rem;
   --spacing-show-title: 22rem;
   --spacing-photo: min(26rem, calc((100svh - 9rem) * 0.8));
@@ -332,5 +321,20 @@
     min-height: 100svh;
     padding-right: var(--spacing-tab);
     scroll-snap-align: start;
+  }
+}
+
+/* The reel stands beside the holes of the strip and travels from the top to the bottom. */
+@utility reel-slider {
+  position: fixed;
+  right: var(--spacing-peek);
+  top: calc(var(--reel-progress, 0) * (100svh - var(--spacing-reel)));
+  z-index: 20;
+}
+
+/* Three turns over the whole page. It stays still when less motion is asked for. */
+@utility reel-turn {
+  @media (prefers-reduced-motion: no-preference) {
+    rotate: calc(var(--reel-progress, 0) * -3turn);
   }
 }
