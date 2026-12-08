@@ -22,7 +22,7 @@
 
 ## Компоненти
 
-Лежать у `src/components`, у кожного є сторінка в Storybook: `Button`, `FilmStrip`, `Footer`, `FormField`, `Marquee`, `Navigation`, `PhotoPlaceholder`, `ScheduleRow`, `SectionTitle`, `TextLink`, `Ticket`, `WorkCard`.
+Лежать у `src/components`, у кожного є сторінка в Storybook: `Button`, `ClapperForm`, `FilmStrip`, `Footer`, `FormField`, `Marquee`, `Navigation`, `PhotoPlaceholder`, `ScheduleRow`, `SectionTitle`, `TextLink`, `Ticket`, `WorkCard`.
 
 ## Правила
 

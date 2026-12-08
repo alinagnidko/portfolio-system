@@ -28,6 +28,10 @@
   --color-paper: #f4eedf;
   --color-paper-line: #cfc3ac;
   --color-paper-muted: #6b604f;
+  /* Unlit stripes of the clapperboard */
+  --color-stripe: #4a3f35;
+  /* Width of the clapperboard form; narrower in a low window, so that it fits on one screen */
+  --container-clapper: min(38rem, max(22rem, (100svh - 22rem) * 2.4));
 
   /* Type scale */
   --text-*: initial;
