@@ -7,6 +7,7 @@ const description = `
 ### Варіанти
 - \`primary\`, основна: заливка \`accent\`, текст \`canvas\` (контраст 8,35:1).
 - \`secondary\`, другорядна: без заливки, межа \`ink-muted\` (контраст із фоном 6,60:1), текст \`ink\` (15,45:1).
+- \`action\`, червона: заливка \`curtain\`, текст \`ink\`. Лише для «Action!» на кінохлопавці; при наведенні заливка \`curtain-shade\`.
 
 ### Розміри
 - \`md\`, звичайний. На екрані, вужчому за \`breakpoint-phone\`, стає компактним: менший текст і без значка.
@@ -52,7 +53,7 @@ const meta = {
     children: { control: "text" },
     variant: {
       control: "select",
-      options: ["primary", "secondary"],
+      options: ["primary", "secondary", "action"],
       table: { defaultValue: { summary: "primary" } },
     },
     size: {
