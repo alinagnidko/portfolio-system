@@ -25,7 +25,9 @@ export type TicketProps = {
   /** Текст кнопки на корінці. */
   actionLabel: string;
   /** Адреса кнопки на корінці. */
-  actionHref: string;
+  actionHref?: string;
+  /** Дія кнопки на корінці, якщо адреси немає. Лише з клієнтського компонента. */
+  onAction?: () => void;
 };
 
 const bite = "absolute right-stub size-8 translate-x-1/2 rounded-full bg-canvas max-nav:hidden";
@@ -40,7 +42,11 @@ export function Ticket({
   stubText,
   actionLabel,
   actionHref,
+  onAction,
 }: TicketProps) {
+  const action =
+    "cursor-pointer rounded-control bg-canvas px-4 py-3 text-body font-semibold text-ink transition-colors hover:bg-curtain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-curtain";
+
   return (
     <div className="relative mx-auto flex w-full max-w-box-office flex-col overflow-hidden rounded-ticket bg-ink text-canvas nav:flex-row">
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-6 phone:p-8">
@@ -67,12 +73,15 @@ export function Ticket({
         <p className="font-mono text-caption uppercase tracking-label text-paper-muted">{stubLabel}</p>
         <p className="font-display text-ticket font-bold">{stubTitle}</p>
         <p className="text-caption text-paper-muted">{stubText}</p>
-        <a
-          className="rounded-control bg-canvas px-4 py-3 text-body font-semibold text-ink transition-colors hover:bg-curtain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-curtain"
-          href={actionHref}
-        >
-          {actionLabel}
-        </a>
+        {actionHref ? (
+          <a className={action} href={actionHref}>
+            {actionLabel}
+          </a>
+        ) : (
+          <button className={action} type="button" onClick={onAction}>
+            {actionLabel}
+          </button>
+        )}
       </div>
       {/* Round bites at both ends of the tear line */}
       <span className={`-top-4 ${bite}`} aria-hidden="true" />

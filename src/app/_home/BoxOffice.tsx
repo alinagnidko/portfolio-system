@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState, type MouseEvent } from "react";
 import { SectionTitle } from "@/components/SectionTitle";
 import { Ticket } from "@/components/Ticket";
 import { ContactForm } from "./ContactForm";
@@ -5,8 +8,25 @@ import { behance, email, linkedin, telegram } from "./contacts";
 
 const rows = [{ label: "Email", text: email, href: `mailto:${email}` }, telegram, linkedin, behance];
 
-/** Contacts: a cinema ticket with a tear-off stub, and the message form under it. */
+/** Contacts, drawn as a cinema ticket. Its button opens the message form in a window over the page. */
 export function BoxOffice() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const sent = useRef(false);
+  // A new number gives a fresh, empty form.
+  const [take, setTake] = useState(0);
+
+  /** A click on the dimmed page around the window closes it. */
+  function closeOutside(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target === dialog.current) dialog.current?.close();
+  }
+
+  /** What was typed stays for the next opening, until it has been sent. */
+  function closed() {
+    if (!sent.current) return;
+    sent.current = false;
+    setTake((number) => number + 1);
+  }
+
   return (
     <section
       className="anchor-section screen-block flex flex-col items-center gap-8 px-4 py-section text-center phone:px-6"
@@ -23,12 +43,27 @@ export function BoxOffice() {
           stubTitle="Today"
           stubText="open to full-time UX/UI roles"
           actionLabel="Write a message"
-          actionHref="#contact-form"
+          onAction={() => dialog.current?.showModal()}
         />
       </div>
-      <div className="w-full" id="contact-form">
-        <ContactForm />
-      </div>
+      <dialog
+        className="m-auto max-h-dvh w-full max-w-box-office rounded-card border border-line bg-canvas text-ink backdrop:bg-surface/97"
+        ref={dialog}
+        aria-label="Write a message"
+        onClick={closeOutside}
+        onClose={closed}
+      >
+        <div className="relative flex flex-col gap-2 p-4">
+          <button
+            className="cursor-pointer self-end rounded-control nav:absolute nav:top-4 nav:left-4 nav:z-10 font-mono text-caption uppercase tracking-label text-ink-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            type="button"
+            onClick={() => dialog.current?.close()}
+          >
+            Close ✕
+          </button>
+          <ContactForm key={take} onSent={() => (sent.current = true)} />
+        </div>
+      </dialog>
     </section>
   );
 }

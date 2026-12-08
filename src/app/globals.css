@@ -30,8 +30,8 @@
   --color-paper-muted: #6b604f;
   /* Unlit stripes of the clapperboard */
   --color-stripe: #4a3f35;
-  /* Width of the clapperboard form */
-  --container-clapper: 38rem;
+  /* Width of the clapperboard form; narrower in a low window, so that it fits without scrolling */
+  --container-clapper: min(44rem, max(22rem, (100svh - 22rem) * 2.4));
 
   /* Type scale */
   --text-*: initial;
@@ -212,6 +212,11 @@
       --spacing-header: 0rem;
       scroll-snap-type: y proximity;
     }
+  }
+
+  /* The page behind an open window does not scroll */
+  :root:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {

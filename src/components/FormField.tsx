@@ -48,7 +48,7 @@ const styles = {
   error: "flex items-start gap-2 text-caption text-danger",
   errorIcon: "size-4 shrink-0 fill-none stroke-current",
   // A line of the clapperboard: the frame of the whole line shows where the focus is
-  row: "flex w-full flex-col border px-4 py-2 font-sans transition-colors focus-within:border-accent",
+  row: "flex w-full flex-col border px-4 py-2 short:py-1 font-sans transition-colors focus-within:border-accent",
   rowDefault: "border-transparent border-b-divider",
   rowError: "border-danger",
   rowLabel: "font-mono text-caption uppercase tracking-label",

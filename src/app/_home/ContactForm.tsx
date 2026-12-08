@@ -17,7 +17,7 @@ function goToField(event: MouseEvent, name: FieldName) {
 }
 
 /** The contact form, drawn as a clapperboard. The server checks it and sends it as a letter. */
-export function ContactForm() {
+export function ContactForm({ onSent }: { onSent?: () => void }) {
   const [state, formAction, pending] = useActionState(sendMessage, initialState);
   const summary = useRef<HTMLDivElement>(null);
   const sending = useRef(false);
@@ -29,6 +29,9 @@ export function ContactForm() {
     sending.current = false;
     if (state.status === "invalid") summary.current?.focus();
     if (state.status === "failed") failure.current?.focus();
+    if (state.status === "success") onSent?.();
+    // onSent is left out on purpose: only a new answer from the server counts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
   /** A second press while the first one is on its way does nothing. */
@@ -54,7 +57,9 @@ export function ContactForm() {
   });
 
   return (
-    <div className="mx-auto flex w-full max-w-clapper flex-col gap-4 text-left">
+    <div className="flex w-full flex-col items-center gap-4 text-left nav:flex-row nav:justify-center nav:gap-0">
+      {/* On a wide screen the messages stand beside the clapperboard, so the window needs no scrolling */}
+      <div className={`flex w-full max-w-clapper flex-col gap-4 ${state.status === "invalid" || state.status === "failed" ? "nav:mr-4 nav:w-stub nav:shrink-0" : state.status === "success" ? "py-8" : "nav:w-0"}`}>
       {/* Always on the page, so that screen readers hear the text put into it */}
       <div role="status">
         {state.status === "success" && (
@@ -72,8 +77,6 @@ export function ContactForm() {
           </p>
         )}
       </div>
-      {state.status !== "success" && (
-        <>
           {state.status === "invalid" && (
             <div
               className="flex flex-col gap-2 rounded-control border border-danger bg-surface p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -103,6 +106,9 @@ export function ContactForm() {
               </ul>
             </div>
           )}
+      </div>
+      {state.status !== "success" && (
+        <div className="w-full max-w-clapper">
           <ClapperForm
             done={fieldNames.filter((name) => isValid[name](typed[name])).length}
             total={fieldNames.length}
@@ -124,7 +130,7 @@ export function ContactForm() {
               <input id="contact-trap" name={TRAP_NAME} type="text" tabIndex={-1} autoComplete="off" />
             </div>
           </ClapperForm>
-        </>
+        </div>
       )}
     </div>
   );
