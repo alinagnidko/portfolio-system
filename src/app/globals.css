@@ -335,6 +335,21 @@
   }
 }
 
+/* Holes along the edge of a film frame, in the current text color. */
+@utility film-sprockets {
+  height: 0.75rem;
+  background: repeating-linear-gradient(90deg, transparent 0 3px, currentColor 3px 9px, transparent 9px 13px) center / 100% 6px no-repeat;
+}
+
+/* Slanted stripes of a small clapperboard; "flip" is the upper stick. */
+@utility clapper-stripes {
+  background: repeating-linear-gradient(60deg, var(--color-canvas) 0 11px, var(--color-accent) 11px 22px);
+}
+
+@utility clapper-stripes-flip {
+  background: repeating-linear-gradient(120deg, var(--color-canvas) 0 11px, var(--color-accent) 11px 22px);
+}
+
 /* The reel stands beside the holes of the strip and travels from the top to the bottom. */
 @utility reel-slider {
   position: fixed;

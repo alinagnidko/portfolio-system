@@ -79,7 +79,7 @@ export function ClapperForm({
           </p>
           <Button
             type="submit"
-            variant={ready ? "action" : "secondary"}
+            variant={ready ? "action" : "action-idle"}
             icon={false}
             disabled={pending}
             disabledReason={pendingReason}

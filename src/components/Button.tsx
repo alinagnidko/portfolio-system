@@ -6,8 +6,8 @@ import { useId, type MouseEvent, type MouseEventHandler, type ReactNode } from "
 export type ButtonProps = {
   /** Текст кнопки. */
   children: ReactNode;
-  /** Вигляд: `primary` (основна) для головної дії, `secondary` (другорядна) для решти, `action` (кремовий кіноквиток) для «Action!» на хлопавці. */
-  variant?: "primary" | "secondary" | "action";
+  /** Вигляд: `primary` (основна) для головної дії, `secondary` (другорядна) для решти, `action` (кадр плівки, що світиться) і `action-idle` (темний кадр) для «Action!» на хлопавці. */
+  variant?: "primary" | "secondary" | "action" | "action-idle";
   /** Розмір: `md` (звичайний) або `lg` (великий). */
   size?: "md" | "lg";
   /** Значок кінохлопавки перед текстом. */
@@ -32,8 +32,9 @@ const variants = {
     "border-accent bg-accent text-canvas not-aria-disabled:hover:border-accent-hover not-aria-disabled:hover:bg-accent-hover",
   secondary:
     "border-ink-muted text-ink not-aria-disabled:hover:border-accent not-aria-disabled:hover:text-accent",
-  // The ticket itself is a layer behind the text: its notches would cut off the focus outline
-  action: "isolate border-transparent text-canvas before:hidden",
+  // A film frame: holes above and below the label. Dark while idle, gold when ready.
+  action: "border-transparent bg-accent text-canvas before:hidden not-aria-disabled:hover:bg-accent-hover",
+  "action-idle": "border-transparent bg-board text-ink-muted before:hidden not-aria-disabled:hover:text-ink",
 };
 
 const sizes = {
@@ -78,15 +79,18 @@ export function Button({
   onClick,
 }: ButtonProps) {
   const reasonId = useId();
-  const className = `${base} ${variants[variant]} ${sizes[size]}`;
-  const content = (
+  // A film frame brings its own padding.
+  const frame = variant === "action" || variant === "action-idle";
+  const className = `${base} ${variants[variant]} ${frame ? "px-2" : sizes[size]}`;
+  const holes = <span className={`film-sprockets block w-full ${variant === "action" ? "text-canvas" : "text-paper-muted"}`} aria-hidden="true" />;
+  const content = frame ? (
+    <span className="flex flex-col">
+      {holes}
+      <span className={`rounded-frame px-6 py-2 ${variant === "action" ? "bg-ink group-aria-disabled:bg-transparent" : ""}`}>{children}</span>
+      {holes}
+    </span>
+  ) : (
     <>
-      {variant === "action" && (
-        <span
-          className="ticket-notches absolute inset-0 -z-10 bg-ink transition-colors group-hover:bg-accent-hover group-aria-disabled:hidden"
-          aria-hidden="true"
-        />
-      )}
       {icon && <ClapperIcon compact={size === "md"} />}
       <span>{children}</span>
     </>
