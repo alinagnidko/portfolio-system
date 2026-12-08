@@ -6,7 +6,7 @@ import { useId, type MouseEvent, type MouseEventHandler, type ReactNode } from "
 export type ButtonProps = {
   /** Текст кнопки. */
   children: ReactNode;
-  /** Вигляд: `primary` (основна) для головної дії, `secondary` (другорядна) для решти, `action` (червона) для «Action!» на хлопавці. */
+  /** Вигляд: `primary` (основна) для головної дії, `secondary` (другорядна) для решти, `action` (кремовий кіноквиток) для «Action!» на хлопавці. */
   variant?: "primary" | "secondary" | "action";
   /** Розмір: `md` (звичайний) або `lg` (великий). */
   size?: "md" | "lg";
@@ -32,8 +32,8 @@ const variants = {
     "border-accent bg-accent text-canvas not-aria-disabled:hover:border-accent-hover not-aria-disabled:hover:bg-accent-hover",
   secondary:
     "border-ink-muted text-ink not-aria-disabled:hover:border-accent not-aria-disabled:hover:text-accent",
-  action:
-    "border-curtain bg-curtain text-ink not-aria-disabled:hover:border-curtain-shade not-aria-disabled:hover:bg-curtain-shade",
+  // The ticket itself is a layer behind the text: its notches would cut off the focus outline
+  action: "isolate border-transparent text-canvas before:hidden",
 };
 
 const sizes = {
@@ -81,6 +81,12 @@ export function Button({
   const className = `${base} ${variants[variant]} ${sizes[size]}`;
   const content = (
     <>
+      {variant === "action" && (
+        <span
+          className="ticket-notches absolute inset-0 -z-10 bg-ink transition-colors group-hover:bg-accent-hover group-aria-disabled:hidden"
+          aria-hidden="true"
+        />
+      )}
       {icon && <ClapperIcon compact={size === "md"} />}
       <span>{children}</span>
     </>
