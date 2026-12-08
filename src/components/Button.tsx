@@ -6,8 +6,8 @@ import { useId, type MouseEvent, type MouseEventHandler, type ReactNode } from "
 export type ButtonProps = {
   /** Текст кнопки. */
   children: ReactNode;
-  /** Вигляд: `primary` (основна) для головної дії, `secondary` (другорядна) для решти, `action` (червона) для «Action!» на хлопавці. */
-  variant?: "primary" | "secondary" | "action";
+  /** Вигляд: `primary` (основна) для головної дії, `secondary` (другорядна) для решти. */
+  variant?: "primary" | "secondary";
   /** Розмір: `md` (звичайний) або `lg` (великий). */
   size?: "md" | "lg";
   /** Значок кінохлопавки перед текстом. */
@@ -32,8 +32,6 @@ const variants = {
     "border-accent bg-accent text-canvas not-aria-disabled:hover:border-accent-hover not-aria-disabled:hover:bg-accent-hover",
   secondary:
     "border-ink-muted text-ink not-aria-disabled:hover:border-accent not-aria-disabled:hover:text-accent",
-  action:
-    "border-curtain bg-curtain text-ink not-aria-disabled:hover:border-curtain-shade not-aria-disabled:hover:bg-curtain-shade",
 };
 
 const sizes = {

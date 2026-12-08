@@ -30,8 +30,8 @@
   --color-paper-muted: #6b604f;
   /* Unlit stripes of the clapperboard */
   --color-stripe: #4a3f35;
-  /* Width of the clapperboard form */
-  --container-clapper: 38rem;
+  /* Width of the clapperboard form; narrower in a low window, so that it fits on one screen */
+  --container-clapper: min(38rem, max(22rem, (100svh - 22rem) * 2.4));
 
   /* Type scale */
   --text-*: initial;
@@ -185,8 +185,6 @@
   --aspect-*: initial;
   --aspect-cover: 2 / 3;
   --aspect-portrait: 4 / 5;
-  /* Room above the clapperboard for its open stick */
-  --aspect-clap-rise: 880 / 230;
 }
 
 /* Fonts come from next/font (see fonts.ts), so these point to its variables. */

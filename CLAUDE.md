@@ -24,16 +24,6 @@
 
 Лежать у `src/components`, у кожного є сторінка в Storybook: `Button`, `ClapperForm`, `FilmStrip`, `Footer`, `FormField`, `Marquee`, `Navigation`, `PhotoPlaceholder`, `ScheduleRow`, `SectionTitle`, `TextLink`, `Ticket`, `WorkCard`.
 
-`FormField` — єдине текстове поле для форм, нового не створюй: один рядок або `multiline` для повідомлення, `autoComplete`, вигляд `board` для хлопавки, підказка `hint` під полем, власний `id` для посилань зі зведення помилок, прихований префікс «Error:» перед текстом помилки. Форма заявки в блоці контактів — `src/app/_home/ContactForm.tsx`: див. розділ «Форма заявки». Вона намальована як кінохлопавка: `ClapperForm` дає планки, дошку й кнопку, а поля — той самий `FormField` з `variant="board"`.
-
-## Форма заявки
-
-- Форма: `src/app/_home/ContactForm.tsx`. Тексти й ліміт: `src/app/_home/contact-form.ts`.
-- Серверна функція (Server Action): `sendMessage` у `src/app/_home/actions.ts`. Вона перевіряє поля й пастку для ботів і надсилає лист через Resend (`resend.emails.send()`) на пошту з `contacts.ts`; відповідь іде відвідувачу (`replyTo`).
-- Ключ у змінній `RESEND_API_KEY`: локально в `.env.local`, на сайті в налаштуваннях Vercel. У код і в чат ключ не пишемо.
-- Файли `.env*` не відкриваємо й не читаємо.
-- Скрипт `dev` запускає Next із `--use-system-ca`: без сертифікатів Windows Node на цьому компʼютері не зʼєднується з Resend (`UNABLE_TO_VERIFY_LEAF_SIGNATURE`).
-
 ## Правила
 
 заповнимо далі
