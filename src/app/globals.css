@@ -83,7 +83,7 @@
   /* What stays visible of the hidden strip: its holes */
   --spacing-peek: 1rem;
   /* The film reel at the edge, and the extra room on the right so it does not cover the blocks */
-  --spacing-reel: 2.5rem;
+  --spacing-reel: 2rem;
   --spacing-tab: 2.5rem;
   --spacing-show-time: 7rem;
   --spacing-show-title: 22rem;
