@@ -35,7 +35,7 @@ const description = `
 \`\`\`tsx
 import { Navigation } from "@/components/Navigation";
 
-<Navigation activeHref="#showtimes" />
+<Navigation activeHref="/#showtimes" />
 <Navigation items={[{ label: "Work", href: "/work" }]} activeHref="/work" />
 \`\`\`
 `;
@@ -50,11 +50,11 @@ const meta = {
   argTypes: {
     activeHref: {
       control: "select",
-      options: ["", "#now-showing", "#showtimes", "#backstage", "#resume", "#box-office"],
+      options: ["", "/#now-showing", "/#showtimes", "/#backstage", "/#resume", "/#box-office"],
     },
     items: { control: false },
   },
-  args: { activeHref: "#now-showing" },
+  args: { activeHref: "/#now-showing" },
   // Text under the menu shows that the open menu covers the page and does not push it down.
   decorators: [
     (Story) => (

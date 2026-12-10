@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
+import { behance, linkedin } from "./_home/contacts";
+import { Header } from "./_home/Header";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -19,7 +22,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <div className="snap-end">
+          <Footer credit="Designed and directed by Alina Hnidko" links={[behance, linkedin]} topHref="/#top" year={2026} />
+        </div>
+      </body>
     </html>
   );
 }

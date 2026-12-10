@@ -37,8 +37,9 @@
 
 ## Правила
 
-заповнимо далі
+- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 
 ## Посилання
 
 - План сайту: [Portfolio_Website_Plan_Draft.md](Portfolio_Website_Plan_Draft.md)
+- Спільне для всіх сторінок (шапка й футер): [docs/layout.md](docs/layout.md)

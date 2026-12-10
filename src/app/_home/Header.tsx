@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
 import { FilmStrip } from "@/components/FilmStrip";
@@ -10,14 +11,16 @@ import { ReelHandle } from "./ReelHandle";
 // "Now showing" gets its address when the projects block appears.
 const frames = [
   { label: "Now showing" },
-  { label: "Showtimes", href: "#showtimes" },
-  { label: "Backstage", href: "#backstage" },
-  { label: "Resume", href: "#resume" },
-  { label: "Box office", href: "#box-office" },
+  { label: "Showtimes", href: "/#showtimes" },
+  { label: "Backstage", href: "/#backstage" },
+  { label: "Resume", href: "/#resume" },
+  { label: "Box office", href: "/#box-office" },
 ];
 
 /** Where the visitor is: past the first screen or not, and in which block. */
 function useScrollPosition() {
+  // The header outlives a change of page, so the position is read again after one.
+  const pathname = usePathname();
   const [position, setPosition] = useState<{ past: boolean; active?: string; offset: number; progress: number }>({
     past: false,
     offset: 0,
@@ -31,11 +34,12 @@ function useScrollPosition() {
       const past = intro ? intro.getBoundingClientRect().bottom < window.innerHeight / 2 : false;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       // "Resume" is a button inside Backstage, not a block of its own.
-      const passed = frames.filter((item) => item.href !== "#resume").filter((item) => {
-        const block = item.href ? document.querySelector(item.href) : null;
+      const passed = frames.filter((item) => item.href !== "/#resume").filter((item) => {
+        const block = item.href ? document.querySelector(item.href.slice(1)) : null;
         return block !== null && block.getBoundingClientRect().top <= window.innerHeight / 2;
       });
-      const active = atEnd ? frames.at(-1)?.href : passed.at(-1)?.href;
+      // A page without these blocks has no active item, even at its end.
+      const active = atEnd && passed.length > 0 ? frames.at(-1)?.href : passed.at(-1)?.href;
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const length = document.documentElement.scrollHeight - window.innerHeight;
       const progress = length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
@@ -54,7 +58,7 @@ function useScrollPosition() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [pathname]);
 
   return position;
 }
@@ -76,7 +80,7 @@ export function Header() {
         <div className="mx-auto flex w-full max-w-content items-center gap-2 px-4 py-2 phone:gap-3 phone:px-6 nav:gap-6 nav:px-gutter">
           <Link
             className="mr-auto flex flex-col rounded-control whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent nav:flex-1"
-            href="#top"
+            href="/#top"
           >
             <span className="font-mono text-caption tracking-label text-accent max-phone:tracking-brand">DESIGN FILM STUDIO</span>
             <span className="font-display text-lead tracking-brand text-ink nav:text-heading">
@@ -87,7 +91,7 @@ export function Header() {
             <Navigation activeHref={active} />
           </div>
           <div className="flex justify-end max-tiny:hidden nav:flex-1">
-            <Button href="#box-office">Book a talk</Button>
+            <Button href="/#box-office">Book a talk</Button>
           </div>
         </div>
       </header>

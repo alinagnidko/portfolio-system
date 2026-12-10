@@ -16,11 +16,11 @@ export type NavigationProps = {
 };
 
 const siteItems: NavigationItem[] = [
-  { label: "Now showing", href: "#now-showing" },
-  { label: "Showtimes", href: "#showtimes" },
-  { label: "Backstage", href: "#backstage" },
-  { label: "Resume", href: "#resume" },
-  { label: "Box office", href: "#box-office" },
+  { label: "Now showing", href: "/#now-showing" },
+  { label: "Showtimes", href: "/#showtimes" },
+  { label: "Backstage", href: "/#backstage" },
+  { label: "Resume", href: "/#resume" },
+  { label: "Box office", href: "/#box-office" },
 ];
 
 /** How long a chosen ticket stays highlighted before the menu closes, in milliseconds. */
