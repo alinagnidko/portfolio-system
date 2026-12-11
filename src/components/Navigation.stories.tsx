@@ -50,7 +50,7 @@ const meta = {
   argTypes: {
     activeHref: {
       control: "select",
-      options: ["", "/#now-showing", "/#showtimes", "/about", "/contact"],
+      options: ["", "/#top", "/#now-showing", "/#showtimes", "/about", "/contact"],
     },
     items: { control: false },
   },

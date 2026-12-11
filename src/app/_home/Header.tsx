@@ -32,9 +32,6 @@ const aboutFrames = [
 /** "Book a talk" leads to the contacts of the current page; other pages use the home page. */
 const talkTargets: Record<string, string> = { "/about": "/about#ticket", "/contact": "/contact#contact-form" };
 
-/** Blocks of the home page that have a page of their own in the header menu. */
-const headerTargets: Record<string, string> = { "/#backstage": "/about", "/#box-office": "/contact" };
-
 /** The block a frame stands for, if it is on this page. */
 function blockSelector(href?: string) {
   if (!href) return null;
@@ -105,8 +102,9 @@ export function Header() {
   const pathname = usePathname();
   const { past, active, offset, progress } = useScrollPosition(pathname);
   const onAbout = pathname === "/about";
-  // In the header, "Backstage" and "Box office" are pages of their own; their blocks on the home page light them up too
-  const page = pathname === "/about" || pathname === "/contact" ? pathname : undefined;
+  // The header shows which page this is: "Opening" is the home page, but on it "Showtimes" lights up at its block
+  const home = active === "/#showtimes" ? active : "/#top";
+  const page = pathname === "/" ? home : pathname === "/about" || pathname === "/contact" ? pathname : undefined;
   // The strip opens on a click or a tap only, so that it does not jump out near the scrollbar.
   const [open, setOpen] = useState(false);
 
@@ -126,7 +124,7 @@ export function Header() {
             </span>
           </Link>
           <div className="max-nav:order-last">
-            <Navigation activeHref={page ?? (active && headerTargets[active]) ?? active} />
+            <Navigation activeHref={page} />
           </div>
           <div className="flex justify-end max-tiny:hidden nav:flex-1">
             <Button href={talkTargets[pathname] ?? "/#box-office"}>Book a talk</Button>
