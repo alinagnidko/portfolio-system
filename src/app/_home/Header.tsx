@@ -15,7 +15,7 @@ const homeFrames = [
   { label: "Now showing" },
   { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/#backstage" },
-  { label: "Resume", href: "/#resume" },
+  { label: "Résumé", href: "/#resume" },
   { label: "Box office", href: "/#box-office" },
 ];
 
