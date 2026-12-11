@@ -89,6 +89,8 @@
   --spacing-anchor: 1.5rem;
   /* Height of the header, which stays at the top of the window */
   --spacing-header: 4.0625rem;
+  /* The same height where the header stays on a wide screen (jumps there ignore --spacing-header) */
+  --spacing-bar: 4.0625rem;
   /* Width of the film strip menu */
   --spacing-film: 8rem;
   /* What stays visible of the hidden strip: its holes */

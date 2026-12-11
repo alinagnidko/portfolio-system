@@ -29,6 +29,9 @@ const aboutFrames = [
   { label: "Box office", href: "/about#ticket" },
 ];
 
+/** "Book a talk" leads to the contacts of the current page; other pages use the home page. */
+const talkTargets: Record<string, string> = { "/about": "/about#ticket", "/contact": "/contact#contact-form" };
+
 /** The block a frame stands for, if it is on this page. */
 function blockSelector(href?: string) {
   if (!href) return null;
@@ -114,7 +117,7 @@ export function Header() {
             <Navigation activeHref={onAbout || active === "/#backstage" ? "/about" : active} />
           </div>
           <div className="flex justify-end max-tiny:hidden nav:flex-1">
-            <Button href="/#box-office">Book a talk</Button>
+            <Button href={talkTargets[pathname] ?? "/#box-office"}>Book a talk</Button>
           </div>
         </div>
       </header>
