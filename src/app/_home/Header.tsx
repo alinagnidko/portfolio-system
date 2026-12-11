@@ -11,6 +11,7 @@ import { ReelHandle } from "./ReelHandle";
 // The side strip shows the blocks of the current page.
 // "Now showing" gets its address when the projects block appears.
 const homeFrames = [
+  { label: "Opening", href: "/#top" },
   { label: "Now showing" },
   { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/#backstage" },
@@ -18,9 +19,9 @@ const homeFrames = [
   { label: "Box office", href: "/#box-office" },
 ];
 
-// The header leaves after the first screen, so "Home" is the way out of the page.
+// Every frame stays on its page; "Opening" is the first screen.
 const aboutFrames = [
-  { label: "Home", href: "/#top" },
+  { label: "Opening", href: "/about#top" },
   { label: "Off screen", href: "/about#off-screen" },
   { label: "How I work", href: "/about#process" },
   { label: "Filmography", href: "/about#filmography" },
