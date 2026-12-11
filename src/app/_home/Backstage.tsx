@@ -1,5 +1,6 @@
+import Image from "next/image";
+import photo from "@/assets/about/photo.jpg";
 import { Button } from "@/components/Button";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { SectionTitle } from "@/components/SectionTitle";
 import { resume } from "./contacts";
 
@@ -15,8 +16,12 @@ export function Backstage() {
       {/* Where "Resume" in the menu leads: the whole block on wide screens, the button on narrow ones */}
       <span className="anchor-bottom absolute max-nav:bottom-8 nav:top-0" id="resume" />
       <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 nav:flex-row nav:px-gutter">
-        {/* Replace with the photo (next/image, aspect-portrait) when it is ready. */}
-        <PhotoPlaceholder />
+        <Image
+          className="aspect-portrait h-auto w-full max-w-photo shrink-0 object-cover"
+          src={photo}
+          alt="Alina Hnidko in a red cinema seat with a bucket of popcorn"
+          sizes="(min-width: 64rem) 26rem, 100vw"
+        />
         <div className="flex flex-1 flex-col items-start gap-6 short:gap-3">
           <SectionTitle id="backstage-title">Backstage</SectionTitle>
           <p className="text-lead text-ink">

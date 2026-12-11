@@ -13,7 +13,7 @@ import { ReelHandle } from "./ReelHandle";
 const homeFrames = [
   { label: "Now showing" },
   { label: "Showtimes", href: "/#showtimes" },
-  { label: "Backstage", href: "/about" },
+  { label: "Backstage", href: "/#backstage" },
   { label: "Resume", href: "/#resume" },
   { label: "Box office", href: "/#box-office" },
 ];
@@ -31,8 +31,6 @@ const aboutFrames = [
 /** The block a frame stands for, if it is on this page. */
 function blockSelector(href?: string) {
   if (!href) return null;
-  // "Backstage" leads to its own page; on the home page its short block still lights it up.
-  if (href === "/about") return "#backstage";
   const hash = href.indexOf("#");
   return hash === -1 ? null : href.slice(hash);
 }
@@ -111,7 +109,8 @@ export function Header() {
             </span>
           </Link>
           <div className="max-nav:order-last">
-            <Navigation activeHref={onAbout ? "/about" : active} />
+            {/* In the header "Backstage" leads to its own page, and the block on the home page lights it up too */}
+            <Navigation activeHref={onAbout || active === "/#backstage" ? "/about" : active} />
           </div>
           <div className="flex justify-end max-tiny:hidden nav:flex-1">
             <Button href="/#box-office">Book a talk</Button>
