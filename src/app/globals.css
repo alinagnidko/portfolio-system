@@ -28,6 +28,9 @@
   --color-paper: #f4eedf;
   --color-paper-line: #cfc3ac;
   --color-paper-muted: #6b604f;
+  /* Poster backgrounds of the two cases that have no curtain color */
+  --color-poster-gold: #6b4a17;
+  --color-poster-indigo: #2c2a4a;
   /* Unlit stripes of the clapperboard */
   --color-stripe: #4a3f35;
   /* Width of the clapperboard form; narrower in a low window, so that it fits without scrolling */
@@ -67,6 +70,10 @@
   --text-title--line-height: 1.2;
   --text-quote: clamp(1.75rem, 5vw, 3.5rem);
   --text-quote--line-height: 1.2;
+
+  /* "About me": the name on the film strip */
+  --text-name: clamp(3rem, 5.5vw, 5rem);
+  --text-name--line-height: 1.08;
 
   /* Font weights */
   --font-weight-*: initial;
@@ -118,6 +125,13 @@
       transform: translateY(-10px);
     }
   }
+
+  /* "About me": round pictures, popcorn drawings, cards, the credits list */
+  --spacing-badge: 8.75rem;
+  --spacing-art: 16.5rem;
+  --container-card: 23.125rem;
+  --container-credits: 68rem;
+  --drop-shadow-card: 0 10px 11px rgb(0 0 0 / 0.45);
 
   /* Sizes of the first screen (the stage). Not for spacing between elements. */
   --spacing-curtain: clamp(4.5rem, 15vw, 13.5rem);
@@ -185,6 +199,9 @@
   --aspect-*: initial;
   --aspect-cover: 2 / 3;
   --aspect-portrait: 4 / 5;
+  /* Poster cover and the photo on the film strip of "About me" */
+  --aspect-poster: 365 / 420;
+  --aspect-film-photo: 640 / 500;
   /* Room above the clapperboard for its open stick */
   --aspect-clap-rise: 880 / 230;
 }
@@ -196,6 +213,8 @@
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-display: var(--font-oswald), sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* Handwritten notes */
+  --font-hand: var(--font-caveat), cursive;
 }
 
 @layer base {
@@ -363,4 +382,21 @@
   @media (prefers-reduced-motion: no-preference) {
     rotate: calc(var(--reel-progress, 0) * -3turn);
   }
+}
+
+/* Square holes along the edge of the big film strip on "About me". */
+@utility film-perforations {
+  height: 1.125rem;
+  background: repeating-linear-gradient(90deg, var(--color-surface) 0 1.5rem, transparent 1.5rem 2.75rem);
+}
+
+/* The open stick of a scene card: cream and dark slanted stripes. */
+@utility clapper-stripes-paper {
+  background: repeating-linear-gradient(120deg, var(--color-ink) 0 1.5rem, var(--color-surface) 1.5rem 3.25rem);
+}
+
+/* A beam of light falling on a poster. */
+@utility spotlight {
+  clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 30%, transparent), transparent);
 }

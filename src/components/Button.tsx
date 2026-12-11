@@ -12,6 +12,8 @@ export type ButtonProps = {
   size?: "md" | "lg";
   /** Значок кінохлопавки перед текстом. */
   icon?: boolean;
+  /** На екрані, вужчому за `breakpoint-nav`, кнопка займає всю ширину. Батьківський блок має бути flex-колонкою. */
+  stretch?: boolean;
   /** Вимкнений стан (`aria-disabled`): кнопка лишається у фокусі, але натискання нічого не робить. */
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою: чому вона недоступна. Показується лише разом із `disabled`. */
@@ -72,6 +74,7 @@ export function Button({
   variant = "primary",
   size = "md",
   icon = true,
+  stretch = false,
   disabled = false,
   disabledReason = "This action is not available yet.",
   href,
@@ -81,7 +84,8 @@ export function Button({
   const reasonId = useId();
   // A film frame brings its own padding.
   const frame = variant === "action" || variant === "action-idle";
-  const className = `${base} ${variants[variant]} ${frame ? "px-2" : sizes[size]}`;
+  const width = stretch ? "max-nav:self-stretch" : "";
+  const className = `${base} ${variants[variant]} ${frame ? "px-2" : sizes[size]} ${width}`;
   const holes = <span className={`film-sprockets block w-full ${variant === "action" ? "text-canvas" : "text-paper-muted"}`} aria-hidden="true" />;
   const content = frame ? (
     <span className="flex flex-col">
@@ -98,7 +102,7 @@ export function Button({
 
   // The wrapper is always there, so the button keeps keyboard focus when it becomes disabled.
   return (
-    <span className="inline-flex flex-col items-center gap-2">
+    <span className={`inline-flex flex-col items-center gap-2 ${width}`}>
       {href && !disabled ? (
         <Link className={className} href={href} onClick={onClick}>
           {content}

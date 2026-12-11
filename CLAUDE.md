@@ -22,7 +22,9 @@
 
 ## Компоненти
 
-Лежать у `src/components`, у кожного є сторінка в Storybook: `Button`, `ClapperForm`, `FilmStrip`, `Footer`, `FormField`, `Marquee`, `Navigation`, `PhotoPlaceholder`, `ScheduleRow`, `SectionTitle`, `TextLink`, `Ticket`, `WorkCard`.
+Лежать у `src/components`, у кожного є сторінка в Storybook: `Button`, `ClapperCard`, `ClapperForm`, `CreditList`, `FilmBand`, `FilmFrame`, `FilmPoster`, `FilmStrip`, `Footer`, `FormField`, `Marquee`, `Navigation`, `PhotoPlaceholder`, `PinnedNote`, `PopcornStep`, `Punchline`, `ScheduleRow`, `SectionTitle`, `TextLink`, `Ticket`, `TicketButton`, `TravelTicket`, `WorkCard`.
+
+Секції сторінок `/about` і `/contact` лежать у `src/components/sections`, секції головної — у `src/app/_home`.
 
 `FormField` — єдине текстове поле для форм, нового не створюй: один рядок або `multiline` для повідомлення, `autoComplete`, вигляд `board` для хлопавки, підказка `hint` під полем, власний `id` для посилань зі зведення помилок, прихований префікс «Error:» перед текстом помилки. Форма заявки відкривається вікном поверх сторінки з кнопки на квитку (`BoxOffice.tsx`), сама форма — `src/app/_home/ContactForm.tsx`: див. розділ «Форма заявки». Вона намальована як кінохлопавка: `ClapperForm` дає планки, дошку й кнопку, а поля — той самий `FormField` з `variant="board"`.
 

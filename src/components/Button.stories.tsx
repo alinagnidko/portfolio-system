@@ -13,6 +13,7 @@ const description = `
 ### Розміри
 - \`md\`, звичайний. На екрані, вужчому за \`breakpoint-phone\`, стає компактним: менший текст і без значка.
 - \`lg\`, великий.
+- \`stretch\`: на екрані, вужчому за \`breakpoint-nav\`, кнопка займає всю ширину flex-колонки. Вимкнено за замовчуванням.
 
 ### Стани
 - Default: як описано у варіантах. Усередині тонка напівпрозора рамка кольору тексту.
@@ -68,6 +69,7 @@ const meta = {
       table: { defaultValue: { summary: "This action is not available yet." } },
     },
     icon: { control: "boolean", table: { defaultValue: { summary: "true" } } },
+    stretch: { control: "boolean", table: { defaultValue: { summary: "false" } } },
     href: { control: "text" },
     type: {
       control: "select",
@@ -83,6 +85,7 @@ const meta = {
     disabled: false,
     disabledReason: "This action is not available yet.",
     icon: true,
+    stretch: false,
   },
 } satisfies Meta<typeof Button>;
 

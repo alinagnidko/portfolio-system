@@ -26,6 +26,19 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
   <ColorItem title="stripe" subtitle="Незаповнені смуги хлопавки" colors={{ stripe: "var(--color-stripe)" }} />
 </ColorPalette>
 
+Сторінка «About me»: кольори постерів `poster-gold` і `poster-indigo`, розмір тексту `text-name`, шрифт `font-hand`, розміри `spacing-badge`, `spacing-art`, `container-card`, `container-credits`, пропорції `aspect-poster` і `aspect-film-photo`, тінь `drop-shadow-card`, класи `film-perforations`, `clapper-stripes-paper`, `spotlight`.
+
+<ColorPalette>
+  <ColorItem title="poster" subtitle="Фон постерів ToolShare і StudySpace" colors={{ "poster-gold": "var(--color-poster-gold)", "poster-indigo": "var(--color-poster-indigo)" }} />
+</ColorPalette>
+
+<div className="sb-unstyled flex flex-col gap-4 bg-canvas p-6 text-ink">
+  <div className="font-hand text-ticket">font-hand · behind the scenes</div>
+  <div className="font-serif text-name">text-name</div>
+  <div className="film-perforations bg-board" />
+  <div className="clapper-stripes-paper h-8" />
+</div>
+
 ## Шкала тексту
 
 Від найменшого до найбільшого: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`. Розмір `text-display` плавно змінюється з шириною екрана. Розміри блоків сторінки (`text-copy`, `text-time`, `text-ticket`, `text-title`, `text-quote`) показані в розділі «Блоки сторінки».
