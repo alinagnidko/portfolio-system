@@ -22,7 +22,7 @@
 
 ## Компоненти
 
-Лежать у `src/components`, у кожного є сторінка в Storybook: `Button`, `ClapperCard`, `ClapperForm`, `CreditList`, `FilmBand`, `FilmFrame`, `FilmPoster`, `FilmStrip`, `Footer`, `FormField`, `Marquee`, `Navigation`, `PhotoPlaceholder`, `PinnedNote`, `PopcornStep`, `Punchline`, `ScheduleRow`, `SectionTitle`, `TextLink`, `Ticket`, `TicketButton`, `TravelTicket`, `WorkCard`.
+Лежать у `src/components`, у кожного є сторінка в Storybook: `Button`, `ClapperCard`, `ClapperForm`, `ContactList`, `CreditList`, `FilmBand`, `FilmFrame`, `FilmPoster`, `FilmStrip`, `Footer`, `FormField`, `Marquee`, `Navigation`, `PhotoPlaceholder`, `PinnedNote`, `PopcornStep`, `Punchline`, `ScheduleRow`, `SectionTitle`, `TextLink`, `Ticket`, `TicketButton`, `TravelTicket`, `WorkCard`, `WrapCard`.
 
 Секції сторінок `/about` і `/contact` лежать у `src/components/sections`, секції головної — у `src/app/_home`.
 

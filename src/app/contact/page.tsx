@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
-import { ContactChannels } from "@/components/sections/ContactChannels";
-import { ContactIntro } from "@/components/sections/ContactIntro";
-import { ContactMessage } from "@/components/sections/ContactMessage";
+import { ContactTicket } from "@/components/sections/ContactTicket";
 
 export const metadata: Metadata = {
-  title: "Контакти — Alina Hnidko",
-  description: "Розкажіть про проєкт або просто напишіть.",
+  title: "Contacts — Alina Hnidko",
+  description: "Write to me about a full-time UI/UX role or a project.",
 };
 
 export default function Contact() {
   return (
     <main>
-      <ContactIntro />
-      <ContactChannels />
-      <ContactMessage />
+      <ContactTicket />
     </main>
   );
 }

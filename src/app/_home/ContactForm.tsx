@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState, type FormEvent, type Mouse
 import { ClapperForm } from "@/components/ClapperForm";
 import { FormField } from "@/components/FormField";
 import { TextLink } from "@/components/TextLink";
+import { WrapCard } from "@/components/WrapCard";
 import { sendMessage } from "./actions";
 import { TRAP_NAME, fieldIds, fieldNames, initialState, isValid, texts, type FieldName } from "./contact-form";
 import { email } from "./contacts";
@@ -63,9 +64,7 @@ export function ContactForm({ onSent }: { onSent?: () => void }) {
       {/* Always on the page, so that screen readers hear the text put into it */}
       <div role="status">
         {state.status === "success" && (
-          <p className="rounded-control border border-success bg-surface p-6 text-center text-lead text-ink">
-            {texts.success}
-          </p>
+          <WrapCard message={texts.success} />
         )}
         {state.status === "failed" && (
           <p

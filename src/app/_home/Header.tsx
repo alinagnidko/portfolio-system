@@ -94,6 +94,8 @@ export function Header() {
   const pathname = usePathname();
   const { past, active, offset, progress } = useScrollPosition(pathname);
   const onAbout = pathname === "/about";
+  // In the header, "Backstage" and "Contacts" are pages of their own
+  const page = pathname === "/about" || pathname === "/contact" ? pathname : undefined;
   // The strip opens on a click or a tap only, so that it does not jump out near the scrollbar.
   const [open, setOpen] = useState(false);
 
@@ -114,7 +116,7 @@ export function Header() {
           </Link>
           <div className="max-nav:order-last">
             {/* In the header "Backstage" leads to its own page, and the block on the home page lights it up too */}
-            <Navigation activeHref={onAbout || active === "/#backstage" ? "/about" : active} />
+            <Navigation activeHref={page ?? (active === "/#backstage" ? "/about" : active)} />
           </div>
           <div className="flex justify-end max-tiny:hidden nav:flex-1">
             <Button href={talkTargets[pathname] ?? "/#box-office"}>Book a talk</Button>
