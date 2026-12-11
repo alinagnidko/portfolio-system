@@ -25,7 +25,7 @@ const aboutFrames = [
   { label: "How I work", href: "/about#process" },
   { label: "Filmography", href: "/about#filmography" },
   { label: "Credits", href: "/about#credits" },
-  { label: "Ticket", href: "/about#ticket" },
+  { label: "Box office", href: "/about#ticket" },
 ];
 
 /** The block a frame stands for, if it is on this page. */
