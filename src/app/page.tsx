@@ -1,7 +1,6 @@
 import { Marquee } from "@/components/Marquee";
 import { Backstage } from "./_home/Backstage";
 import { BoxOffice } from "./_home/BoxOffice";
-import { Showtimes } from "./_home/Showtimes";
 import { Stage, StageStatus } from "./_home/Stage";
 import { Valance } from "./_home/Valance";
 
@@ -31,7 +30,6 @@ export default function Home() {
           <StageStatus />
         </Stage>
       </section>
-      <Showtimes />
       <section className="screen-block px-4 py-section phone:px-6" aria-label="Design principle">
         <Marquee
           lines={["A good interface is", "like good editing:", "you don’t notice it", "until it breaks"]}

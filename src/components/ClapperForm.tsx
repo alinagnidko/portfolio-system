@@ -26,15 +26,23 @@ export type ClapperFormProps = {
 
 const STRIPES = 11;
 
+/** The corners of a stripe. With `flush` the first and the last one fill the end of the stick up to its edge. */
+function stripePoints(index: number, flush: boolean) {
+  const x = index * 80;
+  if (flush && index === 0) return "0,0 40,0 80,56 0,56";
+  if (flush && index === STRIPES - 1) return `${x},0 ${x + 80},0 ${x + 80},56 ${x + 40},56`;
+  return `${x},0 ${x + 40},0 ${x + 80},56 ${x + 40},56`;
+}
+
 /** A clapper stick: slanted stripes, the first `lit` of them gold. */
-function Stick({ lit }: { lit: number }) {
+export function ClapperStick({ lit, flush = false }: { lit: number; flush?: boolean }) {
   return (
     <svg className="block h-auto w-full bg-surface" viewBox="0 0 880 56" aria-hidden="true">
       {Array.from({ length: STRIPES }, (_, index) => (
         <polygon
           className={`transition-colors duration-300 ${index < lit ? "fill-accent" : "fill-stripe"}`}
           key={index}
-          points={`${index * 80},0 ${index * 80 + 40},0 ${index * 80 + 80},56 ${index * 80 + 40},56`}
+          points={stripePoints(index, flush)}
         />
       ))}
     </svg>
@@ -66,10 +74,10 @@ export function ClapperForm({
         className="origin-bottom-left transition-transform duration-500 ease-out motion-reduce:transition-none"
         style={{ rotate: `${(share - 1) * 16}deg` }}
       >
-        <Stick lit={lit} />
+        <ClapperStick lit={lit} />
       </div>
       <div className="mt-2">
-        <Stick lit={lit} />
+        <ClapperStick lit={lit} />
       </div>
       <div className="mt-2 border-2 border-ink bg-surface px-3 py-3 phone:px-6">
         {children}

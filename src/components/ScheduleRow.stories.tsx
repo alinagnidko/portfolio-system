@@ -14,7 +14,7 @@ const description = `
 \`accent\`, \`ink\`, \`ink-muted\`, \`divider\`; \`text-time\`, \`text-heading\`, \`text-copy\`, \`text-caption\`; \`spacing-show-time\`, \`spacing-show-title\`.
 
 ### Коли використовувати
-Так: послідовність кроків у блоці Showtimes, всередині \`ol\`. Ні: для карток чи довгих текстів.
+Так: послідовність кроків із часом, всередині \`ol\`. Ні: для карток чи довгих текстів.
 
 ### Як брати в код
 \`<ol><ScheduleRow time="10:00" title="Research" text="Competitors" /></ol>\`

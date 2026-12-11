@@ -12,7 +12,7 @@ const description = `
 Один вигляд. Верхня планка захлопується один раз; якщо в системі ввімкнено зменшення руху, вона одразу закрита.
 
 ### Токени
-Кольори \`accent\`, \`ink\`, \`ink-muted\`, \`surface\`; шрифти \`font-mono\`, \`font-display\`, \`font-hand\`; класи \`clapper-stripes\`, \`clapper-stripes-flip\`; анімація \`animate-clap\`; розмір \`max-w-tagline\`; відступи 3, 6.
+Кольори \`accent\`, \`ink\`, \`ink-muted\`, \`surface\`; шрифти \`font-mono\`, \`font-display\`, \`font-hand\`; планки \`ClapperStick\` з форми; анімація \`animate-clap\`; розмір \`max-w-tagline\`; відступи 2, 3, 6.
 
 ### Коли використовувати
 - Так: підтвердження, що повідомлення надіслано. Ставте всередину блоку з \`role="status"\`.

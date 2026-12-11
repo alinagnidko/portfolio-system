@@ -13,7 +13,6 @@ import { ReelHandle } from "./ReelHandle";
 const homeFrames = [
   { label: "Opening", href: "/#top" },
   { label: "Now showing" },
-  { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/#backstage" },
   { label: "Résumé", href: "/#resume" },
   { label: "Box office", href: "/#box-office" },
@@ -102,9 +101,8 @@ export function Header() {
   const pathname = usePathname();
   const { past, active, offset, progress } = useScrollPosition(pathname);
   const onAbout = pathname === "/about";
-  // The header shows which page this is: "Opening" is the home page, but on it "Showtimes" lights up at its block
-  const home = active === "/#showtimes" ? active : "/#top";
-  const page = pathname === "/" ? home : pathname === "/about" || pathname === "/contact" ? pathname : undefined;
+  // The header shows which page this is: "Opening" is the home page
+  const page = pathname === "/" ? "/#top" : pathname === "/about" || pathname === "/contact" ? pathname : undefined;
   // The strip opens on a click or a tap only, so that it does not jump out near the scrollbar.
   const [open, setOpen] = useState(false);
 

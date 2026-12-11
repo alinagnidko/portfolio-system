@@ -35,7 +35,7 @@ const description = `
 \`\`\`tsx
 import { Navigation } from "@/components/Navigation";
 
-<Navigation activeHref="/#showtimes" />
+<Navigation activeHref="/about" />
 <Navigation items={[{ label: "Work", href: "/work" }]} activeHref="/work" />
 \`\`\`
 `;
@@ -50,7 +50,7 @@ const meta = {
   argTypes: {
     activeHref: {
       control: "select",
-      options: ["", "/#top", "/#now-showing", "/#showtimes", "/about", "/contact"],
+      options: ["", "/#top", "/#now-showing", "/about", "/contact"],
     },
     items: { control: false },
   },
