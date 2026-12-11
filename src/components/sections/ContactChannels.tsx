@@ -1,12 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { behance, linkedin, resume } from "@/app/_home/contacts";
+import { behance, email, linkedin, resume } from "@/app/_home/contacts";
 import { Button } from "@/components/Button";
 import { TextLink } from "@/components/TextLink";
-
-// A placeholder address: replace it with the real one.
-const email = "hello@example.com";
 
 /** The ways to reach me: in a row on wide screens, one under another on narrow ones. */
 export function ContactChannels() {
