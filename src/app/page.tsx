@@ -8,7 +8,7 @@ import { Valance } from "./_home/Valance";
 export default function Home() {
   return (
     <main>
-      <section aria-label="Introduction" data-intro>
+      <section className="screen-intro" aria-label="Introduction" data-intro>
         <Valance />
         <Stage>
           {/* Poster in a double gold frame */}

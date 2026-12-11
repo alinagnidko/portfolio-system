@@ -369,6 +369,18 @@
   }
 }
 
+/*
+  The first screen, under the header: on wide screens the page does not rest half way past it, it
+  returns to the very top or goes on to the next block.
+*/
+@utility screen-intro {
+  @media (min-width: 64rem) {
+    scroll-snap-align: start;
+    /* The height of the header: the snap position is the top of the page */
+    scroll-margin-top: 4.0625rem;
+  }
+}
+
 /* Holes along the edge of a film frame, in the current text color. */
 @utility film-sprockets {
   height: 0.75rem;
