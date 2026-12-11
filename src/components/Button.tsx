@@ -20,6 +20,8 @@ export type ButtonProps = {
   disabledReason?: string;
   /** Адреса переходу. Якщо задана й кнопка не вимкнена, це посилання. */
   href?: string;
+  /** `href` веде на файл, який треба завантажити. */
+  download?: boolean;
   /** Тип кнопки у формі. Не діє, коли задано `href`. */
   type?: "button" | "submit";
   /** Дія після натискання. Не викликається, коли кнопка вимкнена. */
@@ -78,6 +80,7 @@ export function Button({
   disabled = false,
   disabledReason = "This action is not available yet.",
   href,
+  download = false,
   type = "button",
   onClick,
 }: ButtonProps) {
@@ -103,7 +106,12 @@ export function Button({
   // The wrapper is always there, so the button keeps keyboard focus when it becomes disabled.
   return (
     <span className={`inline-flex flex-col items-center gap-2 ${width}`}>
-      {href && !disabled ? (
+      {href && !disabled && download ? (
+        // A file, not a page: a plain link, so that the router does not try to open it
+        <a className={className} href={href} download onClick={onClick}>
+          {content}
+        </a>
+      ) : href && !disabled ? (
         <Link className={className} href={href} onClick={onClick}>
           {content}
         </Link>

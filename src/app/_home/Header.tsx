@@ -8,19 +8,37 @@ import { FilmStrip } from "@/components/FilmStrip";
 import { Navigation } from "@/components/Navigation";
 import { ReelHandle } from "./ReelHandle";
 
+// The side strip shows the blocks of the current page.
 // "Now showing" gets its address when the projects block appears.
-const frames = [
+const homeFrames = [
   { label: "Now showing" },
   { label: "Showtimes", href: "/#showtimes" },
-  { label: "Backstage", href: "/#backstage" },
+  { label: "Backstage", href: "/about" },
   { label: "Resume", href: "/#resume" },
   { label: "Box office", href: "/#box-office" },
 ];
 
+// The header leaves after the first screen, so "Home" is the way out of the page.
+const aboutFrames = [
+  { label: "Home", href: "/#top" },
+  { label: "Off screen", href: "/about#off-screen" },
+  { label: "How I work", href: "/about#process" },
+  { label: "Filmography", href: "/about#filmography" },
+  { label: "Credits", href: "/about#credits" },
+  { label: "Ticket", href: "/about#ticket" },
+];
+
+/** The block a frame stands for, if it is on this page. */
+function blockSelector(href?: string) {
+  if (!href) return null;
+  // "Backstage" leads to its own page; on the home page its short block still lights it up.
+  if (href === "/about") return "#backstage";
+  const hash = href.indexOf("#");
+  return hash === -1 ? null : href.slice(hash);
+}
+
 /** Where the visitor is: past the first screen or not, and in which block. */
-function useScrollPosition() {
-  // The header outlives a change of page, so the position is read again after one.
-  const pathname = usePathname();
+function useScrollPosition(pathname: string) {
   const [position, setPosition] = useState<{ past: boolean; active?: string; offset: number; progress: number }>({
     past: false,
     offset: 0,
@@ -28,6 +46,7 @@ function useScrollPosition() {
   });
 
   useEffect(() => {
+    const frames = pathname === "/about" ? aboutFrames : homeFrames;
     let frame = 0;
     function update() {
       const intro = document.querySelector("[data-intro]");
@@ -35,7 +54,8 @@ function useScrollPosition() {
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       // "Resume" is a button inside Backstage, not a block of its own.
       const passed = frames.filter((item) => item.href !== "/#resume").filter((item) => {
-        const block = item.href ? document.querySelector(item.href.slice(1)) : null;
+        const selector = blockSelector(item.href);
+        const block = selector ? document.querySelector(selector) : null;
         return block !== null && block.getBoundingClientRect().top <= window.innerHeight / 2;
       });
       // A page without these blocks has no active item, even at its end.
@@ -58,6 +78,7 @@ function useScrollPosition() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
+    // The header outlives a change of page, so the position is read again after one.
   }, [pathname]);
 
   return position;
@@ -68,7 +89,9 @@ function useScrollPosition() {
  * strip takes over: only its holes show, with a film reel as the scroll slider, at the right edge until pointed at.
  */
 export function Header() {
-  const { past, active, offset, progress } = useScrollPosition();
+  const pathname = usePathname();
+  const { past, active, offset, progress } = useScrollPosition(pathname);
+  const onAbout = pathname === "/about";
   // Touch screens have no hover, so a tap opens the strip.
   const [open, setOpen] = useState(false);
 
@@ -88,7 +111,7 @@ export function Header() {
             </span>
           </Link>
           <div className="max-nav:order-last">
-            <Navigation activeHref={active} />
+            <Navigation activeHref={onAbout ? "/about" : active} />
           </div>
           <div className="flex justify-end max-tiny:hidden nav:flex-1">
             <Button href="/#box-office">Book a talk</Button>
@@ -101,7 +124,7 @@ export function Header() {
         onClick={(event) => setOpen(!(event.target as Element).closest("a"))}
         onMouseLeave={() => setOpen(false)}
       >
-        <FilmStrip items={frames} activeHref={active} offset={offset} />
+        <FilmStrip items={onAbout ? aboutFrames : homeFrames} activeHref={active} offset={offset} />
       </div>
       {/* Below the strip in the stacking order: the open strip covers it */}
       <div className={`max-nav:hidden ${past ? "visible" : "invisible"}`}>

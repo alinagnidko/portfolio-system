@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { behance, linkedin } from "@/app/_home/contacts";
+import { behance, linkedin, resume } from "@/app/_home/contacts";
 import { Button } from "@/components/Button";
 import { TextLink } from "@/components/TextLink";
 
@@ -40,8 +40,7 @@ export function ContactChannels() {
             <TextLink href={behance.href}>{behance.label}</TextLink>
           </li>
           <li className="flex flex-col self-stretch nav:self-auto">
-            {/* Add the PDF, then give the button its href and remove "disabled". */}
-            <Button variant="secondary" icon={false} stretch disabled disabledReason="PDF скоро буде.">
+            <Button variant="secondary" icon={false} stretch href={resume} download>
               Резюме (PDF)
             </Button>
           </li>

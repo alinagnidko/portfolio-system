@@ -7,7 +7,7 @@ const rows = [{ label: "Email", text: email, href: `mailto:${email}` }, telegram
 /** Contacts on a cinema ticket, as on the home page, but the button writes an email. */
 export function AboutTicket() {
   return (
-    <section className="screen-block flex flex-col items-center gap-8 px-4 py-section text-center phone:px-6" aria-labelledby="ticket-title">
+    <section id="ticket" className="anchor-section screen-block flex flex-col items-center gap-8 px-4 py-section text-center phone:px-6" aria-labelledby="ticket-title">
       <SectionTitle id="ticket-title" subtitle="I solemnly swear I’m up to good design." subtitleFont="serif">
         Get a ticket
       </SectionTitle>

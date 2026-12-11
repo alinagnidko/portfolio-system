@@ -23,7 +23,7 @@ const trips = [
 /** Behind the scenes: three facts as clapperboards and the places still to visit. */
 export function AboutOffScreen() {
   return (
-    <section className="screen-block py-section" aria-labelledby="off-screen-title">
+    <section id="off-screen" className="anchor-section screen-block py-section" aria-labelledby="off-screen-title">
       <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 nav:px-gutter">
         <SectionTitle id="off-screen-title" subtitle="behind the scenes of me">
           Off screen

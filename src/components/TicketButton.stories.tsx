@@ -8,6 +8,7 @@ const description = `
 - \`children\`: текст.
 - \`tag\`: напис на корінці.
 - \`href\`: адреса.
+- \`download\`: \`href\` веде на файл, і кнопка його завантажує.
 - \`disabledReason\`: пояснення під вимкненою кнопкою.
 
 ### Токени
@@ -28,7 +29,7 @@ const meta = {
   component: TicketButton,
   tags: ["autodocs"],
   parameters: { docs: { description: { component: description } } },
-  argTypes: { href: { control: "text" } },
+  argTypes: { href: { control: "text" }, download: { control: "boolean" } },
   args: { children: "Get my résumé", tag: "PDF", disabledReason: "The PDF is coming soon.", href: "" },
   decorators: [
     (Story) => (

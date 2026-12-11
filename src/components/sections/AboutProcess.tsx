@@ -17,7 +17,7 @@ const steps = [
 /** How I work: from kernels to a full bucket of popcorn. */
 export function AboutProcess() {
   return (
-    <section className="screen-block bg-surface py-section" aria-labelledby="process-title">
+    <section id="process" className="anchor-section screen-block bg-surface py-section" aria-labelledby="process-title">
       <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 nav:px-gutter">
         <SectionTitle id="process-title" subtitle="every idea starts small">
           How I work

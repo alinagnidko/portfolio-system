@@ -8,6 +8,8 @@ export type TicketButtonProps = {
   tag: string;
   /** Адреса. Без неї кнопка вимкнена. */
   href?: string;
+  /** `href` веде на файл, який треба завантажити. */
+  download?: boolean;
   /** Пояснення під вимкненою кнопкою. */
   disabledReason?: string;
 };
@@ -17,7 +19,7 @@ const shape =
 const bite = "absolute top-1/2 size-4 -translate-y-1/2 rounded-full bg-surface";
 
 /** Кнопка у вигляді квитка з корінцем. Ставте на фон `surface`: вирізи мають його колір. */
-export function TicketButton({ children, tag, href, disabledReason = "This action is not available yet." }: TicketButtonProps) {
+export function TicketButton({ children, tag, href, download = false, disabledReason = "This action is not available yet." }: TicketButtonProps) {
   const reasonId = useId();
   const content = (
     <>
@@ -30,7 +32,11 @@ export function TicketButton({ children, tag, href, disabledReason = "This actio
 
   return (
     <span className="inline-flex flex-col items-start gap-2">
-      {href ? (
+      {href && download ? (
+        <a className={`${shape} transition-colors hover:bg-accent-hover`} href={href} download>
+          {content}
+        </a>
+      ) : href ? (
         <Link className={`${shape} transition-colors hover:bg-accent-hover`} href={href}>
           {content}
         </Link>

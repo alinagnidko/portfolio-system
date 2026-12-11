@@ -1,6 +1,7 @@
 import { Button } from "@/components/Button";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { SectionTitle } from "@/components/SectionTitle";
+import { resume } from "./contacts";
 
 const facts = [
   { value: "Figma", label: "main tool" },
@@ -36,8 +37,7 @@ export function Backstage() {
             ))}
           </dl>
           <div>
-            {/* Add the PDF, then give the button its href and remove "disabled". */}
-            <Button variant="secondary" icon={false} disabled disabledReason="The PDF is coming soon.">
+            <Button variant="secondary" icon={false} href={resume} download>
               Download résumé (PDF)
             </Button>
           </div>

@@ -12,3 +12,6 @@ export const behance = {
   text: "behance.net/eb38b26f",
   href: "https://www.behance.net/eb38b26f",
 };
+
+/** The résumé file in "public". */
+export const resume = "/Alina_Hnidko_Designer_Resume.pdf";

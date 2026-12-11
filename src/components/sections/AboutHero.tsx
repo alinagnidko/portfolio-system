@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { resume } from "@/app/_home/contacts";
 import photo from "@/assets/about/photo.jpg";
 import rocket from "@/assets/about/rocket.svg";
 import { FilmBand } from "@/components/FilmBand";
@@ -44,8 +45,7 @@ export function AboutHero() {
           <p className="font-serif text-heading text-ink">
             I know films by heart. Now I design screens, frame by frame.
           </p>
-          {/* Add the PDF, then give the button its href. */}
-          <TicketButton tag="PDF" disabledReason="The PDF is coming soon.">
+          <TicketButton tag="PDF" href={resume} download>
             Get my résumé
           </TicketButton>
           <p className="font-mono text-body text-ink">

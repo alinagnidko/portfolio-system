@@ -11,7 +11,7 @@ const films = [
 /** The three projects, drawn as film posters. */
 export function AboutFilmography() {
   return (
-    <section className="screen-block py-section" aria-labelledby="filmography-title">
+    <section id="filmography" className="anchor-section screen-block py-section" aria-labelledby="filmography-title">
       <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 nav:px-gutter">
         <SectionTitle id="filmography-title">Filmography</SectionTitle>
         <ul className="grid w-full gap-8 nav:grid-cols-3">
