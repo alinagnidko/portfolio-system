@@ -13,6 +13,7 @@ import { ReelHandle } from "./ReelHandle";
 const homeFrames = [
   { label: "Opening", href: "/#top" },
   { label: "Now showing" },
+  { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/#backstage" },
   { label: "Résumé", href: "/#resume" },
   { label: "Box office", href: "/#box-office" },
