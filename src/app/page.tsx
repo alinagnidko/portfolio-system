@@ -24,7 +24,7 @@ export default function Home() {
                 goal faster.
               </p>
               <p className="mt-4 text-balance font-mono text-caption text-ink-muted nav:text-body">
-                UI/UX &amp; interaction designer · Bulgaria
+                UI/UX &amp; interaction designer · Bulgaria · ready to relocate
               </p>
             </div>
           </div>

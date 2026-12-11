@@ -8,7 +8,7 @@ import { AboutTicket } from "@/components/sections/AboutTicket";
 
 export const metadata: Metadata = {
   title: "About me — Alina Hnidko",
-  description: "UI/UX designer based in Bulgaria: behind the scenes, how I work, projects and contacts.",
+  description: "UI/UX designer based in Bulgaria, ready to relocate: behind the scenes, how I work, projects and contacts.",
 };
 
 export default function About() {

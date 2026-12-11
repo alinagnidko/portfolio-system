@@ -11,8 +11,8 @@ const films = [
 /** The three projects, drawn as film posters. */
 export function AboutFilmography() {
   return (
-    <section id="filmography" className="anchor-section screen-block py-section" aria-labelledby="filmography-title">
-      <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 nav:px-gutter">
+    <section id="filmography" className="anchor-section screen-block py-section short:py-2" aria-labelledby="filmography-title">
+      <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 short:gap-3 nav:px-gutter">
         <SectionTitle id="filmography-title">Filmography</SectionTitle>
         <ul className="grid w-full gap-8 nav:grid-cols-3">
           {films.map((film) => (

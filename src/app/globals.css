@@ -129,7 +129,8 @@
   /* "About me": round pictures, popcorn drawings, cards, the credits list */
   --spacing-badge: 8.75rem;
   --spacing-art: 16.5rem;
-  --container-card: 23.125rem;
+  /* Cards and posters get narrower, and so lower, in a low window */
+  --container-card: min(23.125rem, 50svh);
   --container-credits: 68rem;
   --drop-shadow-card: 0 10px 11px rgb(0 0 0 / 0.45);
 
@@ -141,7 +142,10 @@
   /* Pelmet canvas: a little taller than the pelmet, so the hem can hang below it */
   --spacing-valance-canvas: 3.375rem;
   --spacing-valance-canvas-narrow: 2.75rem;
-  --spacing-stage: 43.6875rem;
+  /* No taller than what is left of the window under the header and the pelmet */
+  --spacing-stage: min(43.6875rem, calc(100svh - 6.5625rem));
+  /* The first screen of "About me" ends where the window ends */
+  --spacing-below-header: calc(100svh - 4.0625rem);
   --spacing-stage-top: 5.1875rem;
   --spacing-stage-top-narrow: 3rem;
   --spacing-poster-height: 24.125rem;
@@ -230,6 +234,16 @@
     :root {
       --spacing-header: 0rem;
       scroll-snap-type: y proximity;
+    }
+  }
+
+  /*
+    Wide but low screens (a laptop with enlarged text): the whole site gets a little smaller, so that
+    a block fits into the window. Never below 13px of 16, so that zooming still works.
+  */
+  @media (min-width: 64rem) {
+    :root {
+      font-size: clamp(81.25%, 1.98vh, 100%);
     }
   }
 

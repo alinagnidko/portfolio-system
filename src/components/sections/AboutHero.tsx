@@ -14,7 +14,7 @@ import { TicketButton } from "@/components/TicketButton";
  */
 export function AboutHero() {
   return (
-    <section className="screen-block overflow-hidden bg-surface py-section" aria-labelledby="about-title" data-intro>
+    <section className="overflow-hidden bg-surface py-section short:py-2 nav:flex nav:min-h-below-header nav:flex-col nav:justify-center" aria-labelledby="about-title" data-intro>
       <FilmBand>
         <FilmFrame label="SCENE 1">
           <p className="font-mono text-body tracking-label text-accent">UI/UX DESIGNER</p>

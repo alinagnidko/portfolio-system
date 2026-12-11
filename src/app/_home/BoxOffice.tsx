@@ -9,7 +9,8 @@ import { behance, email, linkedin, telegram } from "./contacts";
 const rows = [{ label: "Email", text: email, href: `mailto:${email}` }, telegram, linkedin, behance];
 
 /** Contacts, drawn as a cinema ticket. Its button opens the message form in a window over the page. */
-export function BoxOffice() {
+/** Without props it is the block of the home page; another page gives its own id and a subtitle. */
+export function BoxOffice({ id = "box-office", subtitle }: { id?: string; subtitle?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sent = useRef(false);
   // A new number gives a fresh, empty form.
@@ -30,10 +31,12 @@ export function BoxOffice() {
   return (
     <section
       className="anchor-section screen-block flex flex-col items-center gap-8 px-4 py-section text-center phone:px-6"
-      id="box-office"
-      aria-labelledby="box-office-title"
+      id={id}
+      aria-labelledby={`${id}-title`}
     >
-      <SectionTitle id="box-office-title">Get a ticket</SectionTitle>
+      <SectionTitle id={`${id}-title`} subtitle={subtitle} subtitleFont="serif">
+        Get a ticket
+      </SectionTitle>
       <div className="w-full text-left">
         <Ticket
           eyebrow="Admit one · open to work"

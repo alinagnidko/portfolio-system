@@ -5,7 +5,7 @@ import { resume } from "./contacts";
 
 const facts = [
   { value: "Figma", label: "main tool" },
-  { value: "Bulgaria", label: "based in" },
+  { value: "Bulgaria", label: "based in · ready to relocate" },
 ];
 
 /** About me, and the resume. */
