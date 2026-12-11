@@ -23,7 +23,7 @@ const trips = [
 /** Behind the scenes: three facts as clapperboards and the places still to visit. */
 export function AboutOffScreen() {
   return (
-    <section id="off-screen" className="anchor-section screen-block py-section short:py-2" aria-labelledby="off-screen-title">
+    <section id="off-screen" className="anchor-section screen-block py-8" aria-labelledby="off-screen-title">
       <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 short:gap-3 nav:px-gutter">
         <SectionTitle id="off-screen-title" subtitle="behind the scenes of me">
           Off screen
@@ -35,7 +35,7 @@ export function AboutOffScreen() {
           ))}
         </div>
         <div className="flex w-full flex-col gap-4 short:gap-2">
-          <p className="font-hand text-ticket font-bold text-ink">to be continued...</p>
+          <p className="font-hand text-ticket font-bold text-ink short:text-heading">to be continued...</p>
           <div className="relative">
             {/* The dotted route with a paper plane runs behind the tickets */}
             <Image className="absolute inset-x-0 -top-8 hidden h-auto w-full nav:block" src={route} alt="" />

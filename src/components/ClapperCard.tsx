@@ -24,7 +24,7 @@ export function ClapperCard({ scene, title, image, caption, tilt = "none" }: Cla
         <p className="self-start font-mono text-caption tracking-label text-accent">{scene}</p>
         <h3 className="font-display text-heading font-bold uppercase text-accent">{title}</h3>
         <Image className="size-badge" src={image} alt="" />
-        <p className="text-balance font-hand text-heading font-bold text-ink">{caption}</p>
+        <p className="text-balance font-hand text-heading font-bold text-ink short:text-lead">{caption}</p>
       </div>
     </article>
   );

@@ -127,10 +127,10 @@
   }
 
   /* "About me": round pictures, popcorn drawings, cards, the credits list */
-  --spacing-badge: 8.75rem;
+  --spacing-badge: min(8.75rem, 17svh);
   --spacing-art: 16.5rem;
   /* Cards and posters get narrower, and so lower, in a low window */
-  --container-card: min(23.125rem, 50svh);
+  --container-card: min(23.125rem, 47svh);
   --container-credits: 68rem;
   --drop-shadow-card: 0 10px 11px rgb(0 0 0 / 0.45);
 
