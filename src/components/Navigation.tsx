@@ -19,8 +19,7 @@ const siteItems: NavigationItem[] = [
   { label: "Now showing", href: "/#now-showing" },
   { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/about" },
-  { label: "Call sheet", href: "/contact" },
-  { label: "Box office", href: "/#box-office" },
+  { label: "Box office", href: "/contact" },
 ];
 
 /** How long a chosen ticket stays highlighted before the menu closes, in milliseconds. */

@@ -20,7 +20,7 @@ type BoxOfficeProps = {
 
 /** Without props it is the block of the home page; other pages give their own. */
 export function BoxOffice({ id = "box-office", subtitle, alone = false, children }: BoxOfficeProps) {
-  const place = alone ? "nav:min-h-below-header nav:justify-center nav:scroll-mt-bar" : "anchor-section screen-block";
+  const place = alone ? "nav:min-h-below-header nav:snap-start nav:justify-center nav:scroll-mt-bar" : "anchor-section screen-block";
   const dialog = useRef<HTMLDialogElement>(null);
   const sent = useRef(false);
   // A new number gives a fresh, empty form.
