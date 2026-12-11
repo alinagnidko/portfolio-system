@@ -38,7 +38,7 @@ export const texts = {
   submit: "Action!",
   sending: "Sending…",
   sendingReason: "Your message is on its way.",
-  success: "Thank you! Your message has been sent.",
+  success: "Thank you! Your message has been sent. I’ll reply within one working day.",
   /** Followed by the email address. */
   failure: "Your message wasn’t sent. Try again or write to me at",
 };

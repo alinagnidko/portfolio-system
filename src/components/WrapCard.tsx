@@ -12,7 +12,7 @@ export type WrapCardProps = {
 /** Хлопавка, що захлопується: кадр знято. Показується замість форми після надсилання. */
 export function WrapCard({ message, label = "Scene 3 / 3 · Wrapped", title = "That’s a wrap!", note = "talk soon" }: WrapCardProps) {
   return (
-    <div className="mx-auto w-full max-w-card text-center">
+    <div className="mx-auto w-full max-w-tagline text-center">
       <div className="clapper-stripes-flip h-6 origin-bottom-left motion-safe:animate-clap" aria-hidden="true" />
       <div className="clapper-stripes h-4" aria-hidden="true" />
       <div className="flex flex-col items-center gap-3 rounded-control border-2 border-accent bg-surface p-6">
