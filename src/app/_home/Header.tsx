@@ -39,6 +39,14 @@ function blockSelector(href?: string) {
   return hash === -1 ? null : href.slice(hash);
 }
 
+/**
+ * The element on the page that is shown. Next.js keeps the page just left in the document, hidden,
+ * so a plain query could find a block of that page.
+ */
+function onScreen(selector: string) {
+  return Array.from(document.querySelectorAll(selector)).find((element) => element.getClientRects().length > 0) ?? null;
+}
+
 /** Where the visitor is: past the first screen or not, and in which block. */
 function useScrollPosition(pathname: string) {
   const [position, setPosition] = useState<{ past: boolean; active?: string; offset: number; progress: number }>({
@@ -51,13 +59,13 @@ function useScrollPosition(pathname: string) {
     const frames = pathname === "/about" ? aboutFrames : homeFrames;
     let frame = 0;
     function update() {
-      const intro = document.querySelector("[data-intro]");
+      const intro = onScreen("[data-intro]");
       const past = intro ? intro.getBoundingClientRect().bottom < window.innerHeight / 2 : false;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       // "Resume" is a button inside Backstage, not a block of its own.
       const passed = frames.filter((item) => item.href !== "/#resume").filter((item) => {
         const selector = blockSelector(item.href);
-        const block = selector ? document.querySelector(selector) : null;
+        const block = selector ? onScreen(selector) : null;
         return block !== null && block.getBoundingClientRect().top <= window.innerHeight / 2;
       });
       // A page without these blocks has no active item, even at its end.

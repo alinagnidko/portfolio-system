@@ -7,7 +7,7 @@
 Код: `src/app/_home/Header.tsx`, меню: `src/components/Navigation.tsx`.
 
 - «DESIGN FILM STUDIO» і «ALINA HNIDKO»: посилання на початок головної (`/#top`).
-- Меню: Now showing, Showtimes, Backstage, Contacts, Box office. «Backstage» веде на сторінку `/about`, «Contacts» на сторінку `/contact`, решта пунктів на блоки головної.
+- Меню: Now showing, Showtimes, Backstage, Call sheet, Box office. «Backstage» веде на сторінку `/about`, «Call sheet» на сторінку `/contact`, решта пунктів на блоки головної.
 - Кнопка «Book a talk» веде до контактів поточної сторінки: `/#box-office`, `/about#ticket`, `/contact#contact-form`.
 - На широкому екрані після першого екрана замість шапки збоку з'являється кіноплівка з меню й котушкою-повзунком (панель виїжджає по натисканню або з клавіатури, а не від наведення). «Now showing» на плівці позначений «soon».
 - На вузькому екрані меню відкривається кнопкою, пункти намальовані квитками «Scene 01–05».

@@ -19,7 +19,7 @@ const siteItems: NavigationItem[] = [
   { label: "Now showing", href: "/#now-showing" },
   { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/about" },
-  { label: "Contacts", href: "/contact" },
+  { label: "Call sheet", href: "/contact" },
   { label: "Box office", href: "/#box-office" },
 ];
 

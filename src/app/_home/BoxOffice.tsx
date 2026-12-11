@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { SectionTitle } from "@/components/SectionTitle";
 import { Ticket } from "@/components/Ticket";
 import { ContactForm } from "./ContactForm";
@@ -9,8 +9,18 @@ import { behance, email, linkedin, telegram } from "./contacts";
 const rows = [{ label: "Email", text: email, href: `mailto:${email}` }, telegram, linkedin, behance];
 
 /** Contacts, drawn as a cinema ticket. Its button opens the message form in a window over the page. */
-/** Without props it is the block of the home page; another page gives its own id and a subtitle. */
-export function BoxOffice({ id = "box-office", subtitle }: { id?: string; subtitle?: string }) {
+type BoxOfficeProps = {
+  id?: string;
+  subtitle?: string;
+  /** The block is the whole page: it fills the window under the header, which stays there. */
+  alone?: boolean;
+  /** What stands under the ticket. */
+  children?: ReactNode;
+};
+
+/** Without props it is the block of the home page; other pages give their own. */
+export function BoxOffice({ id = "box-office", subtitle, alone = false, children }: BoxOfficeProps) {
+  const place = alone ? "nav:min-h-below-header nav:justify-center nav:scroll-mt-bar" : "anchor-section screen-block";
   const dialog = useRef<HTMLDialogElement>(null);
   const sent = useRef(false);
   // A new number gives a fresh, empty form.
@@ -30,7 +40,7 @@ export function BoxOffice({ id = "box-office", subtitle }: { id?: string; subtit
 
   return (
     <section
-      className="anchor-section screen-block flex flex-col items-center gap-8 px-4 py-section text-center phone:px-6"
+      className={`${place} flex flex-col items-center gap-8 px-4 py-section text-center phone:px-6 short:gap-4 short:py-4`}
       id={id}
       aria-labelledby={`${id}-title`}
     >
@@ -49,6 +59,7 @@ export function BoxOffice({ id = "box-office", subtitle }: { id?: string; subtit
           onAction={() => dialog.current?.showModal()}
         />
       </div>
+      {children}
       <dialog
         className="m-auto max-h-dvh w-full max-w-box-office rounded-card border border-line bg-canvas text-ink backdrop:bg-surface/97"
         ref={dialog}
