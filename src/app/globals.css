@@ -332,11 +332,12 @@
   }
 }
 
-/* The strip hides past the right edge and slides in when pointed at, focused or tapped. */
+/* The strip hides past the right edge and slides in when clicked, tapped or focused from the keyboard. */
 @utility film-drawer {
   translate: calc(100% - var(--spacing-peek)) 0;
+  /* The holes left in sight can be clicked */
+  cursor: pointer;
 
-  &:hover,
   &:has(:focus-visible),
   &[data-open] {
     translate: 0 0;

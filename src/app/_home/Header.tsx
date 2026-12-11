@@ -84,13 +84,13 @@ function useScrollPosition(pathname: string) {
 
 /**
  * Site header. It stays at the top; on wide screens it leaves after the first screen, and a film
- * strip takes over: only its holes show, with a film reel as the scroll slider, at the right edge until pointed at.
+ * strip takes over: only its holes show, with a film reel as the scroll slider, at the right edge until clicked.
  */
 export function Header() {
   const pathname = usePathname();
   const { past, active, offset, progress } = useScrollPosition(pathname);
   const onAbout = pathname === "/about";
-  // Touch screens have no hover, so a tap opens the strip.
+  // The strip opens on a click or a tap only, so that it does not jump out near the scrollbar.
   const [open, setOpen] = useState(false);
 
   return (
