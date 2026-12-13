@@ -98,8 +98,9 @@ function useScrollPosition(pathname: string) {
  * Site header. It stays at the top; on wide screens it leaves after the first screen, and a film
  * strip takes over: only its holes show, with a film reel as the scroll slider, at the right edge until clicked.
  */
-export function Header() {
-  const pathname = usePathname();
+export function Header({ path }: { path?: string }) {
+  const route = usePathname();
+  const pathname = path ?? route;
   const { past, active, offset, progress } = useScrollPosition(pathname);
   const onAbout = pathname === "/about";
   // The header shows which page this is: "Opening" is the home page
