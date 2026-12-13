@@ -251,12 +251,15 @@
   }
 
   /*
-    Wide but low screens (a laptop with enlarged text): the whole site gets a little smaller, so that
-    a block fits into the window. Never below 13px of 16, so that zooming still works.
+    Wide screens: the whole site follows the size of the window, so that a block fits into a low one
+    (a laptop with enlarged text) and fills a big one. It grows only when the window is both wider
+    than 1440px and taller than 808px. From 13px to 22px of 16, so that zooming still works.
+    The first screen always ends where the window ends.
   */
   @media (min-width: 64rem) {
     :root {
-      font-size: clamp(81.25%, 1.98vh, 100%);
+      font-size: clamp(81.25%, min(1.98vh, max(100%, 1.11vw)), 137.5%);
+      --spacing-stage: calc(100svh - 6.5625rem);
     }
   }
 

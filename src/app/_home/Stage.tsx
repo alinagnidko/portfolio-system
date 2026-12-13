@@ -19,7 +19,7 @@ export function Stage({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className="group relative flex min-h-stage flex-col items-center overflow-hidden px-curtain pt-stage-top pb-8 film-grain max-nav:px-curtain-narrow max-nav:pt-stage-top-narrow"
+      className="group relative flex min-h-stage flex-col items-center overflow-hidden px-curtain pt-stage-top pb-8 film-grain nav:justify-centermax-nav:px-curtain-narrow max-nav:pt-stage-top-narrow"
       ref={stageRef}
     >
       <canvas
