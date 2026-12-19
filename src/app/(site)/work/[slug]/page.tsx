@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CaseText } from "../../../_work/CaseText";
+import { getPreviewWork } from "../../../_preview/preview";
 import { getWork, getWorkSlugs } from "../../../_work/work";
 
 export async function generateStaticParams() {
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 export default function WorkPage({ params }: PageProps<"/work/[slug]">) {
   // The page frame is ready at build time, the case itself is read inside Suspense.
   return (
-    <main className="pt-header pb-section">
+    <main className="pb-section">
       <Suspense fallback={null}>
         <Case params={params} />
       </Suspense>
@@ -34,7 +35,9 @@ export default function WorkPage({ params }: PageProps<"/work/[slug]">) {
 }
 
 async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
-  const work = await getWork((await params).slug);
+  const { slug } = await params;
+  // In the preview mode the case is read fresh, drafts included; visitors get the built version.
+  const work = (await getPreviewWork(slug)) ?? (await getWork(slug));
   if (!work) notFound();
 
   const facts = [
@@ -46,7 +49,7 @@ async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] })
   return (
     <>
       <article className="mx-auto flex w-full max-w-content flex-col gap-8 px-6 py-section nav:px-gutter">
-        <Link className="w-fit rounded-control font-sans text-body text-ink-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="/#showtimes">
+        <Link className="w-fit rounded-control font-sans text-body text-ink-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="/work">
           ← All works
         </Link>
 

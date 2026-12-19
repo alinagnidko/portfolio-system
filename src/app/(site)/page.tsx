@@ -1,6 +1,7 @@
 import { Marquee } from "@/components/Marquee";
 import { Backstage } from "../_home/Backstage";
 import { BoxOffice } from "../_home/BoxOffice";
+import { NowShowing } from "../_home/NowShowing";
 import { Showtimes } from "../_home/Showtimes";
 import { Intro } from "../_home/Intro";
 
@@ -8,6 +9,7 @@ export default function Home() {
   return (
     <main>
       <Intro />
+      <NowShowing />
       <Showtimes />
       <section className="screen-block px-4 py-section phone:px-6" aria-label="Design principle">
         <Marquee

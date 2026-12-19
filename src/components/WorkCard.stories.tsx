@@ -36,7 +36,7 @@ import { WorkCard } from "@/components/WorkCard";
 />
 \`\`\`
 
-Картинки кладіть у \`src/assets\` та імпортуйте: файли з \`public\` у Storybook не видно.
+Картинки кладіть у \`src/assets\` та імпортуйте: файли з \`public\` у Storybook не видно. На сайті обкладинки кейсів приходять з CMS як адреса з \`public\` (рядок): \`cover\` приймає і імпорт, і такий рядок.
 `;
 
 const meta = {

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { behance, linkedin } from "../_home/contacts";
 import { Header } from "../_home/Header";
+import { PreviewBanner } from "../_preview/PreviewBanner";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -23,6 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVariables}>
       <body>
+        <Suspense fallback={null}>
+          <PreviewBanner />
+        </Suspense>
         <Header />
         {children}
         <div className="snap-end">

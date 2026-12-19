@@ -24,14 +24,37 @@ export async function getWorkSlugs() {
   return entries.filter((entry) => !entry.entry.draft).map((entry) => entry.slug);
 }
 
+/** The cases for the lists: not drafts, in the order set in the admin (1 goes first). */
+export async function getWorks() {
+  "use cache";
+  const entries = await reader.collections.work.all();
+  return entries
+    .filter((entry) => !entry.entry.draft)
+    .sort((a, b) => a.entry.order - b.entry.order)
+    .map(({ slug, entry }) => ({
+      slug,
+      title: entry.title,
+      description: entry.shortDescription,
+      cover: entry.cover ?? "",
+      coverAlt: entry.coverAlt,
+    }));
+}
+
+type WorkReader = typeof reader;
+
+/** Reads one case and turns its text into a tree of tags. `drafts` says if a draft may be shown. */
+export async function readWork(source: WorkReader, slug: string, drafts: boolean) {
+  const entry = await source.collections.work.read(slug);
+  if (!entry || (entry.draft && !drafts)) return null;
+
+  const { node } = await entry.caseText();
+  // The text can go through the cache, so it is turned into plain JSON here.
+  const content = JSON.parse(JSON.stringify(Markdoc.transform(node as never, markdocConfig))) as unknown;
+  return { ...entry, caseText: undefined, content };
+}
+
 /** One case with its text, or `null` if there is no such case or it is a draft. */
 export async function getWork(slug: string) {
   "use cache";
-  const entry = await reader.collections.work.read(slug);
-  if (!entry || entry.draft) return null;
-
-  const { node } = await entry.caseText();
-  // The text goes through the cache as plain JSON, so it is turned into a tree of tags here.
-  const content = JSON.parse(JSON.stringify(Markdoc.transform(node as never, markdocConfig))) as unknown;
-  return { ...entry, caseText: undefined, content };
+  return readWork(reader, slug, false);
 }

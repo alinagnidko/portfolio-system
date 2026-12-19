@@ -12,7 +12,7 @@ import { ReelHandle } from "./ReelHandle";
 // "Now showing" gets its address when the projects block appears.
 const homeFrames = [
   { label: "Opening", href: "/#top" },
-  { label: "Now showing" },
+  { label: "Now showing", href: "/#now-showing" },
   { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/#backstage" },
   { label: "Résumé", href: "/#resume" },
@@ -104,7 +104,14 @@ export function Header({ path }: { path?: string }) {
   const { past, active, offset, progress } = useScrollPosition(pathname);
   const onAbout = pathname === "/about";
   // The header shows which page this is: "Opening" is the home page
-  const page = pathname === "/" ? "/#top" : pathname === "/about" || pathname === "/contact" ? pathname : undefined;
+  const page =
+    pathname === "/"
+      ? "/#top"
+      : pathname === "/about" || pathname === "/contact"
+        ? pathname
+        : pathname.startsWith("/work")
+          ? "/#now-showing"
+          : undefined;
   // The strip opens on a click or a tap only, so that it does not jump out near the scrollbar.
   const [open, setOpen] = useState(false);
 

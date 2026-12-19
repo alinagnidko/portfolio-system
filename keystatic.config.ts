@@ -20,6 +20,8 @@ export default config({
   collections: {
     work: collection({
       label: "Work",
+      // The "Preview" button of an entry opens the case on the site, drafts included (see src/app/api/preview).
+      previewUrl: "/api/preview?slug={slug}",
       path: "src/content/work/*",
       // The text of the case is the big document in the middle, the other fields are on the side.
       entryLayout: "content",
