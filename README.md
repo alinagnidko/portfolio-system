@@ -1,6 +1,6 @@
 # Alina Hnidko — портфоліо UI/UX-дизайнера
 
-![Прев’ю сайту](src/app/opengraph-image.png)
+![Прев’ю сайту](src/app/(site)/opengraph-image.png)
 
 **[Відкрити сайт](https://portfolio-system-xi-cyan.vercel.app)** · **[Storybook](https://portfolio-system-xi-cyan.vercel.app/storybook/index.html)**
 

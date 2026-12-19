@@ -1,8 +1,8 @@
 import { Marquee } from "@/components/Marquee";
-import { Backstage } from "./_home/Backstage";
-import { BoxOffice } from "./_home/BoxOffice";
-import { Showtimes } from "./_home/Showtimes";
-import { Intro } from "./_home/Intro";
+import { Backstage } from "../_home/Backstage";
+import { BoxOffice } from "../_home/BoxOffice";
+import { Showtimes } from "../_home/Showtimes";
+import { Intro } from "../_home/Intro";
 
 export default function Home() {
   return (

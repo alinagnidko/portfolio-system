@@ -37,9 +37,18 @@
 - Файли `.env*` не відкриваємо й не читаємо.
 - Скрипт `dev` запускає Next із `--use-system-ca`: без сертифікатів Windows Node на цьому компʼютері не зʼєднується з Resend (`UNABLE_TO_VERIFY_LEAF_SIGNATURE`).
 
+## CMS (Keystatic)
+
+- Режим локальний (`storage: { kind: "local" }`), GitHub підключимо пізніше. Адмінка: `/keystatic`, англійською.
+- Конфіг: `keystatic.config.ts` у корені. Колекція `work` («Work»): поля `title` (разом зі `slug`, який вписується вручну: лише `a-z`, цифри й дефіс), `role`, `year`, `order`, `tags`, `shortDescription`, `cover`, `coverAlt`, `draft`, `ogImage`, `caseText` (`fields.markdoc`).
+- Кейси: `src/content/work/<slug>.md` (поля у frontmatter, текст кейсу — після нього).
+- Картинки кейсів: `public/images/work/<slug>/`; теку зі slug Keystatic додає сам, тому `{slug}` у шляху не пишемо. На сайті вони доступні як `/images/work/<slug>/...`.
+- Код адмінки: `src/app/(admin)/keystatic` і маршрут `src/app/api/keystatic/[...params]/route.ts`.
+
 ## Правила
 
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють.
+- Сайт і адмінка мають окремі кореневі layout через route groups: `src/app/(site)` (сторінки сайту, адреси без змін) і `src/app/(admin)` (Keystatic на весь екран, без шапки, футера й фону сайту). Нові сторінки сайту клади в `(site)`.
 
 ## Посилання
 

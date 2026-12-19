@@ -1,6 +1,6 @@
 # Спільне для всіх сторінок
 
-Шапка й футер підключені в `src/app/layout.tsx`, тому вони є на кожній сторінці. Фон сторінки заданий для `body` у `src/app/globals.css`; окремої обгортки з полями й шириною контенту немає.
+Шапка й футер підключені в `src/app/(site)/layout.tsx`, тому вони є на кожній сторінці. Фон сторінки заданий для `body` у `src/app/globals.css`; окремої обгортки з полями й шириною контенту немає.
 
 ## Шапка й навігація
 
@@ -18,7 +18,7 @@
 
 ## Футер
 
-Код: `src/components/Footer.tsx`, тексти задані в `src/app/layout.tsx`.
+Код: `src/components/Footer.tsx`, тексти задані в `src/app/(site)/layout.tsx`.
 
 - Фінальні титри: «The end», «Designed and directed by Alina Hnidko», © 2026.
 - Посилання: LinkedIn, Behance.

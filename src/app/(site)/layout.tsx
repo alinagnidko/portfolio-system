@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { behance, linkedin } from "./_home/contacts";
-import { Header } from "./_home/Header";
-import { fontVariables } from "./fonts";
-import "./globals.css";
+import { behance, linkedin } from "../_home/contacts";
+import { Header } from "../_home/Header";
+import { fontVariables } from "../fonts";
+import "../globals.css";
 
 const title = "Alina Hnidko — UI/UX Designer";
 const description =

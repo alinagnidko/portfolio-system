@@ -14,7 +14,7 @@ const description = `
 Кольори \`canvas\`, \`accent\`, \`ink\`; \`spacing-header\`, \`spacing-film\`, \`spacing-peek\`, \`spacing-reel\`; \`breakpoint-nav\`, \`breakpoint-phone\`, \`breakpoint-tiny\`; шрифти \`font-display\`, \`font-mono\`.
 
 ### Коли використовувати
-- Так: лише в \`src/app/layout.tsx\`, одна на сайт.
+- Так: лише в \`src/app/(site)/layout.tsx\`, одна на сайт.
 - Ні: на сторінках (вони її не повторюють).
 
 ### Як брати в код
