@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import photo from "@/assets/posters/toolshare.png";
 import { FilmPoster } from "./FilmPoster";
 
 const description = `
@@ -9,10 +10,10 @@ const description = `
 - \`tone\`: колір обкладинки (\`curtain\`, \`gold\`, \`indigo\`).
 
 ### Токени
-Кольори \`curtain-shade\`, \`poster-gold\`, \`poster-indigo\`, \`surface\`, \`accent\`, \`ink\`, \`ink-muted\`, \`divider\`; пропорція \`aspect-poster\`; клас \`spotlight\`; розмір \`max-w-card\`.
+Кольори \`curtain-shade\`, \`poster-gold\`, \`poster-indigo\`, \`surface\`, \`accent\`, \`ink\`, \`ink-muted\`, \`divider\`; пропорція \`aspect-poster\`; клас \`spotlight\`; розмір \`max-w-poster-card\`.
 
 ### Коли використовувати
-- Так: проєкт без обкладинки й сторінки, всередині \`ul\`.
+- Так: проєкт у вигляді афіші з портретом героя кейсу (\`photo\`) або лише з кольором, всередині \`ul\`.
 - Ні: коли є картинка й сторінка кейсу (беріть \`WorkCard\`).
 
 ### Як брати в код
@@ -28,8 +29,8 @@ const meta = {
   component: FilmPoster,
   tags: ["autodocs"],
   parameters: { docs: { description: { component: description } } },
-  argTypes: { tone: { control: "select", options: ["curtain", "gold", "indigo"] } },
-  args: { kind: "WEB PLATFORM", title: "ToolShare", text: "Peer-to-peer tool rental", credit: "A study project by Alina Hnidko", note: "designed solo", tone: "gold" },
+  argTypes: { tone: { control: "select", options: ["curtain", "gold", "indigo"] }, photo: { control: "boolean", mapping: { true: photo, false: undefined } } },
+  args: { kind: "WEB PLATFORM", title: "ToolShare", text: "Peer-to-peer tool rental", credit: "A study project by Alina Hnidko", note: "designed solo", tone: "gold", photo },
   decorators: [
     (Story) => (
       <ul className="max-w-card">

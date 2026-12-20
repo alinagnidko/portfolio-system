@@ -148,6 +148,8 @@
   --spacing-art: 16.5rem;
   /* Cards and posters get narrower, and so lower, in a low window */
   --container-card: min(23.125rem, 47svh);
+  /* A film poster: in a low window it is narrowed so that the whole block fits the screen */
+  --container-poster-card: min(23.125rem, max(14rem, (100svh - 22rem) * 0.87 + 2rem));
   --container-credits: 68rem;
   --drop-shadow-card: 0 10px 11px rgb(0 0 0 / 0.45);
   /* The clapperboard of a sent message shuts once */

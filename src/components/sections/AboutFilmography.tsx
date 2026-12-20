@@ -1,11 +1,14 @@
+import dental from "@/assets/posters/dental.png";
+import studyspace from "@/assets/posters/studyspace.png";
+import toolshare from "@/assets/posters/toolshare.png";
 import { FilmPoster } from "@/components/FilmPoster";
 import { SectionTitle } from "@/components/SectionTitle";
 
 // The posters are not links yet: the case pages do not exist.
 const films = [
-  { kind: "WEBSITE REDESIGN", title: "Ali’s Premium Dental Care", text: "Dental clinic website", tone: "curtain" },
-  { kind: "WEB PLATFORM", title: "ToolShare", text: "Peer-to-peer tool rental", tone: "gold" },
-  { kind: "MOBILE APP", title: "StudySpace", text: "A space for students", tone: "indigo" },
+  { kind: "WEBSITE REDESIGN", title: "Ali’s Premium Dental Care", text: "Dental clinic website", tone: "curtain", photo: dental },
+  { kind: "WEB PLATFORM", title: "ToolShare", text: "Peer-to-peer tool rental", tone: "gold", photo: toolshare },
+  { kind: "MOBILE APP", title: "StudySpace", text: "A space for students", tone: "indigo", photo: studyspace },
 ] as const;
 
 /** The three projects, drawn as film posters. */
