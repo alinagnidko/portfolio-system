@@ -341,3 +341,14 @@
   .cf-cast p, .cf-cast span { font-size: calc(18 * var(--u)); }
   .cf-cast strong { font-size: calc(34 * var(--u)); }
 }
+
+/* Low windows: room is left above and below, so a block is seen whole even when the page has not stopped exactly on it */
+@media (min-width: 64rem) and (max-height: 37.5rem) {
+  .cf-kit > * { zoom: 0.8; }
+  .cf-lights > * { zoom: 0.85; }
+  /* The film strip is not zoomed: it counts its own place to bring the chosen frame to the middle */
+  .cf-frames { padding-block: 0.75rem; }
+  .cf-frameActive:not(.cf-tall) { width: min(40cqw, 52svh); }
+  .cf-frameActive.cf-tall { width: 23svh; }
+  .cf-frame.cf-tall:not(.cf-frameActive) { width: 14svh; }
+}
