@@ -3,7 +3,7 @@
   width (--u is one pixel of the design), so the compositions keep their shape.
 */
 .cf-case { container-type: inline-size; overflow: clip; }
-.cf-case > * { --u: min(calc(100cqw / 1440), 1.25px); }
+.cf-case > * { --u: calc(100cqw / 1440); }
 .cf-case h1, .cf-case h2, .cf-case h3 { text-wrap: balance; }
 .cf-srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -257,6 +257,39 @@
 
 /* Wide screens: the compositions of the design */
 @media (min-width: 64rem) {
+  /* Every part of the film takes one screen, with what it holds in the middle */
+  .cf-lights, .cf-camera, .cf-path, .cf-sketch, .cf-kit, .cf-action { box-sizing: border-box; min-height: 100svh; justify-content: center; }
+
+  .cf-lights { gap: 2svh; padding-block: 3svh; }
+  .cf-spot { width: min(100%, 57.5rem, 88svh); }
+  .cf-spot p { font-size: min(14rem, 21svh); }
+  .cf-lead { font-size: min(2.5rem, 4.4svh); }
+  .cf-problems { margin-top: 0; }
+  .cf-problems li { padding: 3svh 2rem; }
+  .cf-problems span { font-size: min(4.5rem, 9svh); }
+
+  .cf-camera { min-height: calc(100svh - 4rem); margin-block: 2rem; }
+  .cf-cameraWord { font-size: min(17cqw, 34svh); }
+
+  .cf-path { padding-block: 3svh; }
+  .cf-frameActive:not(.cf-tall) { width: min(40cqw, 62svh); }
+  .cf-frame:not(.cf-tall):not(.cf-frameActive) { width: 17cqw; }
+  .cf-frameActive.cf-tall { width: 27svh; }
+  .cf-frame.cf-tall:not(.cf-frameActive) { width: 16svh; }
+
+  .cf-kit { gap: 2svh; padding-block: 3svh; }
+  .cf-swatches { margin-block: 0.5rem 1.5rem; }
+  .cf-swatches li { height: min(14rem, 25svh); }
+  .cf-fonts { padding-block: 3svh; }
+  .cf-fonts > p { font-size: min(8rem, 14svh); }
+  .cf-samples { margin-top: 0; }
+
+  .cf-action { align-items: center; padding-block: 2rem; }
+  .cf-clapper { width: min(60cqw, 90svh); }
+  .cf-board p { font-size: min(10cqw, 17svh); }
+
+  /* The last screen: the tickets, then the end of the site under them */
+  .cf-credits { box-sizing: border-box; min-height: calc(100svh - 16rem); justify-content: center; }
   /* The first screen also fits under the header */
   .cf-case .cf-opening { --u: min(calc(100cqw / 1440), calc((100svh - 4.0625rem) / 797)); }
   .cf-side { display: block; }
@@ -277,6 +310,11 @@
 
   /* 910px of the design, from the title to the table, are as tall as the window at most */
   .cf-case .cf-dressing { --u: min(calc(100cqw / 1440), calc(100svh / 910)); }
+  /* The hall fills the window; the screen and the title stay in its middle */
+  .cf-case .cf-premiere { --u: min(calc(100cqw / 1440), calc(100svh / 800)); width: 100%; height: 100svh; }
+  .cf-premiere .cf-hall { left: calc(50% - 914 * var(--u)); }
+  .cf-beam { left: calc(50% - 533 * var(--u)); }
+  .cf-bigScreen { left: calc(50% - 509 * var(--u)); }
   .cf-dressing { display: block; width: calc(1440 * var(--u)); height: calc(910 * var(--u)); overflow: hidden; margin-inline: auto; padding: 0; background: none; }
   .cf-dressing > * { translate: 0 calc(-30 * var(--u)); }
   .cf-room {
