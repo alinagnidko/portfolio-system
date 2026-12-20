@@ -28,7 +28,7 @@ One day, four apps, one missed deadline.
 
 ## Meet the student
 
-![Maksym Bondarenko](/images/work/studyspace-student-app/persona.png)
+![Maksym Bondarenko](/images/work/studyspace-student-app/persona-large.png)
 
 **Maksym Bondarenko**, 20, CS student, 3rd year, junior dev, part-time.
 
