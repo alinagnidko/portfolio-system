@@ -290,15 +290,15 @@
   .cf-dressing .cf-mirror { position: absolute; left: calc(505 * var(--u)); top: calc(270 * var(--u)); width: calc(428 * var(--u)); height: calc(601 * var(--u)); border: 0; }
   .cf-mirror p { font-size: calc(36 * var(--u)); }
   .cf-dressing .cf-noteGoals, .cf-dressing .cf-noteNeeds, .cf-dressing .cf-quote, .cf-dressing .cf-cast { position: absolute; }
-  .cf-noteGoals, .cf-noteNeeds { min-height: calc(250 * var(--u)); padding: calc(24 * var(--u)) calc(28 * var(--u)); }
-  .cf-noteGoals { left: calc(103 * var(--u)); top: calc(378 * var(--u)); width: calc(320 * var(--u)); }
-  .cf-noteNeeds { left: calc(1020 * var(--u)); top: calc(331 * var(--u)); width: calc(335 * var(--u)); }
-  .cf-dressing h3 { font-size: calc(28 * var(--u)); }
-  .cf-dressing ul { gap: calc(17 * var(--u)); margin-top: calc(22 * var(--u)); font-size: calc(21 * var(--u)); }
-  .cf-dressing li { padding-left: calc(22 * var(--u)); }
-  .cf-dressing li::before { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
-  .cf-quote { left: calc(1014 * var(--u)); top: calc(610 * var(--u)); width: calc(340 * var(--u)); padding: calc(24 * var(--u)); font-size: calc(32 * var(--u)); }
-  .cf-cast { left: calc(115 * var(--u)); top: calc(684 * var(--u)); width: calc(290 * var(--u)); padding: calc(16 * var(--u)); }
-  .cf-cast p, .cf-cast span { font-size: calc(14 * var(--u)); }
-  .cf-cast strong { font-size: calc(26 * var(--u)); }
+  .cf-noteGoals, .cf-noteNeeds { min-height: calc(300 * var(--u)); padding: calc(30 * var(--u)) calc(32 * var(--u)); }
+  .cf-noteGoals { left: calc(40 * var(--u)); top: calc(295 * var(--u)); width: calc(395 * var(--u)); }
+  .cf-noteNeeds { left: calc(1005 * var(--u)); top: calc(300 * var(--u)); width: calc(400 * var(--u)); }
+  .cf-dressing h3 { font-size: calc(36 * var(--u)); }
+  .cf-dressing ul { gap: calc(16 * var(--u)); margin-top: calc(26 * var(--u)); font-size: calc(27 * var(--u)); }
+  .cf-dressing li { padding-left: calc(27 * var(--u)); }
+  .cf-dressing li::before { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+  .cf-quote { left: calc(1005 * var(--u)); top: calc(640 * var(--u)); width: calc(400 * var(--u)); padding: calc(28 * var(--u)); font-size: calc(40 * var(--u)); }
+  .cf-cast { left: calc(55 * var(--u)); top: calc(712 * var(--u)); width: calc(365 * var(--u)); padding: calc(20 * var(--u)); }
+  .cf-cast p, .cf-cast span { font-size: calc(18 * var(--u)); }
+  .cf-cast strong { font-size: calc(34 * var(--u)); }
 }
