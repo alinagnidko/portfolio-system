@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
       { source: "/projects/:slug", destination: "/work/:slug", permanent: false },
     ];
   },
+  // The cases are read again on the server some time after a deploy. Their texts and pictures are
+  // plain files, which Next.js does not see by itself; without this the lists go empty there.
+  outputFileTracingIncludes: {
+    "/*": ["./src/content/**/*", "./public/images/work/**/*"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
