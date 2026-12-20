@@ -1,3 +1,6 @@
+"use client";
+
+import type { MouseEvent } from "react";
 import { Button } from "./Button";
 import { TextLink } from "./TextLink";
 
@@ -8,11 +11,20 @@ export type FooterProps = {
   credit: string;
   /** Посилання в один ряд. */
   links: { text: string; href: string }[];
-  /** Адреса кнопки «Back to top». Без неї кнопки немає. */
+  /** Вмикає кнопку «Back to top»: вона прокручує поточну сторінку нагору. Адреса потрібна лише без скриптів. */
   topHref?: string;
   /** Рік. */
   year: number;
 };
+
+/**
+ * Scrolls the current page up. A link alone does nothing on a second click, when the address
+ * already ends with its anchor.
+ */
+function toTop(event: MouseEvent) {
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+}
 
 /** Футер сторінки, оформлений як фінальні титри. */
 export function Footer({ title = "The end", credit, links, topHref, year }: FooterProps) {
@@ -28,7 +40,7 @@ export function Footer({ title = "The end", credit, links, topHref, year }: Foot
         ))}
       </ul>
       {topHref && (
-        <Button href={topHref} variant="secondary" icon={false}>
+        <Button href={topHref} variant="secondary" icon={false} onClick={toTop}>
           Back to top ↑
         </Button>
       )}

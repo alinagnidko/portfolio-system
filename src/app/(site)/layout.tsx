@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <div className="snap-end">
-          <Footer credit="Designed and directed by Alina Hnidko" links={[behance, linkedin]} topHref="/#top" year={2026} />
+          <Footer credit="Designed and directed by Alina Hnidko" links={[behance, linkedin]} topHref="#top" year={2026} />
         </div>
       </body>
     </html>
