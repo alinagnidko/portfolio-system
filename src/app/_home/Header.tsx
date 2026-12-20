@@ -9,13 +9,13 @@ import { Navigation } from "@/components/Navigation";
 import { ReelHandle } from "./ReelHandle";
 
 // The side strip shows the blocks of the current page.
-// "Now showing" leads to the page with all projects.
+// One frame for every block, in the order of the page.
 const homeFrames = [
   { label: "Opening", href: "/#top" },
-  { label: "Now showing", href: "/work" },
+  { label: "Now showing", href: "/#now-showing" },
   { label: "Showtimes", href: "/#showtimes" },
+  { label: "Principle", href: "/#principle" },
   { label: "Backstage", href: "/#backstage" },
-  { label: "Résumé", href: "/#resume" },
   { label: "Box office", href: "/#box-office" },
 ];
 
@@ -80,7 +80,6 @@ function useScrollPosition(pathname: string) {
       const intro = onScreen("[data-intro]");
       const past = intro ? intro.getBoundingClientRect().bottom < window.innerHeight / 2 : false;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      // "Resume" is a button inside Backstage, not a block of its own.
       const reached = (block: Element) => block.getBoundingClientRect().top <= window.innerHeight / 2;
       const marked = pathname.startsWith("/work") ? readFrames(pathname) : [];
       let active: string | undefined;
@@ -89,7 +88,7 @@ function useScrollPosition(pathname: string) {
         const passed = here.filter((item) => reached(item.block));
         active = atEnd && passed.length > 0 ? here.at(-1)?.href : passed.at(-1)?.href;
       } else {
-        const passed = frames.filter((item) => item.href !== "/#resume").filter((item) => {
+        const passed = frames.filter((item) => {
           const selector = blockSelector(item.href);
           const block = selector ? onScreen(selector) : null;
           return block !== null && reached(block);

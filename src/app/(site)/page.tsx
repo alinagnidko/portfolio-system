@@ -11,7 +11,7 @@ export default function Home() {
       <Intro />
       <NowShowing />
       <Showtimes />
-      <section className="screen-block px-4 py-section phone:px-6" aria-label="Design principle">
+      <section className="anchor-section screen-block px-4 py-section phone:px-6" id="principle" aria-label="Design principle">
         <Marquee
           lines={["A good interface is", "like good editing:", "you don’t notice it", "until it breaks"]}
         />
