@@ -24,7 +24,7 @@ export default async function Projects() {
   return (
     <main className="screen-intro relative pb-section">
       {sides.map(({ side, picture, fade }) => (
-        <div className={`pointer-events-none absolute top-0 h-hall w-44 overflow-hidden opacity-55 max-nav:hidden ${side}`} aria-hidden="true" key={side}>
+        <div className={`pointer-events-none absolute inset-y-0 max-h-hall w-44 overflow-hidden opacity-55 max-nav:hidden ${side}`} aria-hidden="true" key={side}>
           <Image className={`absolute -top-3 h-hall-photo w-hall-photo-wide max-w-none ${picture}`} src={hall} alt="" sizes="1830px" />
           <div className={`absolute inset-0 from-canvas to-transparent to-60% ${fade}`} />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-canvas from-40% to-transparent" />
