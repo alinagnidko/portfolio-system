@@ -50,7 +50,7 @@ export default async function Projects() {
                 format={work.format}
                 cover={work.cover}
                 coverAlt={work.coverAlt}
-                href={`/projects/${work.slug}`}
+                href={`/work/${work.slug}`}
               />
             </li>
           ))}

@@ -36,7 +36,7 @@ const description = `
 import { Navigation } from "@/components/Navigation";
 
 <Navigation activeHref="/about" />
-<Navigation items={[{ label: "Work", href: "/projects" }]} activeHref="/projects" />
+<Navigation items={[{ label: "Work", href: "/work" }]} activeHref="/work" />
 \`\`\`
 `;
 
@@ -50,11 +50,11 @@ const meta = {
   argTypes: {
     activeHref: {
       control: "select",
-      options: ["", "/#top", "/projects", "/about", "/contact"],
+      options: ["", "/#top", "/work", "/about", "/contact"],
     },
     items: { control: false },
   },
-  args: { activeHref: "/projects" },
+  args: { activeHref: "/work" },
   // Text under the menu shows that the open menu covers the page and does not push it down.
   decorators: [
     (Story) => (

@@ -21,5 +21,5 @@ export async function GET(request: Request) {
   }
 
   (await draftMode()).enable();
-  redirect(`/projects/${slug}`);
+  redirect(`/work/${slug}`);
 }

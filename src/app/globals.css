@@ -24,7 +24,7 @@
   /* Page blocks: schedule background, sign board, paper of the sign and the ticket */
   --color-stage: #1b1612;
   --color-divider: #3a2f26;
-  /* The ticket of a case on the /projects page */
+  /* The ticket of a case on the /work page */
   --color-seat: #1e1813;
   --color-board: #2a221b;
   --color-paper: #f4eedf;
@@ -73,7 +73,7 @@
   --text-quote: clamp(1.75rem, 5vw, 3.5rem);
   --text-quote--line-height: 1.2;
 
-  /* The heading of the /projects page */
+  /* The heading of the /work page */
   --text-marquee: clamp(3rem, 8vw, 5.5rem);
   --text-marquee--line-height: 1.15;
 
@@ -108,7 +108,7 @@
   --spacing-show-title: 22rem;
   --spacing-photo: min(26rem, calc((100svh - 9rem) * 0.8));
   --spacing-stub: 15rem;
-  /* /projects: the lamps on the side walls */
+  /* /work: the lamps on the side walls */
   --spacing-hall: 56.25rem;
   --spacing-hall-photo: 76.25rem;
   --spacing-hall-photo-wide: 114.3125rem;
@@ -234,7 +234,7 @@
   /* The covers of the cases, as they are exported from Figma */
   --aspect-still: 808 / 632;
   --aspect-portrait: 4 / 5;
-  /* The wide cover on a ticket of the /projects page */
+  /* The wide cover on a ticket of the /work page */
   --aspect-banner: 2360 / 1080;
   /* Poster cover and the photo on the film strip of "About me" */
   --aspect-poster: 365 / 420;

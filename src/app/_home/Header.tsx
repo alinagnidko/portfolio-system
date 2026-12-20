@@ -12,7 +12,7 @@ import { ReelHandle } from "./ReelHandle";
 // "Now showing" leads to the page with all projects.
 const homeFrames = [
   { label: "Opening", href: "/#top" },
-  { label: "Now showing", href: "/projects" },
+  { label: "Now showing", href: "/work" },
   { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/#backstage" },
   { label: "Résumé", href: "/#resume" },
@@ -109,8 +109,8 @@ export function Header({ path }: { path?: string }) {
       ? "/#top"
       : pathname === "/about" || pathname === "/contact"
         ? pathname
-        : pathname.startsWith("/projects")
-          ? "/projects"
+        : pathname.startsWith("/work")
+          ? "/work"
           : undefined;
   // The strip opens on a click or a tap only, so that it does not jump out near the scrollbar.
   const [open, setOpen] = useState(false);

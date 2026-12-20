@@ -39,7 +39,7 @@
 
 ## Сторінка кейсу
 
-Сторінка `/projects/<slug>` — «фільм» за макетом Figma. Шаблон: `src/app/_work/CaseFilm.tsx`, стилі: `case.css` (класи `cf-`), плівка з екранами: `PathStrip.tsx`, картинки декорацій: `src/assets/case/`.
+Сторінка `/work/<slug>` — «фільм» за макетом Figma. Шаблон: `src/app/_work/CaseFilm.tsx`, стилі: `case.css` (класи `cf-`), плівка з екранами: `PathStrip.tsx`, картинки декорацій: `src/assets/case/`.
 
 Текст кейсу пишеться в Keystatic звичайним Markdown. `src/app/_work/case-film-data.ts` ділить його за H2 і впізнає кожну частину за формою, а не за назвою:
 

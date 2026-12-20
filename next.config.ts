@@ -8,9 +8,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/storybook", destination: "/storybook/index.html", permanent: false },
-      // The cases used to be at /work; old links still open them.
-      { source: "/work", destination: "/projects", permanent: false },
-      { source: "/work/:slug", destination: "/projects/:slug", permanent: false },
+      // The cases were at /projects for a while; old links still open them.
+      { source: "/projects", destination: "/work", permanent: false },
+      { source: "/projects/:slug", destination: "/work/:slug", permanent: false },
     ];
   },
   cacheComponents: true,

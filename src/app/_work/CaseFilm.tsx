@@ -292,7 +292,7 @@ export function CaseFilm(props: CaseFilmProps) {
           <ul>
             {props.others.map((other, index) => (
               <li key={other.slug}>
-                <Link href={`/projects/${other.slug}`}>
+                <Link href={`/work/${other.slug}`}>
                   <span>
                     <small>Admit one · {index === 0 ? "next show" : "late show"}</small>
                     <strong>{other.title}</strong>

@@ -3,7 +3,7 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { WorkGrid } from "../_work/WorkGrid";
 import { getWorks } from "../_work/work";
 
-// How many cases the home page shows; all of them are on the /projects page.
+// How many cases the home page shows; all of them are on the /work page.
 const shown = 3;
 
 /** Now showing: the latest cases, with a way to all of them. */
@@ -18,7 +18,7 @@ export async function NowShowing() {
           Now showing
         </SectionTitle>
         <WorkGrid works={works} />
-        <Button href="/projects" variant="secondary">
+        <Button href="/work" variant="secondary">
           All works
         </Button>
       </div>

@@ -14,12 +14,12 @@ const description = `
 Кольори \`seat\`, \`canvas\`, \`accent\`, \`accent-hover\`, \`ink\`, \`ink-muted\`; радіуси \`rounded-stub\`, \`rounded-control\`; пропорція \`aspect-banner\`; шрифти \`font-display\`, \`font-serif\`, \`font-mono\`, \`font-sans\`.
 
 ### Коли використовувати
-- Так: на сторінці \`/projects\`.
+- Так: на сторінці \`/work\`.
 - Ні: для блоку «Now showing» на головній, там \`WorkCard\`.
 
 ### Як брати в код
 \`\`\`tsx
-<LineupCard number={1} title="ToolShare" role="UX/UI, designed solo" cover={cover} href="/projects/toolshare" />
+<LineupCard number={1} title="ToolShare" role="UX/UI, designed solo" cover={cover} href="/work/toolshare" />
 \`\`\`
 `;
 
@@ -36,7 +36,7 @@ const meta = {
     role: "UX/UI, designed solo",
     screens: "Mobile app",
     format: "Student workspace",
-    href: "/projects/studyspace-student-app",
+    href: "/work/studyspace-student-app",
     cover,
     coverAlt: "",
   },

@@ -53,7 +53,7 @@ function taglineOf(content: unknown) {
   return slogan?.children?.filter((child) => typeof child === "string").join("");
 }
 
-/** The cases for the /projects page, with what is written on their tickets. */
+/** The cases for the /work page, with what is written on their tickets. */
 export async function getLineup() {
   "use cache";
   const works = await getWorks();
