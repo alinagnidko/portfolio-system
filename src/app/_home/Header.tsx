@@ -29,6 +29,23 @@ const aboutFrames = [
   { label: "Box office", href: "/about#ticket" },
 ];
 
+type Frame = { label: string; href: string };
+
+/**
+ * The blocks of a project page, marked there with `data-frame`: the name on the frame, and either
+ * an `id` to scroll to or `data-frame-href` with another page to open.
+ */
+function readFrames(pathname: string) {
+  return Array.from(document.querySelectorAll<HTMLElement>("[data-frame]"))
+    .filter((block) => block.getClientRects().length > 0)
+    .map((block) => ({
+      block,
+      label: block.dataset.frame ?? "",
+      href: block.dataset.frameHref ?? `${pathname}#${block.id}`,
+      here: !block.dataset.frameHref,
+    }));
+}
+
 /** "Book a talk" leads to the contacts of the current page; other pages use the home page. */
 const talkTargets: Record<string, string> = { "/about": "/about#ticket", "/contact": "/contact#contact-form" };
 
@@ -49,7 +66,8 @@ function onScreen(selector: string) {
 
 /** Where the visitor is: past the first screen or not, and in which block. */
 function useScrollPosition(pathname: string) {
-  const [position, setPosition] = useState<{ past: boolean; active?: string; offset: number; progress: number }>({
+  const [position, setPosition] = useState<{ past: boolean; active?: string; offset: number; progress: number; found: Frame[] }>({
+    found: [],
     past: false,
     offset: 0,
     progress: 0,
@@ -63,17 +81,27 @@ function useScrollPosition(pathname: string) {
       const past = intro ? intro.getBoundingClientRect().bottom < window.innerHeight / 2 : false;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       // "Resume" is a button inside Backstage, not a block of its own.
-      const passed = frames.filter((item) => item.href !== "/#resume").filter((item) => {
-        const selector = blockSelector(item.href);
-        const block = selector ? onScreen(selector) : null;
-        return block !== null && block.getBoundingClientRect().top <= window.innerHeight / 2;
-      });
-      // A page without these blocks has no active item, even at its end.
-      const active = atEnd && passed.length > 0 ? frames.at(-1)?.href : passed.at(-1)?.href;
+      const reached = (block: Element) => block.getBoundingClientRect().top <= window.innerHeight / 2;
+      const marked = pathname.startsWith("/work") ? readFrames(pathname) : [];
+      let active: string | undefined;
+      if (marked.length > 0) {
+        const here = marked.filter((item) => item.here);
+        const passed = here.filter((item) => reached(item.block));
+        active = atEnd && passed.length > 0 ? here.at(-1)?.href : passed.at(-1)?.href;
+      } else {
+        const passed = frames.filter((item) => item.href !== "/#resume").filter((item) => {
+          const selector = blockSelector(item.href);
+          const block = selector ? onScreen(selector) : null;
+          return block !== null && reached(block);
+        });
+        // A page without these blocks has no active item, even at its end.
+        active = atEnd && passed.length > 0 ? frames.at(-1)?.href : passed.at(-1)?.href;
+      }
+      const found = marked.map(({ label, href }) => ({ label, href }));
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const length = document.documentElement.scrollHeight - window.innerHeight;
       const progress = length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
-      setPosition({ past, active, progress, offset: still ? 0 : -Math.round(window.scrollY / 4) });
+      setPosition({ found, past, active, progress, offset: still ? 0 : -Math.round(window.scrollY / 4) });
     }
     function schedule() {
       cancelAnimationFrame(frame);
@@ -81,10 +109,14 @@ function useScrollPosition(pathname: string) {
     }
 
     schedule();
+    // The blocks of a page can arrive after its address has changed.
+    const changes = new MutationObserver(schedule);
+    changes.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
+      changes.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
@@ -101,7 +133,7 @@ function useScrollPosition(pathname: string) {
 export function Header({ path }: { path?: string }) {
   const route = usePathname();
   const pathname = path ?? route;
-  const { past, active, offset, progress } = useScrollPosition(pathname);
+  const { past, active, offset, progress, found } = useScrollPosition(pathname);
   const onAbout = pathname === "/about";
   const onWork = pathname.startsWith("/work");
   // The list of projects is about one screen high, so the strip is there from the start.
@@ -147,7 +179,7 @@ export function Header({ path }: { path?: string }) {
         onClick={(event) => setOpen(!(event.target as Element).closest("a"))}
         onMouseLeave={() => setOpen(false)}
       >
-        <FilmStrip items={onAbout ? aboutFrames : homeFrames} activeHref={onWork ? "/work" : active} offset={offset} />
+        <FilmStrip items={onAbout ? aboutFrames : onWork && found.length > 0 ? found : homeFrames} activeHref={active} offset={offset} />
       </div>
       {/* Below the strip in the stacking order: the open strip covers it */}
       <div className={`max-nav:hidden ${strip ? "visible" : "invisible"}`}>

@@ -40,7 +40,7 @@ function Opening({ props, film }: { props: CaseFilmProps; film: Film }) {
   ].filter(([, value]) => value);
 
   return (
-    <header className="cf-opening" data-intro>
+    <header className="cf-opening" data-intro id={`opening-${props.number}`} data-frame="Opening">
       {(["left", "right"] as const).map((side) => (
         <div className={`cf-side ${side === "left" ? "cf-sideLeft" : "cf-sideRight"}`} aria-hidden="true" key={side}>
           <Image src={hall} alt="" sizes="1830px" />
@@ -78,9 +78,9 @@ function Opening({ props, film }: { props: CaseFilmProps; film: Film }) {
   );
 }
 
-function Lights({ problem }: { problem: NonNullable<Film["problem"]> }) {
+function Lights({ problem, number }: { problem: NonNullable<Film["problem"]>; number: number }) {
   return (
-    <section className="cf-lights">
+    <section className="cf-lights" id={`lights-${number}`} data-frame="Lights">
       <h2 className="cf-act">Act I · the problem</h2>
       <div className="cf-spot" aria-hidden="true">
         <p>Lights</p>
@@ -99,11 +99,11 @@ function Lights({ problem }: { problem: NonNullable<Film["problem"]> }) {
   );
 }
 
-function DressingRoom({ persona }: { persona: NonNullable<Film["persona"]> }) {
+function DressingRoom({ persona, number }: { persona: NonNullable<Film["persona"]>; number: number }) {
   const [age, job, ...about] = persona.about;
 
   return (
-    <section className="cf-dressing">
+    <section className="cf-dressing" id={`dressing-${number}`} data-frame="Dressing room">
       <Image className="cf-room" src={room} alt="" sizes="100vw" />
       <header>
         <p>The dressing room</p>
@@ -133,9 +133,9 @@ function DressingRoom({ persona }: { persona: NonNullable<Film["persona"]> }) {
   );
 }
 
-function Camera() {
+function Camera({ number }: { number: number }) {
   return (
-    <CameraFocus>
+    <CameraFocus id={`camera-${number}`}>
       <span className="cf-rec" aria-hidden="true">REC</span>
       <span className="cf-time" aria-hidden="true">00:02:14</span>
       <h2 className="cf-act">Act II · the process</h2>
@@ -151,9 +151,9 @@ function Camera() {
   );
 }
 
-function Sketch({ sketch }: { sketch: NonNullable<Film["sketch"]> }) {
+function Sketch({ sketch, number }: { sketch: NonNullable<Film["sketch"]>; number: number }) {
   return (
-    <section className="cf-sketch">
+    <section className="cf-sketch" id={`sketch-${number}`} data-frame="Sketch">
       <h2 className="cf-title">{sketch.title}</h2>
       <div className="cf-halves">
         {sketch.pictures.map((picture) => (
@@ -170,7 +170,7 @@ function Sketch({ sketch }: { sketch: NonNullable<Film["sketch"]> }) {
   );
 }
 
-function Kit({ kit, name }: { kit: NonNullable<Film["kit"]>; name: string }) {
+function Kit({ kit, name, number }: { kit: NonNullable<Film["kit"]>; name: string; number: number }) {
   const value = (color: string) => kit.colors.find((item) => item.name.toLowerCase() === color)?.value;
   const main = value("main") ?? kit.colors[0].value;
   const fonts = [
@@ -179,7 +179,7 @@ function Kit({ kit, name }: { kit: NonNullable<Film["kit"]>; name: string }) {
   ].filter((item) => item.font);
 
   return (
-    <section className="cf-kit">
+    <section className="cf-kit" id={`kit-${number}`} data-frame="UI kit">
       <p className="cf-kitLabel">{kit.title}</p>
       <h2>Costumes and props</h2>
       {/* The colors come from the case itself, so they cannot be tokens of the site. */}
@@ -216,7 +216,7 @@ function Kit({ kit, name }: { kit: NonNullable<Film["kit"]>; name: string }) {
   );
 }
 
-function Action() {
+function Action({ number }: { number: number }) {
   const cells = [
     ["Scene", "III"],
     ["Take", "1"],
@@ -224,7 +224,7 @@ function Action() {
   ];
 
   return (
-    <div className="cf-action" aria-hidden="true">
+    <div className="cf-action" aria-hidden="true" id={`action-${number}`} data-frame="Action!">
       <div className="cf-clapper">
         <span className="cf-stick" />
         <div className="cf-board">
@@ -248,7 +248,7 @@ function Premiere({ film, props }: { film: Film; props: CaseFilmProps }) {
   const shot = [film.sketch?.pictures[1], film.path?.screens[0]].find((picture) => (picture?.size?.width ?? 0) >= 1000);
 
   return (
-    <section className="cf-premiere">
+    <section className="cf-premiere" id={`premiere-${props.number}`} data-frame="Premiere">
       <Image className="cf-hall" src={hall} alt="" sizes="130vw" />
       <Image className="cf-beam" src={beam} alt="" />
       <div className="cf-bigScreen">
@@ -266,28 +266,28 @@ export function CaseFilm(props: CaseFilmProps) {
   return (
     <article className="cf-case">
       <Opening props={props} film={film} />
-      {film.problem && <Lights problem={film.problem} />}
-      {film.persona && <DressingRoom persona={film.persona} />}
+      {film.problem && <Lights problem={film.problem} number={props.number} />}
+      {film.persona && <DressingRoom persona={film.persona} number={props.number} />}
       {film.path && (
         <>
-          <Camera />
-          <section className="cf-path">
+          <Camera number={props.number} />
+          <section className="cf-path" id={`path-${props.number}`} data-frame="The path">
             <h2 className="cf-title">{film.path.title}</h2>
             <PathStrip screens={film.path.screens} />
           </section>
         </>
       )}
-      {film.sketch && <Sketch sketch={film.sketch} />}
+      {film.sketch && <Sketch sketch={film.sketch} number={props.number} />}
       {film.rest.length > 0 && (
         <div className="mx-auto w-full max-w-5xl px-6 py-section">
           <CaseText content={{ children: film.rest }} sizes={props.sizes} />
         </div>
       )}
-      {film.kit && <Kit kit={film.kit} name={props.title.split(" ").slice(0, 2).join(" ")} />}
-      <Action />
+      {film.kit && <Kit kit={film.kit} name={props.title.split(" ").slice(0, 2).join(" ")} number={props.number} />}
+      <Action number={props.number} />
       <Premiere film={film} props={props} />
       {props.others.length > 0 && (
-        <nav className="cf-credits" aria-label="Other cases">
+        <nav className="cf-credits" aria-label="Other cases" id={`next-${props.number}`} data-frame="Next shows">
           <p>Stay for the post-credits scene</p>
           <ul>
             {props.others.map((other, index) => (

@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  * The viewfinder that finds focus each time it comes into view. Without scripts, or with reduced
  * motion, it is simply sharp.
  */
-export function CameraFocus({ children }: { children: ReactNode }) {
+export function CameraFocus({ id, children }: { id: string; children: ReactNode }) {
   const finder = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export function CameraFocus({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="cf-camera" ref={finder}>
+    <div className="cf-camera" ref={finder} id={id} data-frame="Camera">
       {children}
     </div>
   );
