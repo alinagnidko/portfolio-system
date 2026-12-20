@@ -106,6 +106,10 @@
   --container-sign: 68.75rem;
   --container-box-office: 55rem;
 
+  /* Case page: the window of a long screenshot and one phone screen */
+  --spacing-shot-window: min(32rem, 70svh);
+  --spacing-phone-shot: 13rem;
+
   /* Named sizes for details inside components (not for spacing between elements) */
   --spacing-frame: 0.1875rem;
   --spacing-icon: 1.3125rem;
@@ -215,6 +219,8 @@
   /* Image ratios */
   --aspect-*: initial;
   --aspect-cover: 2 / 3;
+  /* The covers of the cases, as they are exported from Figma */
+  --aspect-still: 808 / 632;
   --aspect-portrait: 4 / 5;
   /* Poster cover and the photo on the film strip of "About me" */
   --aspect-poster: 365 / 420;

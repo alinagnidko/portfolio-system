@@ -10,6 +10,7 @@ export function WorkGrid({ works }: { works: Awaited<ReturnType<typeof getWorks>
           <WorkCard
             href={`/work/${work.slug}`}
             title={work.title}
+            label={work.label}
             description={work.description}
             cover={work.cover}
             coverAlt={work.coverAlt}
