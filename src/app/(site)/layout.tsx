@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
-import { BlockSteps } from "../_home/BlockSteps";
 import { behance, linkedin } from "../_home/contacts";
 import { Header } from "../_home/Header";
 import { PreviewBanner } from "../_preview/PreviewBanner";
@@ -30,7 +29,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PreviewBanner />
         </Suspense>
         <Header />
-        <BlockSteps />
         {children}
         <div className="snap-end">
           <Footer credit="Designed and directed by Alina Hnidko" links={[behance, linkedin]} topHref="#top" year={2026} />
