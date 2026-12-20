@@ -11,7 +11,7 @@ export async function generateStaticParams() {
   return (await getWorkSlugs()).map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const work = await getWork((await params).slug);
   if (!work) return {};
 
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-export default function WorkPage({ params }: PageProps<"/work/[slug]">) {
+export default function WorkPage({ params }: PageProps<"/projects/[slug]">) {
   // The page frame is ready at build time, the case itself is read inside Suspense.
   return (
     <main className="pb-section">
@@ -34,7 +34,7 @@ export default function WorkPage({ params }: PageProps<"/work/[slug]">) {
   );
 }
 
-async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
+async function Case({ params }: { params: PageProps<"/projects/[slug]">["params"] }) {
   const { slug } = await params;
   // In the preview mode the case is read fresh, drafts included; visitors get the built version.
   const work = (await getPreviewWork(slug)) ?? (await getWork(slug));
@@ -53,7 +53,7 @@ async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] })
   return (
     <>
       <article className="mx-auto flex w-full max-w-content flex-col gap-8 px-6 py-section nav:px-gutter">
-        <Link className="w-fit rounded-control font-sans text-body text-ink-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="/work">
+        <Link className="w-fit rounded-control font-sans text-body text-ink-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="/projects">
           ← All works
         </Link>
 
@@ -93,7 +93,7 @@ async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] })
 
         {next && next.slug !== slug && (
           <nav className="mx-auto w-full max-w-5xl border-t border-divider pt-8" aria-label="Next case">
-            <Link className="group flex flex-col items-center gap-2 rounded-control text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href={`/work/${next.slug}`}>
+            <Link className="group flex flex-col items-center gap-2 rounded-control text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href={`/projects/${next.slug}`}>
               <span className="font-mono text-caption uppercase tracking-label text-accent">Next screening</span>
               <span className="font-serif text-ticket text-ink transition-colors group-hover:text-accent">{next.title} →</span>
               <span className="font-sans text-body text-ink-muted">{next.description}</span>

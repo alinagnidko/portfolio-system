@@ -12,6 +12,7 @@ tags:
 shortDescription: Dental clinic website
 cover: /images/work/ali-premium-dental-care/cover.png
 coverAlt: "Ali’s Premium Dental Care website on a laptop, with the title “Your new smile at Ali’s Premium Dental Care”"
+wideCover: /images/work/ali-premium-dental-care/wideCover.webp
 draft: false
 ---
 

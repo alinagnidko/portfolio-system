@@ -39,7 +39,7 @@ export default config({
           slug: {
             label: "Slug",
             description:
-              "The last part of the page address, for example “ali-premium-dental-care” gives /work/ali-premium-dental-care. Type it yourself: only small English letters, numbers and hyphens, no spaces. It must be different for every case, and it is better not to change it after the case is published.",
+              "The last part of the page address, for example “ali-premium-dental-care” gives /projects/ali-premium-dental-care. Type it yourself: only small English letters, numbers and hyphens, no spaces. It must be different for every case, and it is better not to change it after the case is published.",
             // Nothing is filled in automatically: the slug is typed by hand.
             generate: () => "",
             validation: {
@@ -72,7 +72,7 @@ export default config({
         }),
         tags: fields.array(fields.text({ label: "Tag", validation: { isRequired: true } }), {
           label: "Tags",
-          description: "Short labels for the platform and the industry, for example “Web” and “Healthcare”. Add each tag separately with the “Add” button.",
+          description: "Short labels for the platform and the industry, for example “Web” and “Healthcare”. Add each tag separately with the “Add” button. Put the screens first and the kind of project last: on the /projects page the last tag is “Format”.",
           itemLabel: (props) => props.value || "New tag",
         }),
         shortDescription: fields.text({
@@ -87,6 +87,12 @@ export default config({
           directory: imageDirectory,
           publicPath: imagePublicPath,
           validation: { isRequired: true },
+        }),
+        wideCover: fields.image({
+          label: "Wide cover",
+          description: "The picture on the ticket on the /projects page, about twice as wide as it is high (for example 1180 × 540). If empty, the Cover is used.",
+          directory: imageDirectory,
+          publicPath: imagePublicPath,
         }),
         coverAlt: fields.text({
           label: "Cover description",

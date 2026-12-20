@@ -17,7 +17,7 @@ export type NavigationProps = {
 
 const siteItems: NavigationItem[] = [
   { label: "Opening", href: "/#top" },
-  { label: "Now showing", href: "/#now-showing" },
+  { label: "Now showing", href: "/projects" },
   { label: "Backstage", href: "/about" },
   { label: "Box office", href: "/contact" },
 ];

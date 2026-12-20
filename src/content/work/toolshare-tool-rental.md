@@ -10,6 +10,7 @@ tags:
 shortDescription: Peer-to-peer tool rental
 cover: /images/work/toolshare-tool-rental/cover.png
 coverAlt: "ToolShare website on a laptop: a woman hands a drill to a man over a garden fence, with the headline “Rent tools from your neighbors”"
+wideCover: /images/work/toolshare-tool-rental/wideCover.webp
 draft: false
 ---
 

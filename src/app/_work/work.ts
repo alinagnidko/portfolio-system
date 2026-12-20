@@ -43,6 +43,40 @@ export async function getWorks() {
     }));
 }
 
+type Node = { name?: string; attributes?: { level?: number }; children?: unknown[] };
+
+/** The slogan of a case: the first big heading in its text with nothing under it. */
+function taglineOf(content: unknown) {
+  const nodes = ((content as Node | null)?.children ?? []) as (Node | undefined)[];
+  const isTitle = (node?: Node) => node?.name === "Heading" && node.attributes?.level === 2;
+  const slogan = nodes.find((node, index) => isTitle(node) && (index === nodes.length - 1 || isTitle(nodes[index + 1])));
+  return slogan?.children?.filter((child) => typeof child === "string").join("");
+}
+
+/** The cases for the /projects page, with what is written on their tickets. */
+export async function getLineup() {
+  "use cache";
+  const works = await getWorks();
+  return Promise.all(
+    works.map(async (work) => {
+      const entry = await readWork(reader, work.slug, false);
+      const tags = entry?.tags ?? [];
+      // The last tag says what kind of project it is, the ones before it name the screens.
+      const screens = tags.length > 1 ? tags.slice(0, -1) : tags;
+      return {
+        slug: work.slug,
+        title: work.title,
+        cover: entry?.wideCover ?? work.cover,
+        coverAlt: work.coverAlt,
+        role: entry?.role ?? "",
+        screens: screens.join(" · "),
+        format: tags.length > 1 ? tags.at(-1) : undefined,
+        tagline: taglineOf(entry?.content),
+      };
+    }),
+  );
+}
+
 type WorkReader = typeof reader;
 
 /** The sizes of the pictures in the text, so that the page can lay them out. */

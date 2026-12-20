@@ -6,7 +6,12 @@ const nextConfig: NextConfig = {
   // Storybook is built into public/storybook. A redirect (not a rewrite) is used, so the
   // files it loads with relative paths are found.
   async redirects() {
-    return [{ source: "/storybook", destination: "/storybook/index.html", permanent: false }];
+    return [
+      { source: "/storybook", destination: "/storybook/index.html", permanent: false },
+      // The cases used to be at /work; old links still open them.
+      { source: "/work", destination: "/projects", permanent: false },
+      { source: "/work/:slug", destination: "/projects/:slug", permanent: false },
+    ];
   },
   cacheComponents: true,
   partialPrefetching: true,

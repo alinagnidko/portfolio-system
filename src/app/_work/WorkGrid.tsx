@@ -8,7 +8,7 @@ export function WorkGrid({ works }: { works: Awaited<ReturnType<typeof getWorks>
       {works.map((work) => (
         <li key={work.slug} className="flex">
           <WorkCard
-            href={`/work/${work.slug}`}
+            href={`/projects/${work.slug}`}
             title={work.title}
             label={work.label}
             description={work.description}

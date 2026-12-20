@@ -9,10 +9,10 @@ import { Navigation } from "@/components/Navigation";
 import { ReelHandle } from "./ReelHandle";
 
 // The side strip shows the blocks of the current page.
-// "Now showing" gets its address when the projects block appears.
+// "Now showing" leads to the page with all projects.
 const homeFrames = [
   { label: "Opening", href: "/#top" },
-  { label: "Now showing", href: "/#now-showing" },
+  { label: "Now showing", href: "/projects" },
   { label: "Showtimes", href: "/#showtimes" },
   { label: "Backstage", href: "/#backstage" },
   { label: "Résumé", href: "/#resume" },
@@ -109,8 +109,8 @@ export function Header({ path }: { path?: string }) {
       ? "/#top"
       : pathname === "/about" || pathname === "/contact"
         ? pathname
-        : pathname.startsWith("/work")
-          ? "/#now-showing"
+        : pathname.startsWith("/projects")
+          ? "/projects"
           : undefined;
   // The strip opens on a click or a tap only, so that it does not jump out near the scrollbar.
   const [open, setOpen] = useState(false);

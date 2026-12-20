@@ -10,6 +10,7 @@ tags:
 shortDescription: Student study space app
 cover: /images/work/studyspace-student-app/cover.png
 coverAlt: "StudySpace app on three phone screens (welcome, home with today’s classes and deadlines, and sign-up approved), with the title “All-in-one student workspace”"
+wideCover: /images/work/studyspace-student-app/wideCover.webp
 draft: false
 ---
 

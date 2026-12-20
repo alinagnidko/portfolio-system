@@ -29,7 +29,7 @@ import cover from "@/assets/work-cover-example.png";
 import { WorkCard } from "@/components/WorkCard";
 
 <WorkCard
-  href="/work/studyspace"
+  href="/projects/studyspace"
   cover={cover}
   title="StudySpace"
   description="Mobile app for students: schedule, deadlines and study chats in one place."
@@ -58,7 +58,7 @@ const meta = {
     title: "StudySpace",
     label: "Mobile app · Student workspace",
     description: "Mobile app for students: schedule, deadlines and study chats in one place.",
-    href: "/work/studyspace",
+    href: "/projects/studyspace",
     cover,
     coverAlt: "",
   },
