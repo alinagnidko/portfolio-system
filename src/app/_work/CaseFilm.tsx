@@ -5,11 +5,11 @@ import beam from "@/assets/case/beam.svg";
 import edge from "@/assets/case/edge.svg";
 import room from "@/assets/case/room.jpg";
 import hall from "@/assets/projects/hall.jpg";
-import { CameraFocus } from "./CameraFocus";
 import { CaseText } from "./CaseText";
 import { readFilm, type Film } from "./case-film-data";
 import "./case.css";
 import { PathStrip } from "./PathStrip";
+import { PlayOnView } from "./PlayOnView";
 import type { PictureSize } from "./picture-size";
 
 export type CaseFilmProps = {
@@ -135,7 +135,7 @@ function DressingRoom({ persona, number }: { persona: NonNullable<Film["persona"
 
 function Camera({ number }: { number: number }) {
   return (
-    <CameraFocus id={`camera-${number}`}>
+    <PlayOnView className="cf-camera" id={`camera-${number}`} frame="Camera">
       <span className="cf-rec" aria-hidden="true">REC</span>
       <span className="cf-time" aria-hidden="true">00:02:14</span>
       <h2 className="cf-act">Act II · the process</h2>
@@ -147,7 +147,7 @@ function Camera({ number }: { number: number }) {
         <span>24 FPS</span>
         <span>AF · locked</span>
       </p>
-    </CameraFocus>
+    </PlayOnView>
   );
 }
 
@@ -224,7 +224,7 @@ function Action({ number }: { number: number }) {
   ];
 
   return (
-    <div className="cf-action" aria-hidden="true" id={`action-${number}`} data-frame="Action!">
+    <PlayOnView className="cf-action" id={`action-${number}`} frame="Action!" decorative>
       <div className="cf-clapper">
         <span className="cf-stick" />
         <div className="cf-board">
@@ -239,7 +239,7 @@ function Action({ number }: { number: number }) {
           </dl>
         </div>
       </div>
-    </div>
+    </PlayOnView>
   );
 }
 

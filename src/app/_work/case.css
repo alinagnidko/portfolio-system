@@ -92,11 +92,11 @@
 .cf-settings span:last-child { margin-left: auto; text-transform: uppercase; }
 
 /* Finding focus: the word sharpens, the frame closes in on it and locks */
-.cf-camera[data-focus="off"] .cf-cameraWord { filter: blur(18px); }
-.cf-camera[data-focus="off"] .cf-settings span:last-child { opacity: 0; }
-.cf-camera[data-focus="on"] .cf-cameraWord { animation: cf-focus 1.6s ease-out; }
-.cf-camera[data-focus="on"] .cf-cameraWord::after { animation: cf-lock 1.6s ease-out; }
-.cf-camera[data-focus="on"] .cf-settings span:last-child { animation: cf-locked 1.6s steps(1) ; }
+.cf-camera[data-play="off"] .cf-cameraWord { filter: blur(18px); }
+.cf-camera[data-play="off"] .cf-settings span:last-child { opacity: 0; }
+.cf-camera[data-play="on"] .cf-cameraWord { animation: cf-focus 1.6s ease-out; }
+.cf-camera[data-play="on"] .cf-cameraWord::after { animation: cf-lock 1.6s ease-out; }
+.cf-camera[data-play="on"] .cf-settings span:last-child { animation: cf-locked 1.6s steps(1) ; }
 @keyframes cf-focus {
   0% { filter: blur(18px); scale: 1.06; }
   45% { filter: blur(2px); scale: 0.99; }
@@ -116,6 +116,30 @@
   80% { opacity: 1; }
   86% { opacity: 0; }
   92% { opacity: 1; }
+}
+
+/* The clapper claps: the stick swings up, snaps onto the board, the board jolts, the stick opens again */
+.cf-action[data-play="on"] .cf-stick { animation: cf-clap 1.6s both; }
+.cf-action[data-play="on"] .cf-board { animation: cf-jolt 1.6s both; }
+.cf-action[data-play="on"] .cf-board p { animation: cf-shout 1.6s both; }
+@keyframes cf-clap {
+  0% { rotate: -6deg; translate: 0 0; animation-timing-function: ease-out; }
+  35% { rotate: -18deg; translate: 0 0; animation-timing-function: cubic-bezier(0.7, 0, 1, 1); }
+  48% { rotate: 0deg; translate: 0 1rem; }
+  54% { rotate: -3deg; translate: 0 0.8rem; }
+  60%, 75% { rotate: 0deg; translate: 0 1rem; animation-timing-function: ease-in-out; }
+  100% { rotate: -6deg; translate: 0 0; }
+}
+@keyframes cf-jolt {
+  0%, 47% { translate: 0 0; }
+  50% { translate: 0 6px; }
+  55% { translate: 0 -3px; }
+  62%, 100% { translate: 0 0; }
+}
+@keyframes cf-shout {
+  0%, 47% { scale: 1; }
+  56% { scale: 1.12; }
+  70%, 100% { scale: 1; }
 }
 
 /* The path: a film strip */
