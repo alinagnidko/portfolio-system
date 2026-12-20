@@ -40,7 +40,7 @@ function Opening({ props, film }: { props: CaseFilmProps; film: Film }) {
   ].filter(([, value]) => value);
 
   return (
-    <header className="cf-opening">
+    <header className="cf-opening" data-intro>
       {(["left", "right"] as const).map((side) => (
         <div className={`cf-side ${side === "left" ? "cf-sideLeft" : "cf-sideRight"}`} aria-hidden="true" key={side}>
           <Image src={hall} alt="" sizes="1830px" />

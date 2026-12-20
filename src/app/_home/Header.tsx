@@ -103,13 +103,16 @@ export function Header({ path }: { path?: string }) {
   const pathname = path ?? route;
   const { past, active, offset, progress } = useScrollPosition(pathname);
   const onAbout = pathname === "/about";
+  const onWork = pathname.startsWith("/work");
+  // The list of projects is about one screen high, so the strip is there from the start.
+  const strip = past || pathname === "/work";
   // The header shows which page this is: "Opening" is the home page
   const page =
     pathname === "/"
       ? "/#top"
       : pathname === "/about" || pathname === "/contact"
         ? pathname
-        : pathname.startsWith("/work")
+        : onWork
           ? "/work"
           : undefined;
   // The strip opens on a click or a tap only, so that it does not jump out near the scrollbar.
@@ -139,15 +142,15 @@ export function Header({ path }: { path?: string }) {
         </div>
       </header>
       <div
-        className={`fixed top-0 right-0 bottom-0 z-30 transition-all duration-300 motion-reduce:transition-none max-nav:hidden ${past ? "visible film-drawer" : "invisible translate-x-full"}`}
+        className={`fixed top-0 right-0 bottom-0 z-30 transition-all duration-300 motion-reduce:transition-none max-nav:hidden ${strip ? "visible film-drawer" : "invisible translate-x-full"}`}
         data-open={open || undefined}
         onClick={(event) => setOpen(!(event.target as Element).closest("a"))}
         onMouseLeave={() => setOpen(false)}
       >
-        <FilmStrip items={onAbout ? aboutFrames : homeFrames} activeHref={active} offset={offset} />
+        <FilmStrip items={onAbout ? aboutFrames : homeFrames} activeHref={onWork ? "/work" : active} offset={offset} />
       </div>
       {/* Below the strip in the stacking order: the open strip covers it */}
-      <div className={`max-nav:hidden ${past ? "visible" : "invisible"}`}>
+      <div className={`max-nav:hidden ${strip ? "visible" : "invisible"}`}>
         <ReelHandle progress={progress} onOpen={() => setOpen(true)} />
       </div>
     </>

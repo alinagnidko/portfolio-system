@@ -275,8 +275,8 @@
   .cf-ticket p span { font-size: calc(13 * var(--u)); }
   .cf-scrollHint { position: absolute; inset: auto 0 calc(14 * var(--u)); }
 
-  /* 910px of the design, from the title to the table, fit under the header */
-  .cf-case .cf-dressing { --u: min(calc(100cqw / 1440), calc((100svh - 4.0625rem) / 910)); }
+  /* 910px of the design, from the title to the table, are as tall as the window at most */
+  .cf-case .cf-dressing { --u: min(calc(100cqw / 1440), calc(100svh / 910)); }
   .cf-dressing { display: block; width: calc(1440 * var(--u)); height: calc(910 * var(--u)); overflow: hidden; margin-inline: auto; padding: 0; background: none; }
   .cf-dressing > * { translate: 0 calc(-30 * var(--u)); }
   .cf-room {
