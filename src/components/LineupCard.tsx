@@ -33,7 +33,7 @@ const styles = {
   title: "min-h-20 font-display text-ticket leading-10 font-semibold uppercase text-ink nav:min-h-8 nav:text-heading nav:leading-8",
   tagline: "min-h-14 font-serif text-lead leading-7 text-accent nav:min-h-7",
   term: "w-20 shrink-0 font-mono text-caption uppercase tracking-label text-ink-muted",
-  value: "font-display text-copy font-medium text-ink",
+  value: "font-sans text-copy font-medium text-ink",
   action: "mt-auto block rounded-control bg-accent px-6 py-3 text-center font-sans text-body font-bold uppercase tracking-brand text-canvas transition-colors group-hover:bg-accent-hover",
 };
 

@@ -27,7 +27,7 @@
 .cf-ticket::before { content: ""; position: absolute; inset: 0.625rem; border: 1px solid color-mix(in srgb, var(--color-curtain) 55%, transparent); border-radius: 8px; }
 .cf-ticket dl { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 0.75rem; padding: 0.875rem 1.25rem; border-right: 2px dashed color-mix(in srgb, var(--color-surface) 45%, transparent); }
 .cf-ticket dt { font: 0.625rem var(--font-mono); text-transform: uppercase; color: var(--color-curtain); }
-.cf-ticket dd { font: 500 1.0625rem var(--font-display); }
+.cf-ticket dd { font: 600 1rem var(--font-sans); }
 .cf-ticket p { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; width: 8rem; text-align: center; }
 .cf-ticket strong { width: 5rem; font: 700 1.75rem / 1.45 var(--font-display); text-transform: uppercase; color: var(--color-curtain); }
 .cf-ticket p span { font: 0.8125rem var(--font-mono); }
@@ -269,7 +269,7 @@
   .cf-ticket::before { inset: calc(10 * var(--u)); }
   .cf-ticket dl { gap: calc(3 * var(--u)); padding: calc(6 * var(--u)) calc(20 * var(--u)); }
   .cf-ticket dt { font-size: calc(10 * var(--u)); line-height: 1.4; }
-  .cf-ticket dd { font-size: calc(17 * var(--u)); line-height: 1.4; }
+  .cf-ticket dd { font-size: calc(16 * var(--u)); line-height: 1.4; }
   .cf-ticket p { gap: calc(16 * var(--u)); width: calc(140 * var(--u)); }
   .cf-ticket strong { width: calc(100 * var(--u)); font-size: calc(28 * var(--u)); }
   .cf-ticket p span { font-size: calc(13 * var(--u)); }
