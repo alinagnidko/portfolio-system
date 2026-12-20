@@ -24,7 +24,7 @@ const trips = [
 export function AboutOffScreen() {
   return (
     <section id="off-screen" className="anchor-section screen-block py-8" aria-labelledby="off-screen-title">
-      <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 short:gap-4 nav:px-gutter">
+      <div className="mx-auto flex w-full max-w-content flex-col items-center gap-8 px-6 short:gap-8 nav:px-gutter">
         <SectionTitle id="off-screen-title" subtitle="behind the scenes of me">
           Off screen
         </SectionTitle>
