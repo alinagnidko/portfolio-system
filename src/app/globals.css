@@ -421,7 +421,8 @@
 /* Low windows (a laptop with enlarged text): the blocks taller than such a window are drawn smaller */
 @media (min-width: 64rem) and (max-height: 37.5rem) {
   :is(#now-showing, #off-screen) > *,
-  [data-intro] .max-w-poster {
+  [data-intro] .max-w-poster,
+  section[aria-labelledby="projects-title"] {
     zoom: 0.8;
   }
 }
