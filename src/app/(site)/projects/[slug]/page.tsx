@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { CaseText } from "../../../_work/CaseText";
+import { CaseFilm } from "../../../_work/CaseFilm";
+import { readFilm } from "../../../_work/case-film-data";
 import { getPreviewWork } from "../../../_preview/preview";
 import { getWork, getWorks, getWorkSlugs } from "../../../_work/work";
 
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 export default function WorkPage({ params }: PageProps<"/projects/[slug]">) {
   // The page frame is ready at build time, the case itself is read inside Suspense.
   return (
-    <main className="pb-section">
+    <main className="screen-intro">
       <Suspense fallback={null}>
         <Case params={params} />
       </Suspense>
@@ -40,67 +39,32 @@ async function Case({ params }: { params: PageProps<"/projects/[slug]">["params"
   const work = (await getPreviewWork(slug)) ?? (await getWork(slug));
   if (!work) notFound();
 
-  const facts = [
-    { label: "Role", value: work.role },
-    { label: "Year", value: String(work.year) },
-    ...(work.dates ? [{ label: "Dates", value: work.dates }] : []),
-  ];
-
-  // The case after this one in the list; after the last one comes the first.
+  // The cases that come after this one in the list, going round to the first.
   const works = await getWorks();
-  const next = works[(works.findIndex((item) => item.slug === slug) + 1) % works.length];
+  const index = works.findIndex((item) => item.slug === slug);
+  const after = [...works.slice(index + 1), ...works.slice(0, Math.max(index, 0))].slice(0, 2);
+  const others = await Promise.all(
+    after.map(async (item) => {
+      const other = await getWork(item.slug);
+      const color = other ? readFilm(other.content, other.sizes).kit?.colors[0]?.value : undefined;
+      return { slug: item.slug, title: item.title, description: item.description, color };
+    }),
+  );
+  // The last tag says what kind of project it is, the ones before it name the screens.
+  const screens = work.tags.length > 1 ? work.tags.slice(0, -1) : work.tags;
 
   return (
-    <>
-      <article className="mx-auto flex w-full max-w-content flex-col gap-8 px-6 py-section nav:px-gutter">
-        <Link className="w-fit rounded-control font-sans text-body text-ink-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="/projects">
-          ← All works
-        </Link>
-
-        <header className="flex flex-col items-center gap-4 text-center">
-          {work.tags.length > 0 && (
-            <ul className="flex flex-wrap justify-center gap-2" aria-label="Tags">
-              {work.tags.map((tag) => (
-                <li key={tag} className="rounded-control border border-line px-3 py-1 font-mono text-caption uppercase tracking-label text-accent">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
-          <h1 className="text-balance font-display text-display font-bold uppercase text-ink">{work.title}</h1>
-          <p className="font-serif text-lead text-ink-muted">{work.shortDescription}</p>
-          <dl className="flex flex-wrap justify-center gap-y-3 border-y border-divider py-3">
-            {facts.map((fact) => (
-              <div key={fact.label} className="px-6">
-                <dt className="font-mono text-caption uppercase tracking-label text-ink-muted">{fact.label}</dt>
-                <dd className="font-sans text-copy text-ink">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </header>
-
-        {work.cover && (
-          <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 border-2 border-accent bg-surface p-3">
-            <div className="film-sprockets text-accent" aria-hidden="true" />
-            <Image className="h-auto w-full" src={work.cover} alt={work.coverAlt} width={808} height={632} sizes="(min-width: 1024px) 896px, 100vw" priority />
-            <div className="film-sprockets text-accent" aria-hidden="true" />
-          </div>
-        )}
-
-        <div className="mx-auto w-full max-w-5xl">
-          <CaseText content={work.content} sizes={work.sizes} />
-        </div>
-
-        {next && next.slug !== slug && (
-          <nav className="mx-auto w-full max-w-5xl border-t border-divider pt-8" aria-label="Next case">
-            <Link className="group flex flex-col items-center gap-2 rounded-control text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href={`/projects/${next.slug}`}>
-              <span className="font-mono text-caption uppercase tracking-label text-accent">Next screening</span>
-              <span className="font-serif text-ticket text-ink transition-colors group-hover:text-accent">{next.title} →</span>
-              <span className="font-sans text-body text-ink-muted">{next.description}</span>
-            </Link>
-          </nav>
-        )}
-      </article>
-    </>
+    <CaseFilm
+      number={index >= 0 ? index + 1 : work.order}
+      title={work.title}
+      role={work.role}
+      screens={screens.join(" · ")}
+      format={work.tags.length > 1 ? work.tags.at(-1) : undefined}
+      cover={work.wideCover ?? work.cover ?? ""}
+      coverAlt={work.coverAlt}
+      content={work.content}
+      sizes={work.sizes}
+      others={others}
+    />
   );
 }

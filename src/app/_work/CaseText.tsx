@@ -29,8 +29,8 @@ const components = {
     ) : null,
 };
 
-type Node = { name?: string; attributes?: Record<string, unknown>; children?: unknown[] };
-type Picture = { src: string; alt: string; size?: PictureSize };
+export type Node = { name?: string; attributes?: Record<string, unknown>; children?: unknown[] };
+export type Picture = { src: string; alt: string; size?: PictureSize };
 
 type Block =
   | { kind: "gallery"; pictures: Picture[] }
@@ -40,8 +40,8 @@ type Block =
   | { kind: "line"; node: Node }
   | { kind: "other"; node: unknown };
 
-const isNode = (value: unknown): value is Node => typeof value === "object" && value !== null;
-const textOf = (value: unknown): string =>
+export const isNode = (value: unknown): value is Node => typeof value === "object" && value !== null;
+export const textOf = (value: unknown): string =>
   typeof value === "string" ? value : isNode(value) ? (value.children ?? []).map(textOf).join("") : "";
 
 const render = (node: unknown) => Markdoc.renderers.react(node as Parameters<typeof Markdoc.renderers.react>[0], React, { components });
@@ -60,7 +60,7 @@ function colorsOf(node: Node) {
   return colors.length > 0 && colors.every(Boolean) ? colors.map((match) => ({ name: match![1], value: match![2] })) : null;
 }
 
-function toBlocks(nodes: unknown[], sizes: Record<string, PictureSize>) {
+export function toBlocks(nodes: unknown[], sizes: Record<string, PictureSize>) {
   const blocks: Block[] = [];
 
   for (const node of nodes) {

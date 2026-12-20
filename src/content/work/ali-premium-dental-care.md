@@ -44,9 +44,17 @@ Patients could ask for a call, but not book a visit.
 
 01 Home, 02 Services, 03 Doctors, 04 Date & time, 05 Booking request.
 
-![Date & time and Booking request](/images/work/ali-premium-dental-care/booking.png)
+![01 Home](/images/work/ali-premium-dental-care/path-1-home.png)
+
+![02 Services](/images/work/ali-premium-dental-care/path-2-services.png)
+
+![03 Doctors](/images/work/ali-premium-dental-care/path-3-doctors.png)
 
 The patient meets the specialists.
+
+![04 Date & time](/images/work/ali-premium-dental-care/path-4-date-time.png)
+
+![05 Booking request](/images/work/ali-premium-dental-care/path-5-booking-request.png)
 
 ## From sketch to screen
 
