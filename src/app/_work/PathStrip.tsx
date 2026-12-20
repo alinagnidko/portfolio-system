@@ -10,13 +10,25 @@ export function PathStrip({ screens }: { screens: (Picture & { caption?: string 
   const described = screens.findIndex((screen) => screen.caption);
   const [active, setActive] = useState(described >= 0 ? described : Math.floor(screens.length / 2));
 
-  // On a narrow screen the strip opens on the chosen frame.
+  // The chosen frame stands in the middle of the window, the film moves under it.
   const strip = useRef<HTMLDivElement>(null);
+  const opened = useRef(false);
   useEffect(() => {
-    const box = strip.current;
-    const frame = box?.querySelector<HTMLElement>(".cf-frameActive");
-    if (box && frame) box.scrollLeft += frame.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - frame.offsetWidth) / 2;
-  }, []);
+    const centre = (behavior: ScrollBehavior) => {
+      const box = strip.current;
+      const frame = box?.querySelector<HTMLElement>(".cf-frameActive");
+      if (!box || !frame) return;
+      const offset = frame.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - frame.offsetWidth) / 2;
+      box.scrollTo({ left: box.scrollLeft + offset, behavior });
+    };
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    centre(opened.current && !calm ? "smooth" : "auto");
+    opened.current = true;
+
+    const resized = () => centre("auto");
+    window.addEventListener("resize", resized);
+    return () => window.removeEventListener("resize", resized);
+  }, [active]);
 
   return (
     <div className="cf-strip" ref={strip}>
@@ -27,9 +39,11 @@ export function PathStrip({ screens }: { screens: (Picture & { caption?: string 
               <span className="cf-shot">
                 <Image src={screen.src} alt="" fill sizes="(min-width: 64rem) 30vw, 80vw" />
               </span>
-              <span className="cf-frameName">{screen.alt}</span>
+              <span className="cf-frameLabel">
+                <span className="cf-frameName">{screen.alt}</span>
+                {index === active && screen.caption && <span className="cf-frameCaption">{screen.caption}</span>}
+              </span>
             </button>
-            {index === active && screen.caption && <p className="cf-frameCaption">{screen.caption}</p>}
           </li>
         ))}
       </ol>

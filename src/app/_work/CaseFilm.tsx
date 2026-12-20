@@ -5,6 +5,7 @@ import beam from "@/assets/case/beam.svg";
 import edge from "@/assets/case/edge.svg";
 import room from "@/assets/case/room.jpg";
 import hall from "@/assets/projects/hall.jpg";
+import { CameraFocus } from "./CameraFocus";
 import { CaseText } from "./CaseText";
 import { readFilm, type Film } from "./case-film-data";
 import "./case.css";
@@ -134,7 +135,7 @@ function DressingRoom({ persona }: { persona: NonNullable<Film["persona"]> }) {
 
 function Camera() {
   return (
-    <div className="cf-camera">
+    <CameraFocus>
       <span className="cf-rec" aria-hidden="true">REC</span>
       <span className="cf-time" aria-hidden="true">00:02:14</span>
       <h2 className="cf-act">Act II · the process</h2>
@@ -146,7 +147,7 @@ function Camera() {
         <span>24 FPS</span>
         <span>AF · locked</span>
       </p>
-    </div>
+    </CameraFocus>
   );
 }
 
@@ -157,8 +158,9 @@ function Sketch({ sketch }: { sketch: NonNullable<Film["sketch"]> }) {
       <div className="cf-halves">
         {sketch.pictures.map((picture) => (
           <figure key={picture.src}>
-            <div>
-              <Image src={picture.src} alt={picture.alt} fill sizes="(min-width: 64rem) 42vw, 100vw" />
+            <div className="cf-panel">
+              {/* A close up of the top left corner, so that the words can be read */}
+              <Image src={picture.src} alt={picture.alt} width={picture.size?.width ?? 1440} height={picture.size?.height ?? 1800} sizes="(min-width: 64rem) 70vw, 160vw" />
             </div>
             <figcaption>{picture.alt.replace(":", " ·")}</figcaption>
           </figure>
