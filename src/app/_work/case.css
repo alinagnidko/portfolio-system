@@ -166,7 +166,7 @@
 
 /* Wide screens: the two halves make one curved screen */
 @media (min-width: 64rem) {
-  .cf-halves { position: relative; grid-template-columns: 1fr 1fr; width: min(100%, calc((100svh - 17rem) * 1.8)); margin-inline: auto; filter: drop-shadow(0 0 2.5rem color-mix(in srgb, var(--color-accent) 24%, transparent)); }
+  .cf-halves { position: relative; grid-template-columns: 1fr 1fr; width: min(100%, calc((100svh - 19.5rem) * 1.8)); margin-inline: auto; filter: drop-shadow(0 0 2.5rem color-mix(in srgb, var(--color-accent) 24%, transparent)); }
   /* The beam of the projector above the middle */
   .cf-halves::before { content: ""; position: absolute; bottom: calc(100% - 3rem); left: 35%; width: 30%; height: 6rem; background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent 70%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); }
   .cf-halves figure:first-child .cf-panel { clip-path: polygon(0 0, 25% 2%, 50% 3.4%, 75% 4.3%, 100% 4.7%, 100% 97.2%, 75% 97.4%, 50% 98%, 25% 98.8%, 0 100%); }
@@ -279,7 +279,8 @@
 
   .cf-kit { gap: 2svh; padding-block: 3svh; }
   .cf-swatches { margin-block: 0.5rem 1.5rem; }
-  .cf-swatches li { height: min(14rem, 25svh); }
+  .cf-swatches li { height: min(14rem, max(12rem, 25svh)); padding-block: min(1.75rem, 2.6svh); }
+  .cf-kit .cf-swatches strong { margin-bottom: min(2.5rem, 4svh); }
   .cf-fonts { padding-block: 3svh; }
   .cf-fonts > p { font-size: min(8rem, 14svh); }
   .cf-samples { margin-top: 0; }

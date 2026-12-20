@@ -34,7 +34,7 @@ export function PathStrip({ screens }: { screens: (Picture & { caption?: string 
     <div className="cf-strip" ref={strip}>
       <ol className="cf-frames">
         {screens.map((screen, index) => (
-          <li className={`${index === active ? "cf-frameActive" : "cf-frame"}${screen.size && screen.size.height > screen.size.width ? " cf-tall" : ""}`} key={screen.src}>
+          <li className={`${index === active ? "cf-frameActive" : "cf-frame"}${screen.size && screen.size.width < 800 && screen.size.height > screen.size.width * 1.5 ? " cf-tall" : ""}`} key={screen.src}>
             <button className="cf-frameButton" type="button" aria-pressed={index === active} onClick={() => setActive(index)}>
               <span className="cf-shot">
                 <Image src={screen.src} alt="" fill sizes="(min-width: 64rem) 30vw, 80vw" />

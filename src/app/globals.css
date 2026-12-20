@@ -418,9 +418,16 @@
   }
 }
 
+/* Low windows (a laptop with enlarged text): the two blocks taller than such a window are drawn smaller */
+@media (min-width: 64rem) and (max-height: 37.5rem) {
+  :is(#now-showing, #off-screen) > * {
+    zoom: 0.8;
+  }
+}
+
 /*
-  The first screen, under the header. The snap positions of this and of screen-block are not used
-  now: the page does not snap, one turn of the wheel is one move.
+  The first screen, under the header. The snap positions of this and of screen-block are not used:
+  the page does not snap by itself. BlockSteps.tsx moves it by one block on each turn of the wheel.
 */
 @utility screen-intro {
   @media (min-width: 64rem) {
