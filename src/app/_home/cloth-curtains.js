@@ -4,8 +4,10 @@
 //  - Once open they are held back by a gold rope, so they are never straight.
 //  - When the cursor moves close, only that patch of fabric stirs a little and settles fast.
 //  - Touch screens have no cursor, so a very light breeze stirs a patch now and then.
-//  - With "reduce motion" on in the system the curtains are simply drawn open.
+//  - With "reduce motion" on in the system, or without a graphics card, the curtains are simply
+//    drawn open.
 
+import { hasFastGraphics } from './graphics';
 import { tokenColor } from './token-color';
 
 function compile(gl, type, src) {
@@ -20,7 +22,8 @@ function init(stage, canvas, probe, signal) {
   const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: true, alpha: true });
   if (!gl) throw new Error('no webgl');
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // No motion when the system asks for it, or when there is no graphics card to draw it
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasFastGraphics();
   const touchOnly = window.matchMedia('(hover: none)').matches;
 
   const NC = 48; // mesh columns per curtain
@@ -151,7 +154,7 @@ function init(stage, canvas, probe, signal) {
   let finalW = 216;
   let folds = 6;
   const startTime = performance.now() + OPEN_DELAY;
-  let progress = reduceMotion ? 1 : 0;
+  let progress = still ? 1 : 0;
   let running = false;
   let lastX = null;
 
@@ -295,7 +298,7 @@ function init(stage, canvas, probe, signal) {
   function frame(now) {
     if (signal.aborted) return;
     let busy = false;
-    if (!reduceMotion && progress < 1) {
+    if (!still && progress < 1) {
       progress = clamp01((now - startTime) / OPEN_TIME);
       busy = true;
     }
@@ -309,7 +312,7 @@ function init(stage, canvas, probe, signal) {
   }
 
   function wake() {
-    if (running || reduceMotion) return;
+    if (running || still) return;
     running = true;
     requestAnimationFrame(frame);
   }
@@ -331,7 +334,7 @@ function init(stage, canvas, probe, signal) {
   }
 
   window.addEventListener('pointermove', (e) => {
-    if (progress < 1 || reduceMotion) return;
+    if (progress < 1 || still) return;
     const rect = stage.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -342,7 +345,7 @@ function init(stage, canvas, probe, signal) {
     wake();
   }, { signal });
 
-  if (touchOnly && !reduceMotion) {
+  if (touchOnly && !still) {
     const breeze = setInterval(() => {
       if (progress < 1) return;
       const s = sides[Math.floor(Math.random() * 2)];

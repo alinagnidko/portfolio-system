@@ -2,6 +2,7 @@
 // sways a little where the cursor passes, exactly like the side curtains.
 // A gathered velvet drape with a straight hem and only a thin line of gold.
 
+import { hasFastGraphics } from './graphics';
 import { tokenColor } from './token-color';
 
 function compile(gl, type, src) {
@@ -16,7 +17,8 @@ function init(valance, canvas, signal) {
   const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: true, alpha: true });
   if (!gl) throw new Error('no webgl');
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // No motion when the system asks for it, or when there is no graphics card to draw it
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasFastGraphics();
   const touchOnly = window.matchMedia('(hover: none)').matches;
 
   const ROWS = 10;
@@ -233,7 +235,7 @@ function init(valance, canvas, signal) {
   }
 
   function wake() {
-    if (running || reduceMotion) return;
+    if (running || still) return;
     running = true;
     requestAnimationFrame(frame);
   }
@@ -257,7 +259,7 @@ function init(valance, canvas, signal) {
   }
 
   window.addEventListener('pointermove', (e) => {
-    if (reduceMotion) return;
+    if (still) return;
     const rect = canvas.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -267,7 +269,7 @@ function init(valance, canvas, signal) {
     if (push(px, py, vx * 0.05) > 0) wake();
   }, { signal });
 
-  if (touchOnly && !reduceMotion) {
+  if (touchOnly && !still) {
     const breeze = setInterval(() => {
       push(Math.random() * W, H * 0.6, (Math.random() < 0.5 ? -1 : 1) * 1.2);
       wake();

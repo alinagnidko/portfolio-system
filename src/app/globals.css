@@ -485,3 +485,17 @@
   clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
   background: linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 30%, transparent), transparent);
 }
+
+/* Without a graphics card (see _home/graphics.js) these layers are redrawn by the processor on
+   every frame, so they are left out: the film grain, the shadow of the pelmet, the moving arrow. */
+[data-no-gpu] {
+  .film-grain::after {
+    display: none;
+  }
+  .drop-shadow-valance {
+    filter: none;
+  }
+  .motion-safe\:animate-cue {
+    animation: none;
+  }
+}

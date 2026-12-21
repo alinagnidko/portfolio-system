@@ -1,28 +1,30 @@
 import { Caveat, IBM_Plex_Mono, Manrope, Oswald, Playfair_Display } from "next/font/google";
 
+// `subsets` sets what is loaded in advance. The site is in English; other letters, Cyrillic
+// included, are still downloaded when a page has them.
 const manrope = Manrope({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
   variable: "--font-manrope",
 });
 
 const playfair = Playfair_Display({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
   variable: "--font-playfair",
 });
 
 const oswald = Oswald({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
   variable: "--font-oswald",
 });
 
 const plexMono = IBM_Plex_Mono({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
   weight: "400",
   variable: "--font-plex-mono",
 });
 
 const caveat = Caveat({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
   variable: "--font-caveat",
 });
 
