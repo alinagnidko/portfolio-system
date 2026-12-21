@@ -4,10 +4,14 @@ import Link from "next/link";
 export type WorkCardProps = {
   /** Назва роботи. */
   title: string;
-  /** Дрібний рядок над назвою: платформа й галузь. */
+  /** Тип проєкту в рядку над обкладинкою, після слова «Feature», наприклад «Rental platform». */
   label?: string;
-  /** Короткий опис: тип продукту й що в ньому зроблено, одне-два речення. */
-  description: string;
+  /** Рядок «Genre»: коротко, що це за продукт. */
+  genre: string;
+  /** Рядок «Role»: що саме зроблено, наприклад «UX/UI». */
+  role?: string;
+  /** Рядок «Credits»: хто робив, наприклад «Designed solo». */
+  credits?: string;
   /** Обкладинка: картинка, імпортована з теки `src/assets`, або адреса картинки з `public` (так її віддає CMS). Обрізається до пропорції `aspect-still`. */
   cover: StaticImageData | string;
   /** Опис обкладинки для екранного читача. Порожній, якщо картинка лише прикраса. */
@@ -17,23 +21,29 @@ export type WorkCardProps = {
 };
 
 const styles = {
-  card: "group flex w-full flex-col rounded-card border border-line bg-surface p-2 transition hover:border-accent motion-safe:hover:-translate-y-1 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-  frame: "relative aspect-still w-full overflow-hidden rounded-card",
+  card: "group flex w-full flex-col gap-4 border border-divider bg-surface p-4 transition hover:border-accent motion-safe:hover:-translate-y-1 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  label: "font-mono text-caption uppercase tracking-label text-accent",
+  frame: "relative aspect-still w-full overflow-hidden",
   image:
     "size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105",
-  body: "flex flex-1 flex-col gap-2 px-2 pt-4 pb-2",
-  label: "font-mono text-caption uppercase tracking-label text-accent",
-  action: "mt-auto border-t border-divider pt-3 font-display text-body font-bold uppercase tracking-brand text-ink-muted transition-colors group-hover:text-accent",
-  title:
-    "font-serif text-heading text-ink transition-colors group-hover:text-accent group-focus-visible:text-accent",
-  description: "font-sans text-body text-ink-muted",
+  title: "font-sans text-lead font-semibold text-ink transition-colors group-hover:text-accent group-focus-visible:text-accent",
+  row: "flex items-baseline justify-between gap-3 border-b border-divider py-2",
+  term: "font-mono text-caption uppercase text-ink-muted",
+  value: "text-right font-sans text-body text-ink",
+  action: "mt-auto border border-accent py-3 text-center font-sans text-body font-semibold text-accent transition-colors group-hover:bg-accent group-hover:text-canvas",
 };
 
-/** Картка роботи: обкладинка, назва й короткий опис. Уся картка є посиланням. */
-export function WorkCard({ title, label, description, cover, coverAlt = "", href }: WorkCardProps) {
+/** Картка роботи: тип проєкту, обкладинка, назва й три рядки про проєкт. Уся картка є посиланням. */
+export function WorkCard({ title, label, genre, role, credits, cover, coverAlt = "", href }: WorkCardProps) {
+  const details = [
+    { term: "Genre", value: genre },
+    { term: "Role", value: role },
+    { term: "Credits", value: credits },
+  ].filter((detail) => detail.value);
+
   return (
     <Link className={styles.card} href={href}>
-      <div className="film-sprockets mb-2 text-line" aria-hidden="true" />
+      {label && <p className={styles.label}>Feature · {label}</p>}
       <div className={styles.frame}>
         <Image
           className={styles.image}
@@ -44,12 +54,16 @@ export function WorkCard({ title, label, description, cover, coverAlt = "", href
           fill={typeof cover === "string"}
         />
       </div>
-      <div className={styles.body}>
-        {label && <p className={styles.label}>{label}</p>}
-        <h3 className={styles.title}>{title}</h3>
-        <p className={styles.description}>{description}</p>
-        <p className={styles.action} aria-hidden="true">View case →</p>
-      </div>
+      <h3 className={styles.title}>{title}</h3>
+      <dl>
+        {details.map((detail) => (
+          <div className={styles.row} key={detail.term}>
+            <dt className={styles.term}>{detail.term}</dt>
+            <dd className={styles.value}>{detail.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <span className={styles.action} aria-hidden="true">View case</span>
     </Link>
   );
 }

@@ -25,6 +25,8 @@ export async function getWorkSlugs() {
   return entries.filter((entry) => !entry.entry.draft).map((entry) => entry.slug);
 }
 
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 /** The cases for the lists: not drafts, in the order set in the admin (1 goes first). */
 export async function getWorks() {
   "use cache";
@@ -38,8 +40,11 @@ export async function getWorks() {
       description: entry.shortDescription,
       cover: entry.cover ?? "",
       coverAlt: entry.coverAlt,
-      // What kind of product it is, for example "Mobile app · Student workspace".
-      label: entry.tags.join(" · "),
+      // The last tag says what kind of project it is.
+      label: entry.tags.at(-1),
+      // "UX/UI, designed solo" is the role and then who did it.
+      role: entry.role.split(",")[0].trim(),
+      credits: capitalize(entry.role.split(",").slice(1).join(",").trim()),
     }));
 }
 
