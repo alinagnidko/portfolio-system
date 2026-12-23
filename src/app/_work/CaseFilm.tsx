@@ -151,25 +151,6 @@ function Camera({ number }: { number: number }) {
   );
 }
 
-function Sketch({ sketch, number }: { sketch: NonNullable<Film["sketch"]>; number: number }) {
-  return (
-    <section className="cf-sketch" id={`sketch-${number}`} data-frame="Sketch">
-      <h2 className="cf-title">{sketch.title}</h2>
-      <div className="cf-halves">
-        {sketch.pictures.map((picture) => (
-          <figure key={picture.src}>
-            <div className="cf-panel">
-              {/* A close up of the top left corner, so that the words can be read */}
-              <Image src={picture.src} alt={picture.alt} width={picture.size?.width ?? 1440} height={picture.size?.height ?? 1800} sizes="(min-width: 64rem) 70vw, 160vw" />
-            </div>
-            <figcaption>{picture.alt.replace(":", " ·")}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Kit({ kit, name, number }: { kit: NonNullable<Film["kit"]>; name: string; number: number }) {
   const value = (color: string) => kit.colors.find((item) => item.name.toLowerCase() === color)?.value;
   const main = value("main") ?? kit.colors[0].value;
@@ -277,7 +258,6 @@ export function CaseFilm(props: CaseFilmProps) {
           </section>
         </>
       )}
-      {film.sketch && <Sketch sketch={film.sketch} number={props.number} />}
       {film.rest.length > 0 && (
         <div className="mx-auto w-full max-w-5xl px-6 py-section">
           <CaseText content={{ children: film.rest }} sizes={props.sizes} />

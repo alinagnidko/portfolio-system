@@ -71,7 +71,6 @@ const scenes: Scene[] = [
   { items: ".cf-noteGoals, .cf-noteNeeds, .cf-quote", from: { opacity: 0, y: -48, scale: 1.08 }, stagger: 0.22 },
   { items: ".cf-cast", from: rise },
   { items: ".cf-path > *", from: { opacity: 0, x: 96 }, stagger: 0.15 },
-  { items: ".cf-sketch .cf-title", ...frame },
   { items: ".cf-kitLabel", from: rise },
   { items: ".cf-kit h2", ...frame },
   { items: ".cf-swatches li", from: deal, stagger: 0.14 },
@@ -127,17 +126,4 @@ export function playScenes(page: Element) {
     });
   }
 
-  // From sketch to screen: the color picture develops over its place as the page scrolls.
-  const screen = page.querySelector<HTMLElement>(".cf-halves figure + figure .cf-panel");
-  if (screen) {
-    gsap.fromTo(
-      screen,
-      { clipPath: "inset(0% 100% 0% 0%)" },
-      {
-        clipPath: "inset(0% 0% 0% 0%)",
-        ease: "none",
-        scrollTrigger: { trigger: screen, start: "top 80%", end: "clamp(center 50%)", scrub: true },
-      },
-    );
-  }
 }
