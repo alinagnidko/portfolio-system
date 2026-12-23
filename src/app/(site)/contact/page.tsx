@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactTicket } from "@/components/sections/ContactTicket";
+import { Motion } from "../../_motion/Motion";
 
 export const metadata: Metadata = {
   title: "Contacts — Alina Hnidko",
@@ -10,6 +11,7 @@ export default function Contact() {
   return (
     <main>
       <ContactTicket />
+      <Motion />
     </main>
   );
 }

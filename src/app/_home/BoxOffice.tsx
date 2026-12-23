@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { mendStub, tearStub } from "@/app/_motion/tear";
 import { SectionTitle } from "@/components/SectionTitle";
 import { Ticket } from "@/components/Ticket";
 import { ContactForm } from "./ContactForm";
@@ -23,8 +24,18 @@ export function BoxOffice({ id = "box-office", subtitle, alone = false, children
   const place = alone ? "nav:min-h-below-header nav:snap-start nav:justify-center nav:scroll-mt-bar" : "anchor-section screen-block screen-fill";
   const dialog = useRef<HTMLDialogElement>(null);
   const sent = useRef(false);
+  const ticket = useRef<HTMLDivElement>(null);
+  const torn = useRef<HTMLElement>(null);
   // A new number gives a fresh, empty form.
   const [take, setTake] = useState(0);
+
+  /** The stub is torn off the ticket first, then the window opens. */
+  function open() {
+    const stub = ticket.current?.querySelector("button")?.parentElement;
+    if (!stub) return dialog.current?.showModal();
+    torn.current = stub;
+    tearStub(stub, () => dialog.current?.showModal());
+  }
 
   /** A click on the dimmed page around the window closes it. */
   function closeOutside(event: MouseEvent<HTMLDialogElement>) {
@@ -33,6 +44,7 @@ export function BoxOffice({ id = "box-office", subtitle, alone = false, children
 
   /** What was typed stays for the next opening, until it has been sent. */
   function closed() {
+    if (torn.current) mendStub(torn.current);
     if (!sent.current) return;
     sent.current = false;
     setTake((number) => number + 1);
@@ -47,7 +59,7 @@ export function BoxOffice({ id = "box-office", subtitle, alone = false, children
       <SectionTitle id={`${id}-title`} subtitle={subtitle} subtitleFont="serif">
         Get a ticket
       </SectionTitle>
-      <div className="w-full text-left">
+      <div className="w-full text-left" ref={ticket}>
         <Ticket
           eyebrow="Admit one · open to work"
           name="Alina Hnidko"
@@ -56,7 +68,7 @@ export function BoxOffice({ id = "box-office", subtitle, alone = false, children
           stubTitle="Today"
           stubText="open to full-time UX/UI roles"
           actionLabel="Write a message"
-          onAction={() => dialog.current?.showModal()}
+          onAction={open}
         />
       </div>
       {children}

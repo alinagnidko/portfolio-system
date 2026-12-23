@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CaseFilm } from "../../../_work/CaseFilm";
+import { Motion } from "../../../_motion/Motion";
 import { readFilm } from "../../../_work/case-film-data";
 import { getPreviewWork } from "../../../_preview/preview";
 import { getWork, getWorks, getWorkSlugs } from "../../../_work/work";
@@ -54,17 +55,20 @@ async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] })
   const screens = work.tags.length > 1 ? work.tags.slice(0, -1) : work.tags;
 
   return (
-    <CaseFilm
-      number={index >= 0 ? index + 1 : work.order}
-      title={work.title}
-      role={work.role}
-      screens={screens.join(" · ")}
-      format={work.tags.length > 1 ? work.tags.at(-1) : undefined}
-      cover={work.wideCover ?? work.cover ?? ""}
-      coverAlt={work.coverAlt}
-      content={work.content}
-      sizes={work.sizes}
-      others={others}
-    />
+    <>
+      <CaseFilm
+        number={index >= 0 ? index + 1 : work.order}
+        title={work.title}
+        role={work.role}
+        screens={screens.join(" · ")}
+        format={work.tags.length > 1 ? work.tags.at(-1) : undefined}
+        cover={work.wideCover ?? work.cover ?? ""}
+        coverAlt={work.coverAlt}
+        content={work.content}
+        sizes={work.sizes}
+        others={others}
+      />
+      <Motion />
+    </>
   );
 }

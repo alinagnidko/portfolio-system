@@ -4,6 +4,7 @@ import { BoxOffice } from "../_home/BoxOffice";
 import { NowShowing } from "../_home/NowShowing";
 import { Showtimes } from "../_home/Showtimes";
 import { Intro } from "../_home/Intro";
+import { Motion } from "../_motion/Motion";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       </section>
       <Backstage />
       <BoxOffice />
+      <Motion />
     </main>
   );
 }

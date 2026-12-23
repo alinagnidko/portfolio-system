@@ -331,6 +331,56 @@
   }
 }
 
+/*
+  The two pieces of a ticket that can be torn (components/Ticket). On wide screens each has a
+  quarter of the round bite at both ends of the tear line. Once the ticket has data-torn, the torn
+  edges show the halves of the perforation holes.
+*/
+@utility ticket-main {
+  --bite-top: linear-gradient(#000 0 0);
+  --bite-bottom: linear-gradient(#000 0 0);
+  --torn: linear-gradient(#000 0 0);
+  mask: var(--bite-top), var(--bite-bottom), var(--torn);
+  mask-composite: intersect;
+
+  @media (min-width: 64rem) {
+    --bite-top: radial-gradient(circle at 100% 0, transparent 1rem, #000 calc(1rem + 0.5px));
+    --bite-bottom: radial-gradient(circle at 100% 100%, transparent 1rem, #000 calc(1rem + 0.5px));
+  }
+
+  [data-torn] & {
+    --torn: radial-gradient(circle at 50% 100%, transparent 4px, #000 4.5px) 0 100% / 12px 100% repeat-x;
+
+    @media (min-width: 64rem) {
+      --torn: radial-gradient(circle at 100% 50%, transparent 4px, #000 4.5px) 100% 0 / 100% 12px repeat-y;
+    }
+  }
+}
+
+@utility ticket-stub {
+  --bite-top: linear-gradient(#000 0 0);
+  --bite-bottom: linear-gradient(#000 0 0);
+  --torn: linear-gradient(#000 0 0);
+  mask: var(--bite-top), var(--bite-bottom), var(--torn);
+  mask-composite: intersect;
+  /* The mask also covers the dashed border */
+  mask-origin: border-box;
+  mask-clip: border-box;
+
+  @media (min-width: 64rem) {
+    --bite-top: radial-gradient(circle at 0 0, transparent 1rem, #000 calc(1rem + 0.5px));
+    --bite-bottom: radial-gradient(circle at 0 100%, transparent 1rem, #000 calc(1rem + 0.5px));
+  }
+
+  [data-torn] & {
+    --torn: radial-gradient(circle at 50% 0, transparent 4px, #000 4.5px) 0 0 / 12px 100% repeat-x;
+
+    @media (min-width: 64rem) {
+      --torn: radial-gradient(circle at 0 50%, transparent 4px, #000 4.5px) 0 0 / 100% 12px repeat-y;
+    }
+  }
+}
+
 /* Smaller notches, for the menu button. Use together with ticket-notches. */
 @utility ticket-notches-small {
   --notch: 5px;

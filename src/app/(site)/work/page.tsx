@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import hall from "@/assets/projects/hall.jpg";
 import { LineupCard } from "@/components/LineupCard";
+import { Motion } from "../../_motion/Motion";
 import { getLineup } from "../../_work/work";
 
 export const metadata: Metadata = {
@@ -56,6 +57,7 @@ export default async function Projects() {
           ))}
         </ul>
       </section>
+      <Motion />
     </main>
   );
 }

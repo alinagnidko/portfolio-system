@@ -30,8 +30,6 @@ export type TicketProps = {
   onAction?: () => void;
 };
 
-const bite = "absolute right-stub size-8 translate-x-1/2 rounded-full bg-canvas max-nav:hidden";
-
 /** Квиток з відривним корешком. На вузькому екрані корінець переходить униз. */
 export function Ticket({
   eyebrow,
@@ -61,8 +59,9 @@ export function Ticket({
   );
 
   return (
-    <div className="relative mx-auto flex w-full max-w-box-office flex-col overflow-hidden rounded-ticket bg-ink text-canvas nav:flex-row">
-      <div className="flex min-w-0 flex-1 flex-col gap-3 p-6 phone:p-8">
+    // Two pieces of paper side by side, so that the stub can be torn off (data-torn).
+    <div className="group/ticket mx-auto flex w-full max-w-box-office flex-col text-canvas max-nav:overflow-x-clip nav:flex-row">
+      <div className="ticket-main flex min-w-0 flex-1 flex-col gap-3 rounded-t-ticket bg-ink p-6 phone:p-8 nav:rounded-tr-none nav:rounded-l-ticket">
         <p className="font-mono text-caption uppercase tracking-label text-curtain">{eyebrow}</p>
         <p className="font-serif text-ticket">{name}</p>
         <ul>
@@ -82,7 +81,7 @@ export function Ticket({
           ))}
         </ul>
       </div>
-      <div className="flex flex-col items-center justify-center gap-3 border-t-2 border-dashed border-canvas p-6 text-center nav:w-stub nav:shrink-0 nav:border-t-0 nav:border-l-2">
+      <div className="ticket-stub relative flex flex-col items-center justify-center gap-3 rounded-b-ticket border-t-2 border-dashed border-canvas bg-ink p-6 text-center group-data-torn/ticket:border-transparent nav:w-stub nav:shrink-0 nav:rounded-bl-none nav:rounded-r-ticket nav:border-t-0 nav:border-l-2">
         <p className="font-mono text-caption uppercase tracking-label text-paper-muted">{stubLabel}</p>
         <p className="font-display text-ticket font-bold">{stubTitle}</p>
         <p className="text-caption text-paper-muted">{stubText}</p>
@@ -96,9 +95,6 @@ export function Ticket({
           </button>
         )}
       </div>
-      {/* Round bites at both ends of the tear line */}
-      <span className={`-top-4 ${bite}`} aria-hidden="true" />
-      <span className={`-bottom-4 ${bite}`} aria-hidden="true" />
     </div>
   );
 }

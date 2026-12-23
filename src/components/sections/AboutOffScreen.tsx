@@ -1,8 +1,7 @@
-import Image from "next/image";
+import { RouteMap } from "@/app/_motion/RouteMap";
 import castle from "@/assets/about/badge-castle.svg";
 import cup from "@/assets/about/badge-cup.svg";
 import letter from "@/assets/about/badge-letter.svg";
-import route from "@/assets/about/route.svg";
 import { ClapperCard } from "@/components/ClapperCard";
 import { SectionTitle } from "@/components/SectionTitle";
 import { TravelTicket } from "@/components/TravelTicket";
@@ -40,7 +39,7 @@ export function AboutOffScreen() {
             to be continued...
           </p>
           {/* The dotted route with a paper plane: the tickets leave room for the plane on the right */}
-          <Image className="absolute inset-x-0 top-0 hidden h-auto w-full nav:block" src={route} alt="" />
+          <RouteMap className="absolute inset-x-0 top-0 hidden h-auto w-full nav:block" />
           <ul className="relative grid gap-6 px-3 phone:grid-cols-2 nav:mx-auto nav:mt-3 nav:w-5/6 nav:grid-cols-4 nav:gap-8">
             {trips.map((trip) => (
               <TravelTicket key={trip.place} {...trip} />

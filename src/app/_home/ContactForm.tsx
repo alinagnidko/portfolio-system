@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { PopcornBurst } from "@/app/_motion/PopcornBurst";
 import { ClapperForm } from "@/components/ClapperForm";
 import { FormField } from "@/components/FormField";
 import { TextLink } from "@/components/TextLink";
@@ -64,7 +65,10 @@ export function ContactForm({ onSent }: { onSent?: () => void }) {
       {/* Always on the page, so that screen readers hear the text put into it */}
       <div role="status">
         {state.status === "success" && (
-          <WrapCard message={texts.success} />
+          <div className="relative">
+            <WrapCard message={texts.success} />
+            <PopcornBurst />
+          </div>
         )}
         {state.status === "failed" && (
           <p

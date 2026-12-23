@@ -5,6 +5,7 @@ import { AboutHero } from "@/components/sections/AboutHero";
 import { AboutOffScreen } from "@/components/sections/AboutOffScreen";
 import { AboutProcess } from "@/components/sections/AboutProcess";
 import { AboutTicket } from "@/components/sections/AboutTicket";
+import { Motion } from "../../_motion/Motion";
 
 export const metadata: Metadata = {
   title: "About me — Alina Hnidko",
@@ -20,6 +21,7 @@ export default function About() {
       <AboutFilmography />
       <AboutCredits />
       <AboutTicket />
+      <Motion />
     </main>
   );
 }
