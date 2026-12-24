@@ -45,7 +45,7 @@ function correctPunchline(page: Element) {
     );
 }
 
-/** The paper plane flies along the dotted route as the page scrolls. */
+/** The paper plane flies along the dotted route as the page scrolls and stays where it lands. */
 function flyPlane(page: Element) {
   const plane = page.querySelector("[data-route-plane]");
   const route = page.querySelector("[data-route]");
@@ -71,6 +71,10 @@ function flyPlane(page: Element) {
       },
       ease: "none",
       immediateRender: true,
+      // Landed: the scroll lets go of the plane, so scrolling back does not fly it away again.
+      onComplete() {
+        (this as unknown as gsap.core.Tween).scrollTrigger?.kill(false, true);
+      },
       scrollTrigger: { trigger: route, start: "top 90%", end: "clamp(top 30%)", scrub: 0.5 },
     },
   );
