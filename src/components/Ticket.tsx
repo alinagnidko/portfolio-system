@@ -48,7 +48,7 @@ export function Ticket({
   const clapper = (
     <>
       <span
-        className="clapper-stripes-flip block h-3 w-full origin-bottom-left -rotate-9 motion-safe:transition-transform motion-safe:duration-200 group-hover:rotate-0 group-focus-visible:rotate-0"
+        className="clapper-stripes-flip block h-3 w-full origin-bottom-left -rotate-9 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0"
         aria-hidden="true"
       />
       <span className="clapper-stripes block h-2 w-full" aria-hidden="true" />

@@ -16,9 +16,12 @@ export function Motion() {
     const page = marker.current?.closest("main");
     if (!page) return;
 
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      playScenes(page);
-      playSpecials(page);
+    const queries = { moving: "(prefers-reduced-motion: no-preference)", still: "(prefers-reduced-motion: reduce)" };
+    gsap.matchMedia().add(queries, (context) => {
+      // Less motion asked for: blocks only fade in, nothing shifts or changes size.
+      const still = Boolean(context.conditions?.still);
+      playScenes(page, still);
+      playSpecials(page, still);
       // Pictures that come later move the blocks below them.
       const refresh = () => ScrollTrigger.refresh();
       window.addEventListener("load", refresh, { once: true });

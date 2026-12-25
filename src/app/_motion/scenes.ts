@@ -92,9 +92,14 @@ function when(block: Element, share: number) {
   };
 }
 
-/** Sets up the scenes whose elements are on this page. Each plays once, when the scroll reaches it. */
-export function playScenes(page: Element) {
-  for (const { items, from, to, stagger, block } of scenes) {
+/**
+ * Sets up the scenes whose elements are on this page. Each plays once, when the scroll reaches it.
+ * With `still` every scene is a plain fade, one element after another as before.
+ */
+export function playScenes(page: Element, still = false) {
+  for (const { items, stagger, block, ...scene } of scenes) {
+    const from: gsap.TweenVars = still ? { opacity: 0 } : scene.from;
+    const to = still ? undefined : scene.to;
     const targets = Array.from(page.querySelectorAll<HTMLElement>(items));
     if (targets.length === 0) continue;
 
@@ -119,7 +124,7 @@ export function playScenes(page: Element) {
   if (end) {
     gsap.from(end, {
       opacity: 0,
-      scale: 1.6,
+      scale: still ? 1 : 1.6,
       duration: 1.4,
       ease: "power2.out",
       scrollTrigger: { trigger: end, start: when(end, 0.95), once: true },

@@ -237,7 +237,7 @@
 .cf-credits strong { overflow-wrap: anywhere; font: 700 clamp(2rem, 4vw, 3.5rem) / 1.2 var(--font-display); text-transform: uppercase; }
 .cf-credits b { font: 700 2.25rem var(--font-display); text-transform: uppercase; }
 
-@media (prefers-reduced-motion: reduce) { .cf-credits a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cf-credits a { transition: none; } .cf-credits a:hover { translate: none; } }
 
 @media (max-width: 30rem) {
   .cf-credits a { --stub: 6.5rem; }

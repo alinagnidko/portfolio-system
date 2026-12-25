@@ -1,8 +1,10 @@
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
 /** Effects made for one particular block each. Called together with the scenes. */
-export function playSpecials(page: Element) {
+export function playSpecials(page: Element, still = false) {
+  // Letters only appear, so this one stays when less motion is asked for.
   typeTagline(page);
+  if (still) return;
   correctPunchline(page);
   flyPlane(page);
   chaseBulbs(page);

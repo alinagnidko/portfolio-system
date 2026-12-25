@@ -30,7 +30,7 @@ export function Stage({ children }: { children: ReactNode }) {
       <div className={`left-0 ${curtain}`} ref={probeRef} aria-hidden="true" />
       <div className={`right-0 ${curtain}`} aria-hidden="true" />
 
-      <div className="flex w-full flex-col items-center gap-6 px-2 motion-safe:animate-reveal phone:px-4">
+      <div className="flex w-full flex-col items-center gap-6 px-2 motion-safe:animate-reveal motion-reduce:animate-fade phone:px-4">
         {children}
       </div>
     </div>

@@ -199,6 +199,16 @@
     }
   }
 
+  /* Instead of reveal and ticket-in when less motion is asked for: they only appear */
+  --animate-fade: fade 0.9s 1.1s ease-out both;
+  --animate-fade-item: fade 0.45s ease-out backwards;
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
   @keyframes cue {
     0%,
     100% {
@@ -259,9 +269,15 @@
 @layer base {
   :root {
     color-scheme: dark;
-    scroll-behavior: smooth;
     /* Jumps stop below the header, which stays on screen */
     scroll-padding-top: var(--spacing-header);
+  }
+
+  /* Jumps glide down the page, unless less motion is asked for */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      scroll-behavior: smooth;
+    }
   }
 
   /* Wide screens: the header leaves after the first screen, so jumps use the whole height */
@@ -562,10 +578,9 @@
   pointer-events: none;
 }
 
+/* Less motion: the pages still dissolve, but nothing moves or changes size on the way */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
+  ::view-transition-group(*) {
     animation: none !important;
   }
 }

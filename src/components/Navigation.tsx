@@ -36,7 +36,7 @@ const styles = {
   list: "flex flex-col gap-3 max-nav:absolute max-nav:inset-x-0 max-nav:top-full max-nav:z-10 max-nav:border-t max-nav:border-b-4 max-nav:border-t-accent/35 max-nav:border-b-accent max-nav:bg-surface max-nav:px-6 max-nav:pt-4 max-nav:pb-6 max-nav:shadow-menu max-nav:transition-all max-nav:duration-300 max-nav:ease-out motion-reduce:transition-none nav:flex-row nav:gap-6",
   listOpen: "max-nav:visible max-nav:translate-y-0 max-nav:opacity-100",
   listClosed: "max-nav:invisible max-nav:-translate-y-3 max-nav:opacity-0",
-  itemOpen: "max-nav:ticket-delay motion-safe:max-nav:animate-ticket",
+  itemOpen: "max-nav:ticket-delay motion-safe:max-nav:animate-ticket motion-reduce:max-nav:animate-fade-item",
   link: "group relative block rounded-control whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent nav:py-2 nav:font-display nav:text-body nav:uppercase nav:tracking-label nav:transition-colors nav:after:absolute nav:after:inset-x-0 nav:after:bottom-0 nav:after:h-px nav:after:origin-left nav:after:bg-accent nav:after:transition-transform",
   linkIdle:
     "nav:text-ink nav:hover:text-accent nav:hover:after:scale-x-100 nav:focus-visible:text-accent nav:after:scale-x-0",
