@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 
 export type FilmPosterProps = {
   /** Тип проєкту над обкладинкою. */
@@ -13,6 +14,8 @@ export type FilmPosterProps = {
   note: string;
   /** Портрет героя на обкладинці, імпорт з `src/assets`. Без нього — колір з променем прожектора. */
   photo?: StaticImageData;
+  /** Адреса сторінки кейсу: тоді весь постер є посиланням. */
+  href?: string;
   /** Колір обкладинки без портрета. */
   tone?: "curtain" | "gold" | "indigo";
 };
@@ -20,15 +23,15 @@ export type FilmPosterProps = {
 const tones = { curtain: "from-curtain-shade", gold: "from-poster-gold", indigo: "from-poster-indigo" };
 
 /** Постер проєкту з променем прожектора. Це елемент списку: ставте його всередину `ul`. */
-export function FilmPoster({ kind, title, text, credit, note, photo, tone = "curtain" }: FilmPosterProps) {
+export function FilmPoster({ kind, title, text, credit, note, photo, href, tone = "curtain" }: FilmPosterProps) {
   return (
-    <li className="mx-auto flex w-full max-w-poster-card flex-col items-center gap-3 border-2 border-accent bg-surface p-4 text-center">
+    <li className="group relative mx-auto flex w-full max-w-poster-card flex-col items-center gap-3 border-2 border-accent bg-surface p-4 text-center">
       <p className="font-mono text-caption tracking-label text-accent">{kind}</p>
       <div className={`relative flex aspect-poster w-full items-end justify-center overflow-hidden bg-linear-to-b to-surface p-4 ${tones[tone]}`}>
         {photo ? (
           <>
             {/* The name under the poster says who the film is about, so the portrait is decoration */}
-            <Image className="object-cover object-top" src={photo} alt="" fill sizes="(min-width: 64rem) 23rem, 90vw" />
+            <Image className={`object-cover object-top ${href ? "motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105" : ""}`} src={photo} alt="" fill sizes="(min-width: 64rem) 23rem, 90vw" />
             {/* Darkness under the title, so that it can be read on any photo */}
             <div className="absolute inset-0 bg-linear-to-t from-surface from-15% via-surface/80 via-35% to-transparent to-65%" aria-hidden="true" />
           </>
@@ -42,6 +45,8 @@ export function FilmPoster({ kind, title, text, credit, note, photo, tone = "cur
         {credit}
       </p>
       <p className="font-mono text-body text-ink-muted">{note}</p>
+      {/* Lies over the whole poster, so any place of it opens the case */}
+      {href ? <Link className="absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href={href} aria-label={title} /> : null}
     </li>
   );
 }

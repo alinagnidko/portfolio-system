@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { AboutFilmography } from "./AboutFilmography";
 
 const description = `
-Три проєкти постерами. Постери поки не є посиланнями.
+Три проєкти постерами. Кожен постер веде на сторінку свого кейсу.
 
 ### Параметри
 Параметрів немає: тексти задані в самому блоці.
