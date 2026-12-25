@@ -549,3 +549,23 @@
     animation: none;
   }
 }
+
+/* The crossfade between pages (<ViewTransition> in the layout of the site) */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 250ms;
+}
+
+/* Clicks reach the page while it fades */
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

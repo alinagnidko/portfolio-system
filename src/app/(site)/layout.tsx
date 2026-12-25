@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { Footer } from "@/components/Footer";
 import { behance, linkedin } from "../_home/contacts";
 import { Header } from "../_home/Header";
@@ -29,7 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PreviewBanner />
         </Suspense>
         <Header />
-        {children}
+        {/* One page dissolves into the next; the timing is in globals.css */}
+        <ViewTransition>{children}</ViewTransition>
         <div className="snap-end">
           <Footer credit="Designed and directed by Alina Hnidko" links={[behance, linkedin]} topHref="#top" year={2026} />
         </div>
