@@ -29,16 +29,16 @@ export type ButtonProps = {
 };
 
 const base =
-  "group relative inline-flex items-center justify-center gap-3 rounded-control border font-display font-medium text-body uppercase tracking-label whitespace-nowrap transition-colors before:pointer-events-none before:absolute before:inset-frame before:rounded-frame before:border before:border-current before:opacity-35 aria-disabled:before:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-disabled:cursor-not-allowed aria-disabled:border-dashed aria-disabled:border-ink-muted aria-disabled:bg-transparent aria-disabled:text-ink-muted";
+  "group relative inline-flex items-center justify-center gap-3 rounded-control border font-display font-medium text-body uppercase tracking-label whitespace-nowrap transition duration-200 ease-out motion-safe:not-aria-disabled:active:scale-95 before:pointer-events-none before:absolute before:inset-frame before:rounded-frame before:border before:border-current before:opacity-35 aria-disabled:before:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-disabled:cursor-not-allowed aria-disabled:border-dashed aria-disabled:border-ink-muted aria-disabled:bg-transparent aria-disabled:text-ink-muted";
 
 const variants = {
   primary:
-    "border-accent bg-accent text-canvas not-aria-disabled:hover:border-accent-hover not-aria-disabled:hover:bg-accent-hover",
+    "border-accent bg-accent text-canvas not-aria-disabled:hover:border-accent-hover not-aria-disabled:hover:bg-accent-hover not-aria-disabled:focus-visible:border-accent-hover not-aria-disabled:focus-visible:bg-accent-hover",
   secondary:
-    "border-ink-muted text-ink not-aria-disabled:hover:border-accent not-aria-disabled:hover:text-accent",
+    "border-ink-muted text-ink not-aria-disabled:hover:border-accent not-aria-disabled:hover:text-accent not-aria-disabled:focus-visible:border-accent not-aria-disabled:focus-visible:text-accent not-aria-disabled:active:bg-accent/15",
   // A film frame: holes above and below the label. Dark while idle, gold when ready.
-  action: "border-transparent bg-accent text-canvas before:hidden not-aria-disabled:hover:bg-accent-hover",
-  "action-idle": "border-transparent bg-board text-ink-muted before:hidden not-aria-disabled:hover:text-ink",
+  action: "border-transparent bg-accent text-canvas before:hidden not-aria-disabled:hover:bg-accent-hover not-aria-disabled:focus-visible:bg-accent-hover",
+  "action-idle": "border-transparent bg-board text-ink-muted before:hidden not-aria-disabled:hover:text-ink not-aria-disabled:focus-visible:text-ink not-aria-disabled:active:text-accent",
 };
 
 const sizes = {
@@ -62,7 +62,7 @@ function ClapperIcon({ compact }: { compact: boolean }) {
     >
       <rect x="1.5" y="8.5" width="19" height="10" rx="1.6" />
       <path
-        className="origin-bottom-left transform-fill motion-safe:transition-transform motion-safe:group-not-aria-disabled:group-hover:-rotate-12 motion-safe:group-not-aria-disabled:group-focus-visible:-rotate-12"
+        className="origin-bottom-left transform-fill motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-not-aria-disabled:group-hover:-rotate-12 motion-safe:group-not-aria-disabled:group-focus-visible:-rotate-12"
         fillRule="evenodd"
         d="M1.5 4.1a1.6 1.6 0 0 1 1.6-1.6h15.8a1.6 1.6 0 0 1 1.6 1.6V7.5H1.5zM6.2 2.5h2.6l-2.6 5h-2.6zM11.9 2.5h2.6l-2.6 5h-2.6zM17.6 2.5h2.5v5h-.2z"
       />

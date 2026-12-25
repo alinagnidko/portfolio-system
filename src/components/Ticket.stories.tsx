@@ -8,7 +8,7 @@ const description = `
 \`eyebrow\`, \`name\`, \`rows\` (\`label\`, \`text\`, \`href\`), \`stubLabel\`, \`stubTitle\`, \`stubText\`, \`actionLabel\`, \`actionHref\`. Усі обов'язкові.
 
 ### Варіанти і стани
-Один варіант. Вужче за \`breakpoint-nav\` корінець переходить униз. Кнопка й посилання мають наведення та фокус. Кнопка корінця власна: маленька кінохлопавка, її планка закривається при наведенні та фокусі.
+Один варіант. Вужче за \`breakpoint-nav\` корінець переходить униз. Кнопка й посилання мають наведення та фокус. Кнопка корінця власна: маленька кінохлопавка, її планка закривається при наведенні та фокусі, а напис стає \`accent\`; під час натискання вона трохи меншає.
 
 ### Токени
 \`ink\`, \`canvas\`, \`accent\`, \`curtain\`, \`paper-line\`, \`paper-muted\`; \`text-ticket\`, \`text-copy\`, \`text-body\`, \`text-caption\`; \`rounded-ticket\`, \`rounded-control\`; \`spacing-stub\`, \`spacing-show-time\`, \`container-box-office\`.

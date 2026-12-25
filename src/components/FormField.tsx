@@ -42,16 +42,16 @@ const styles = {
   label: "text-body text-ink",
   labelDisabled: "text-body text-ink-muted",
   input:
-    "w-full rounded-control border bg-surface px-4 py-3 text-body text-ink transition-colors placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink-muted",
-  inputDefault: "border-ink-muted enabled:hover:border-ink",
+    "w-full rounded-control border bg-surface px-4 py-3 text-body text-ink transition-colors duration-200 ease-out enabled:active:bg-board placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink-muted",
+  inputDefault: "border-ink-muted enabled:hover:border-ink enabled:focus-visible:border-accent",
   inputError: "border-danger",
   error: "flex items-start gap-2 text-caption text-danger",
   errorIcon: "size-4 shrink-0 fill-none stroke-current",
   // A line of the clapperboard: the frame of the whole line shows where the focus is
-  row: "flex w-full flex-col border px-4 py-2 short:py-1 font-sans transition-colors focus-within:border-accent",
-  rowDefault: "border-transparent border-b-divider",
+  row: "flex w-full flex-col border px-4 py-2 short:py-1 font-sans transition-colors duration-200 ease-out focus-within:border-accent focus-within:bg-board/50 has-enabled:active:bg-board",
+  rowDefault: "border-transparent border-b-divider not-focus-within:has-enabled:hover:border-b-ink-muted",
   rowError: "border-danger",
-  rowLabel: "font-mono text-caption uppercase tracking-label",
+  rowLabel: "font-mono text-caption uppercase tracking-label transition-colors duration-200",
   rowInput: "w-full bg-transparent text-copy text-ink outline-none placeholder:text-ink-muted disabled:cursor-not-allowed disabled:text-ink-muted",
 };
 

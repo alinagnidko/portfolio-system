@@ -21,16 +21,16 @@ export type WorkCardProps = {
 };
 
 const styles = {
-  card: "group flex w-full flex-col gap-4 border border-divider bg-surface p-4 transition hover:border-accent motion-safe:hover:-translate-y-1 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  card: "group flex w-full flex-col gap-4 border border-divider bg-surface p-4 transition duration-200 ease-out hover:border-accent motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 active:border-accent motion-safe:active:translate-y-0 motion-safe:active:scale-98 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   label: "font-mono text-caption uppercase tracking-label text-accent",
   frame: "relative aspect-still w-full overflow-hidden",
   image:
     "size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105",
-  title: "font-sans text-lead font-semibold text-ink transition-colors group-hover:text-accent group-focus-visible:text-accent",
+  title: "font-sans text-lead font-semibold text-ink transition-colors duration-200 group-hover:text-accent group-focus-visible:text-accent",
   row: "flex items-baseline justify-between gap-3 border-b border-divider py-2",
   term: "font-mono text-caption uppercase text-ink-muted",
   value: "text-right font-sans text-body text-ink",
-  action: "mt-auto border border-accent py-3 text-center font-sans text-body font-semibold text-accent transition-colors group-hover:bg-accent group-hover:text-canvas",
+  action: "mt-auto border border-accent py-3 text-center font-sans text-body font-semibold text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-canvas group-focus-visible:bg-accent group-focus-visible:text-canvas group-active:bg-accent-hover",
 };
 
 /** Картка роботи: тип проєкту, обкладинка, назва й три рядки про проєкт. Уся картка є посиланням. */

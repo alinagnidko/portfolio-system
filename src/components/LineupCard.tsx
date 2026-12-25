@@ -25,7 +25,7 @@ export type LineupCardProps = {
 };
 
 const styles = {
-  card: "group relative flex w-full flex-col overflow-hidden rounded-stub border border-accent/30 bg-seat transition hover:border-accent motion-safe:hover:-translate-y-1 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  card: "group relative flex w-full flex-col overflow-hidden rounded-stub border border-accent/30 bg-seat transition duration-200 ease-out hover:border-accent motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 active:border-accent motion-safe:active:translate-y-0 motion-safe:active:scale-98 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   cover: "relative aspect-banner w-full overflow-hidden",
   body: "flex flex-1 flex-col gap-3 px-6 pt-6 pb-6 nav:gap-2 nav:pt-4 nav:pb-4",
   number: "font-mono text-body uppercase tracking-label text-accent",
@@ -34,7 +34,7 @@ const styles = {
   tagline: "min-h-14 font-serif text-lead leading-7 text-accent nav:min-h-7",
   term: "w-20 shrink-0 font-mono text-caption uppercase tracking-label text-ink-muted",
   value: "font-sans text-copy font-medium text-ink",
-  action: "mt-auto block rounded-control bg-accent px-6 py-3 text-center font-sans text-body font-bold uppercase tracking-brand text-canvas transition-colors group-hover:bg-accent-hover",
+  action: "mt-auto block rounded-control bg-accent px-6 py-3 text-center font-sans text-body font-bold uppercase tracking-brand text-canvas transition-colors duration-200 group-hover:bg-accent-hover group-focus-visible:bg-accent-hover group-active:bg-accent",
 };
 
 /** Картка кейсу у вигляді квитка на сторінці проєктів. Уся картка є посиланням. */

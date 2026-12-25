@@ -44,15 +44,15 @@ export function Ticket({
 }: TicketProps) {
   // The button is a small clapperboard: the open stick claps shut on hover and focus.
   const action =
-    "group mt-6 flex cursor-pointer flex-col gap-0.5 rounded-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-curtain";
+    "group mt-6 flex cursor-pointer flex-col gap-0.5 rounded-control transition duration-200 ease-out motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-curtain";
   const clapper = (
     <>
       <span
-        className="clapper-stripes-flip block h-3 w-full origin-bottom-left -rotate-9 motion-safe:transition-transform group-hover:rotate-0 group-focus-visible:rotate-0"
+        className="clapper-stripes-flip block h-3 w-full origin-bottom-left -rotate-9 motion-safe:transition-transform motion-safe:duration-200 group-hover:rotate-0 group-focus-visible:rotate-0"
         aria-hidden="true"
       />
       <span className="clapper-stripes block h-2 w-full" aria-hidden="true" />
-      <span className="block rounded-b-control bg-canvas px-4 py-3 font-display text-body font-medium uppercase tracking-label whitespace-nowrap text-ink">
+      <span className="block rounded-b-control bg-canvas px-4 py-3 font-display text-body font-medium uppercase tracking-label whitespace-nowrap text-ink transition-colors duration-200 group-hover:text-accent group-focus-visible:text-accent">
         {actionLabel}
       </span>
     </>
