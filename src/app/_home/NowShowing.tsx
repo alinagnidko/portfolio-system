@@ -13,7 +13,8 @@ export async function NowShowing() {
   const count = `${numbers[works.length]} ${works.length === 1 ? "feature" : "features"}${solo}`;
 
   return (
-    <section className="anchor-section screen-block py-section" id="now-showing" aria-labelledby="now-showing-title">
+    // Cards lie askew before they appear: their corners are cut at the edge of the window, so the page does not scroll sideways.
+    <section className="anchor-section screen-block overflow-x-clip py-section" id="now-showing" aria-labelledby="now-showing-title">
       <div className="mx-auto flex w-full max-w-lineup flex-col gap-8 px-6 nav:px-gutter">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="font-display text-title font-bold uppercase text-ink" id="now-showing-title">

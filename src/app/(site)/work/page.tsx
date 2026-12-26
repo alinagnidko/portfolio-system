@@ -23,7 +23,8 @@ export default async function Projects() {
   const count = `${numbers[works.length] ?? works.length} ${works.length === 1 ? "film" : "films"}`;
 
   return (
-    <main className="screen-intro relative pb-section">
+    // Cards lie askew before they appear: overflow-x-clip keeps their corners from widening the page.
+    <main className="screen-intro relative overflow-x-clip pb-section">
       {sides.map(({ side, picture, fade }) => (
         <div className={`pointer-events-none absolute inset-y-0 max-h-hall w-44 overflow-hidden opacity-55 max-nav:hidden ${side}`} aria-hidden="true" key={side}>
           <Image className={`absolute -top-3 h-hall-photo w-hall-photo-wide max-w-none ${picture}`} src={hall} alt="" sizes="1830px" />
