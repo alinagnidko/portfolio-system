@@ -223,7 +223,10 @@
 .cf-credits > p { width: min(100%, 37.5rem); padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-line); text-align: center; font: 0.875rem var(--font-mono); letter-spacing: 0.4em; text-transform: uppercase; color: var(--color-accent); }
 .cf-credits ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; width: min(100%, 77.5rem); }
 .cf-credits li { flex: 1; min-width: min(100%, 24rem); border-radius: 12px; }
-.cf-credits li:focus-within { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+/* The focus line follows the shape of the ticket, bites included: it is drawn around the mask of the link,
+   and lifts with it. The clear outline is for high contrast modes, which drop the shadows. */
+.cf-credits li:has(a:focus-visible) { outline: 2px solid transparent; outline-offset: 2px; filter: drop-shadow(2px 0 0 var(--color-accent)) drop-shadow(-2px 0 0 var(--color-accent)) drop-shadow(0 2px 0 var(--color-accent)) drop-shadow(0 -2px 0 var(--color-accent)); }
+.cf-credits a:focus-visible { outline: none; }
 .cf-credits a {
   --hole: 0.75rem; --stub: 10rem; display: flex; height: 100%; overflow: hidden; border-radius: 12px; background: var(--color-ink); color: var(--color-canvas); transition: translate 0.2s;
   mask: radial-gradient(circle at calc(100% - var(--stub)) 0, transparent var(--hole), #000 calc(var(--hole) + 0.5px)), radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent var(--hole), #000 calc(var(--hole) + 0.5px));
