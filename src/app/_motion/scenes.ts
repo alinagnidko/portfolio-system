@@ -21,6 +21,8 @@ const frame = {
 };
 /** A card put on the table, a little askew. */
 const deal = { opacity: 0, y: 72, rotation: -6 };
+/** A ticket slapped onto the board and taped there: it drops, swings and settles. */
+const pin = { opacity: 0, y: -48, scale: 1.18, rotation: -10, ease: "back.out(1.8)", duration: 0.7 };
 /** A sign or a lamp switched on: it blinks before it stays lit. */
 const lamp = { opacity: 0, ease: "rough({ strength: 2, points: 12, randomize: false })", duration: 1.2 };
 
@@ -51,8 +53,8 @@ const scenes: Scene[] = [
   { items: "[data-intro] .film-perforations ~ div > *", from: { opacity: 0, x: 120 }, stagger: 0.2 },
   { items: "#off-screen h2", ...frame },
   { items: "#off-screen h2 + p", from: rise },
-  { items: "#off-screen .grid > *", from: deal, stagger: 0.18 },
-  { items: "#off-screen ul > li", from: { opacity: 0, x: -48, y: 24 }, stagger: 0.14 },
+  { items: "#off-screen article", from: deal, stagger: 0.18 },
+  { items: "#off-screen ul > li", from: pin, stagger: 0.24 },
   { items: "#process h2", ...frame },
   { items: "#process h2 + p", from: rise },
   { items: "#process ol > li", from: { opacity: 0, scale: 0.6, ease: "back.out(2)" }, stagger: 0.25 },

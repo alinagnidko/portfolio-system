@@ -2,6 +2,8 @@
 
 /* Low screens, such as a laptop with enlarged text */
 @custom-variant short (@media (max-height: 40rem));
+/* A window as wide as the 1440px Figma frame, or nearly: its sizes apply, however low the window is */
+@custom-variant wide (@media (min-width: 64rem));
 
 /*
   Design tokens: the only place where values live.
@@ -80,6 +82,32 @@
   /* "About me": the name on the film strip */
   --text-name: clamp(3rem, 5.5vw, 5rem);
   --text-name--line-height: 1.08;
+
+  /* "Off screen", as in its Figma frame: block title, cards and tickets */
+  --text-scene: 0.8125rem;
+  --text-scene--line-height: 1.3;
+  --text-hand: 1.75rem;
+  --text-hand--line-height: 1.05;
+  --text-hand-lg: 1.875rem;
+  --text-hand-lg--line-height: 1.05;
+  --text-card: 2.5rem;
+  --text-card--line-height: 1.45;
+  --text-card-lg: 3.25rem;
+  --text-card-lg--line-height: 1.4;
+  --text-card-sm: 1.875rem;
+  --text-card-sm--line-height: 1.13;
+  --text-place: 1.875rem;
+  --text-place--line-height: 1.45;
+  --text-continued: 2.5rem;
+  --text-continued--line-height: 1.4;
+  --text-scene-title: 4.5rem;
+  --text-scene-title--line-height: 1.48;
+  --text-scene-subtitle: 2.375rem;
+  --text-scene-subtitle--line-height: 1.3;
+  --container-clapper-card: 23.125rem;
+  --container-scenes: 78rem;
+  --container-trips: 75.25rem;
+  --spacing-scene-badge: 8.75rem;
 
   /* Font weights */
   --font-weight-*: initial;
@@ -484,9 +512,19 @@
   }
 }
 
+/*
+  A block laid out as a 90rem (1440px) Figma frame: on a wide window the frame is scaled to the
+  width left beside the film reel and the scrollbar, keeping its proportions.
+*/
+@utility frame-fill {
+  @media (min-width: 64rem) {
+    zoom: tan(atan2(100vw - var(--spacing-tab) - 15px, 90rem));
+  }
+}
+
 /* Low windows (a laptop with enlarged text): the blocks taller than such a window are drawn smaller */
 @media (min-width: 64rem) and (max-height: 37.5rem) {
-  :is(#now-showing, #off-screen) > *,
+  #now-showing > *,
   [data-intro] .max-w-poster,
   section[aria-labelledby="projects-title"] {
     zoom: 0.8;
