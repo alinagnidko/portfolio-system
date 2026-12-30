@@ -40,7 +40,7 @@ export default async function Projects() {
           </h1>
           <p className="text-lead text-ink-muted">{count}. Pick your seat.</p>
         </div>
-        <ul className="grid grid-cols-1 gap-8 phone:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+        <ul className="grid grid-cols-1 gap-8 phone:grid-cols-2 lg:grid-cols-4 lg:gap-4 xl:gap-6">
           {works.map((work, index) => (
             <li className="flex" key={work.slug} data-frame={work.title} data-frame-href={`/work/${work.slug}`}>
               <LineupCard

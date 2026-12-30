@@ -48,7 +48,7 @@ export function LineupCard({ number, title, tagline, role, screens, format, cove
   return (
     <Link className={styles.card} href={href}>
       <div className={styles.cover}>
-        <Image className="object-cover" src={cover} alt={coverAlt} fill sizes="(min-width: 1280px) 25vw, (min-width: 480px) 50vw, 100vw" />
+        <Image className="object-cover" src={cover} alt={coverAlt} fill sizes="(min-width: 1024px) 25vw, (min-width: 480px) 50vw, 100vw" />
       </div>
       <div className={styles.body}>
         <p className="flex items-center justify-between" aria-hidden="true">

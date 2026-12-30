@@ -22,7 +22,7 @@ export type WorkCardProps = {
 
 const styles = {
   card: "group flex w-full flex-col gap-4 border border-divider bg-surface p-4 transition duration-200 ease-out hover:border-accent motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 active:border-accent motion-safe:active:translate-y-0 motion-safe:active:scale-98 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-  label: "font-mono text-caption uppercase tracking-label text-accent xl:min-h-[2lh]",
+  label: "font-mono text-caption uppercase tracking-label text-accent lg:min-h-[2lh]",
   frame: "relative aspect-still w-full overflow-hidden",
   image:
     "size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105",
@@ -49,7 +49,7 @@ export function WorkCard({ title, label, genre, role, credits, cover, coverAlt =
           className={styles.image}
           src={cover}
           alt={coverAlt}
-          sizes="(min-width: 1280px) 25vw, (min-width: 480px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 25vw, (min-width: 480px) 50vw, 100vw"
           // A picture given by its address has no known size, so it fills the frame.
           fill={typeof cover === "string"}
         />
