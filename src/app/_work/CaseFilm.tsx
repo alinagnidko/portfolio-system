@@ -1,5 +1,5 @@
+import { ShowStubs, type Show } from "./ShowStubs";
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import beam from "@/assets/case/beam.svg";
 import edge from "@/assets/case/edge.svg";
@@ -23,7 +23,7 @@ export type CaseFilmProps = {
   content: unknown;
   sizes: Record<string, PictureSize>;
   /** The other cases, for the tickets at the end. */
-  others: { slug: string; title: string; description: string; color?: string }[];
+  others: Show[];
 };
 
 /** Dark or cream, whichever is read better on the color. */
@@ -269,26 +269,7 @@ export function CaseFilm(props: CaseFilmProps) {
       {props.others.length > 0 && (
         <nav className="cf-credits" aria-label="Other cases" id={`next-${props.number}`} data-frame="Next shows">
           <p>Stay for the post-credits scene</p>
-          <ul>
-            {props.others.map((other, index) => (
-              <li key={other.slug}>
-                <Link href={`/work/${other.slug}`}>
-                  <span>
-                    <small>Admit one · {index === 0 ? "next show" : "late show"}</small>
-                    <strong>{other.title}</strong>
-                    <span>{other.description}</span>
-                  </span>
-                  <span
-                    style={{ backgroundColor: other.color ?? "var(--color-accent)", color: other.color ? inkOn(other.color) : "var(--color-canvas)" }}
-                    aria-hidden="true"
-                  >
-                    <small>Showtime</small>
-                    <b>Now →</b>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ShowStubs shows={props.others} />
         </nav>
       )}
     </article>

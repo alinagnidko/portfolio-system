@@ -45,13 +45,15 @@ async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] })
   const works = await getWorks();
   const index = works.findIndex((item) => item.slug === slug);
   const after = [...works.slice(index + 1), ...works.slice(0, Math.max(index, 0))];
-  // The case about this site has its own layout and shows all the other cases at the end.
+  // Every case shows all the other cases at the end. The one about this site has its own layout.
   const aboutSite = slug === "portfolio";
   const others = await Promise.all(
-    after.slice(0, aboutSite ? after.length : 2).map(async (item) => {
+    after.map(async (item) => {
       const other = await getWork(item.slug);
-      const color = other ? readFilm(other.content, other.sizes).kit?.colors[0]?.value : undefined;
-      return { slug: item.slug, title: item.title, description: item.description, color };
+      // The site itself has no palette in its text: its stub is the red of the curtains.
+      const kit = other && item.slug !== "portfolio" ? readFilm(other.content, other.sizes).kit : undefined;
+      const color = kit?.colors[0]?.value;
+      return { slug: item.slug, title: item.title, color };
     }),
   );
   // The last tag says what kind of project it is, the ones before it name the screens.

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ShowStubs, type Show } from "./ShowStubs";
 import "./site.css";
 
 // The case about this site. It has its own layout (after the Figma frame "Case · The portfolio"),
@@ -33,7 +34,7 @@ const credits = [
 export type SiteFilmProps = {
   number: number;
   /** The other cases, for the stubs at the end. */
-  others: { slug: string; title: string; color?: string }[];
+  others: Show[];
 };
 
 export function SiteFilm({ number, others }: SiteFilmProps) {
@@ -156,18 +157,9 @@ export function SiteFilm({ number, others }: SiteFilmProps) {
       <nav className="sf-end" id={`next-${number}`} data-frame="Next shows" aria-label="Other cases">
         <p className="sf-theEnd">The end</p>
         <p>keep your stub for the next show</p>
-        <ul>
-          {others.map((other) => (
-            <li key={other.slug}>
-              {/* The color comes from the other case, so it cannot be a token of the site. */}
-              <Link href={`/work/${other.slug}`} style={{ backgroundColor: other.color ?? "var(--color-curtain)" }}>
-                <strong>{other.title}</strong>
-                <span>Next show</span>
-                <b aria-hidden="true">→</b>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-14">
+          <ShowStubs shows={others} />
+        </div>
       </nav>
     </article>
   );
