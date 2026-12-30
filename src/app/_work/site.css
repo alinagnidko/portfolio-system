@@ -105,9 +105,14 @@
 .sf-end li:nth-child(odd) { rotate: -2deg; }
 .sf-end li:nth-child(even) { rotate: 2deg; }
 .sf-end a { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 10.625rem; overflow: hidden; padding: 2.25rem 6rem 1.75rem 1.75rem; border-radius: 20px; color: #fff; text-align: left; }
-.sf-end a::before, .sf-end a::after { content: ""; position: absolute; right: 4.375rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-surface); }
-.sf-end a::before { top: -1.25rem; }
-.sf-end a::after { bottom: -1.25rem; }
+/* The notches are cut out of the ticket: dark circles laid over a tilted ticket leave a thin colored rim */
+.sf-end a {
+  --top: radial-gradient(circle 1.25rem at calc(100% - 5.625rem) 0, transparent 97%, #000) top / 100% 51% no-repeat;
+  --bottom: radial-gradient(circle 1.25rem at calc(100% - 5.625rem) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  mask: var(--top), var(--bottom);
+}
+/* The mask would cut off a ring drawn outside the ticket */
+.sf-end a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -0.5rem; }
 .sf-end strong { font: 700 1.625rem / 1.2 var(--font-display); text-transform: uppercase; }
 .sf-end span { font: 0.75rem var(--font-mono); }
 .sf-end b { position: absolute; top: 0; bottom: 0; right: 0; display: grid; place-items: center; width: 5.625rem; border-left: 2px dashed color-mix(in srgb, var(--color-surface) 55%, transparent); font: 700 2rem var(--font-display); }
