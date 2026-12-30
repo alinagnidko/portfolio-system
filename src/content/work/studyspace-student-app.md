@@ -3,7 +3,7 @@ title: StudySpace
 role: UX/UI, designed solo
 year: 2026
 dates: August – September 2026
-order: 4
+order: 2
 tags:
   - Mobile app
   - Student workspace
