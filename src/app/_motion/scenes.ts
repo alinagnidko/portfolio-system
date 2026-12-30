@@ -80,6 +80,17 @@ const scenes: Scene[] = [
   { items: ".cf-bigScreen", from: { opacity: 0, filter: "brightness(3)", duration: 1.4 }, block: ".cf-premiere" },
   { items: ".cf-premiere h2", from: rise, block: ".cf-premiere" },
   { items: ".cf-credits > p, .cf-credits li", from: rise, stagger: 0.16 },
+
+  // The case about this site
+  { items: ".sf-why > *", from: rise, stagger: 0.14 },
+  { items: ".sf-page", from: { opacity: 0, y: 72, rotation: -2 }, block: ".sf-idea" },
+  { items: ".sf-page dl > div", from: rise, stagger: 0.3 },
+  { items: ".sf-speaks > h2", ...frame },
+  { items: ".sf-speaks li", from: deal, stagger: 0.18 },
+  { items: ".sf-show", from: { opacity: 0, scale: 0.94 } },
+  { items: ".sf-credits dl > div", from: rise, stagger: 0.18 },
+  { items: ".sf-theEnd", from: { opacity: 0, scale: 1.4, duration: 1.2 } },
+  { items: ".sf-end li", from: rise, stagger: 0.16 },
 ];
 
 /**

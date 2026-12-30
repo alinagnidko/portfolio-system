@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { CaseFilm } from "../../../_work/CaseFilm";
 import { Motion } from "../../../_motion/Motion";
 import { readFilm } from "../../../_work/case-film-data";
+import { SiteFilm } from "../../../_work/SiteFilm";
 import { getPreviewWork } from "../../../_preview/preview";
 import { getWork, getWorks, getWorkSlugs } from "../../../_work/work";
 
@@ -43,9 +44,11 @@ async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] })
   // The cases that come after this one in the list, going round to the first.
   const works = await getWorks();
   const index = works.findIndex((item) => item.slug === slug);
-  const after = [...works.slice(index + 1), ...works.slice(0, Math.max(index, 0))].slice(0, 2);
+  const after = [...works.slice(index + 1), ...works.slice(0, Math.max(index, 0))];
+  // The case about this site has its own layout and shows all the other cases at the end.
+  const aboutSite = slug === "portfolio";
   const others = await Promise.all(
-    after.map(async (item) => {
+    after.slice(0, aboutSite ? after.length : 2).map(async (item) => {
       const other = await getWork(item.slug);
       const color = other ? readFilm(other.content, other.sizes).kit?.colors[0]?.value : undefined;
       return { slug: item.slug, title: item.title, description: item.description, color };
@@ -54,10 +57,20 @@ async function Case({ params }: { params: PageProps<"/work/[slug]">["params"] })
   // The last tag says what kind of project it is, the ones before it name the screens.
   const screens = work.tags.length > 1 ? work.tags.slice(0, -1) : work.tags;
 
+  const number = index >= 0 ? index + 1 : work.order;
+  if (aboutSite) {
+    return (
+      <>
+        <SiteFilm number={number} others={others} />
+        <Motion />
+      </>
+    );
+  }
+
   return (
     <>
       <CaseFilm
-        number={index >= 0 ? index + 1 : work.order}
+        number={number}
         title={work.title}
         role={work.role}
         screens={screens.join(" · ")}
