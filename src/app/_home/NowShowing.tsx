@@ -2,8 +2,8 @@ import { WorkGrid } from "../_work/WorkGrid";
 import { getWorks } from "../_work/work";
 
 // How many cases the home page shows; all of them are on the /work page.
-const shown = 3;
-const numbers = ["No", "One", "Two", "Three"];
+const shown = 4;
+const numbers = ["No", "One", "Two", "Three", "Four"];
 
 /** Now showing: the latest cases. */
 export async function NowShowing() {
