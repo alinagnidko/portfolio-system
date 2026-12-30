@@ -39,7 +39,8 @@ export type SiteFilmProps = {
 export function SiteFilm({ number, others }: SiteFilmProps) {
   return (
     <article className="sf-case">
-      <header className="sf-opening" id={`opening-${number}`} data-frame="Opening">
+      {/* data-intro: once it is scrolled past, the header leaves and the film strip appears at the side */}
+      <header className="sf-opening" data-intro id={`opening-${number}`} data-frame="Opening">
         <div className="sf-ticket">
           <div className="sf-main">
             <Image
@@ -66,7 +67,7 @@ export function SiteFilm({ number, others }: SiteFilmProps) {
         <p className="sf-hint" aria-hidden="true">Tear along the story ↓</p>
       </header>
 
-      <section className="sf-why" id={`why-${number}`} data-frame="Why a cinema" aria-labelledby="why-title">
+      <section className="sf-why screen-block"id={`why-${number}`} data-frame="Why a cinema" aria-labelledby="why-title">
         <h2 id="why-title">Why a cinema?</h2>
         <p>I don’t just know films, series and cartoons. I love them and rewatch them again and again. So my portfolio had to be a cinema.</p>
         <ul>
