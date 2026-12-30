@@ -63,19 +63,19 @@
 .sf-speaks li:nth-child(2) .sf-room { rotate: -4deg; }
 .sf-speaks li:nth-child(3) .sf-room { rotate: 3deg; }
 .sf-speaks li:nth-child(4) .sf-room { rotate: -5deg; }
-.sf-room { display: block; position: relative; overflow: hidden; padding: 0.875rem 0.875rem 1.5rem; border-radius: 14px; }
-.sf-room:hover { box-shadow: 0 20px 40px rgb(0 0 0 / 0.55); }
-.sf-room:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+/* The two notches are cut out of the card, so no edge of its colour is left around them */
+.sf-room { display: block; position: relative; padding: 0.875rem 0.875rem 1.5rem; border-radius: 14px; mask: var(--left) left / 51% 100% no-repeat, var(--right) right / 51% 100% no-repeat;
+  --left: radial-gradient(circle 0.9rem at 0 calc(100% - 5.5rem), transparent 97%, #000); --right: radial-gradient(circle 0.9rem at 100% calc(100% - 5.5rem), transparent 97%, #000); }
+/* The mask would cut off a shadow or an outline outside the card */
+.sf-speaks li:hover { filter: drop-shadow(0 20px 20px rgb(0 0 0 / 0.55)); }
+.sf-room:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -6px; }
 @media (prefers-reduced-motion: no-preference) {
-  .sf-room { transition: translate 0.25s ease, box-shadow 0.25s ease; }
+  .sf-room { transition: translate 0.25s ease; }
   .sf-room:hover, .sf-room:focus-visible { translate: 0 -0.75rem; }
 }
 .sf-room img { width: 100%; height: auto; border-radius: 7px; background: var(--color-surface); }
 .sf-room h3 { margin-top: 1.25rem; font: 700 2rem var(--font-display); text-transform: uppercase; }
-.sf-room p { position: relative; margin-top: 0.75rem; padding-top: 1.5rem; font: 1.6875rem var(--font-hand); }
-/* The tear line and its two notches */
-.sf-room p::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 2px dashed color-mix(in srgb, currentColor 50%, transparent); }
-.sf-room p::after { content: ""; position: absolute; top: -0.9rem; left: -1.775rem; right: -1.775rem; height: 1.8rem; background: radial-gradient(circle closest-side, var(--color-surface) 97%, transparent) left / 1.8rem 1.8rem no-repeat, radial-gradient(circle closest-side, var(--color-surface) 97%, transparent) right / 1.8rem 1.8rem no-repeat; }
+.sf-room p { position: relative; margin-top: 0.75rem; padding-top: 1.5rem; font: 1.6875rem / 1.5 var(--font-hand); }
 .sf-red { background: var(--color-curtain); color: var(--color-ink); }
 .sf-gold { background: var(--color-accent); color: var(--color-canvas); }
 .sf-cream { background: var(--color-ink); color: var(--color-canvas); }
