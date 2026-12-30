@@ -4,24 +4,10 @@ import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 export function playSpecials(page: Element, still = false) {
   // Letters only appear, so this one stays when less motion is asked for.
   typeTagline(page);
-  fadeHint(page);
   if (still) return;
   correctPunchline(page);
   flyPlane(page);
   chaseBulbs(page);
-}
-
-/** "Tear along the story" fades as soon as the reader scrolls, before it slides under the header. */
-function fadeHint(page: Element) {
-  const hint = page.querySelector(".sf-hint");
-  if (!hint) return;
-
-  gsap.to(hint, {
-    opacity: 0,
-    ease: "none",
-    // On a small screen the line starts below the fold, so it waits until it is seen.
-    scrollTrigger: { trigger: hint, start: "clamp(top 75%)", end: "+=120", scrub: true },
-  });
 }
 
 /** The slogan of a case appears letter by letter, like a title card. */
