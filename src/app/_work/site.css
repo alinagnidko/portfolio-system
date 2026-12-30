@@ -46,6 +46,12 @@
 .sf-page dl { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; font-size: 1.125rem; }
 .sf-page dt { font-size: 0.9375rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-curtain); }
 .sf-page dt + dd + dt { margin-top: 1.25rem; }
+/* The caret of the typewriter, after the letter typed last */
+.sf-caret::after { content: ""; position: absolute; top: 0.1em; bottom: 0.1em; left: 100%; width: 2px; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .sf-caret::after { animation: sf-blink 0.8s steps(1) infinite; }
+}
+@keyframes sf-blink { 50% { opacity: 0; } }
 .sf-page mark { padding: 0.125rem 0.5rem; background: color-mix(in srgb, var(--color-accent) 45%, transparent); color: inherit; box-decoration-break: clone; }
 .sf-cut { margin-top: 2.5rem; font-size: 1rem; text-align: right; }
 @media (min-width: 48rem) {

@@ -6,8 +6,48 @@ export function playSpecials(page: Element, still = false) {
   typeTagline(page);
   if (still) return;
   correctPunchline(page);
+  typeScript(page);
   flyPlane(page);
   chaseBulbs(page);
+}
+
+/** The page of the script is typed line by line, with a caret, when it comes into view. */
+function typeScript(page: Element) {
+  const sheet = page.querySelector(".sf-page");
+  if (!sheet) return;
+
+  let caret: Element | undefined;
+  const moveCaret = (next?: Element) => {
+    caret?.classList.remove("sf-caret");
+    next?.classList.add("sf-caret");
+    caret = next;
+  };
+  const typing = gsap.timeline({
+    scrollTrigger: { trigger: sheet, start: "top 60%", once: true },
+    onComplete: () => moveCaret(),
+  });
+
+  sheet.querySelectorAll(".sf-slug > span:first-child, .sf-direction, dt, dd, .sf-cut").forEach((line) => {
+    const { chars } = SplitText.create(line, { type: "words,chars" });
+    typing.from(
+      chars,
+      {
+        opacity: 0,
+        duration: 0.01,
+        stagger: {
+          each: 0.03,
+          onStart(this: gsap.core.Tween) {
+            moveCaret(this.targets<Element>()[0]);
+          },
+        },
+      },
+      // A short breath before the next line, as on a typewriter.
+      "+=0.12",
+    );
+    // The marker goes over an answer only when its typing starts.
+    const mark = line.querySelector("mark");
+    if (mark) typing.from(mark, { backgroundColor: "transparent", duration: 0.2 }, "<");
+  });
 }
 
 /** The slogan of a case appears letter by letter, like a title card. */

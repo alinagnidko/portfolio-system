@@ -84,7 +84,6 @@ const scenes: Scene[] = [
   // The case about this site
   { items: ".sf-why > *", from: rise, stagger: 0.14 },
   { items: ".sf-page", from: { opacity: 0, y: 72, rotation: -2 }, block: ".sf-idea" },
-  { items: ".sf-page dl > div", from: rise, stagger: 0.3 },
   { items: ".sf-speaks > h2", ...frame },
   { items: ".sf-speaks li", from: deal, stagger: 0.18 },
   { items: ".sf-show", from: { opacity: 0, scale: 0.94 } },
