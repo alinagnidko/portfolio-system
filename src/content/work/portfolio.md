@@ -2,7 +2,7 @@
 title: The portfolio
 role: UX/UI, designed solo
 year: 2026
-order: 4
+order: 1
 tags:
   - Desktop & mobile
   - Portfolio website
