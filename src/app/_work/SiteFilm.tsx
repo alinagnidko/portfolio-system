@@ -107,17 +107,17 @@ export function SiteFilm({ number, others }: SiteFilmProps) {
         <ul>
           {rooms.map((room) => (
             <li key={room.name}>
-              <div className={`sf-room ${room.tone}`}>
+              <Link href={`/#${room.image}`} className={`sf-room ${room.tone}`}>
                 <Image
                   src={`${shots}/${room.image}.png`}
-                  alt={`The “${room.name}” part of the site`}
+                  alt=""
                   width={room.size[0]}
                   height={room.size[1]}
                   sizes="18rem"
                 />
                 <h3>{room.name}</h3>
                 <p>{room.note}</p>
-              </div>
+              </Link>
             </li>
           ))}
         </ul>

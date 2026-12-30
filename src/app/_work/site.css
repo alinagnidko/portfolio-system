@@ -63,7 +63,13 @@
 .sf-speaks li:nth-child(2) .sf-room { rotate: -4deg; }
 .sf-speaks li:nth-child(3) .sf-room { rotate: 3deg; }
 .sf-speaks li:nth-child(4) .sf-room { rotate: -5deg; }
-.sf-room { position: relative; overflow: hidden; padding: 0.875rem 0.875rem 1.5rem; border-radius: 14px; }
+.sf-room { display: block; position: relative; overflow: hidden; padding: 0.875rem 0.875rem 1.5rem; border-radius: 14px; }
+.sf-room:hover { box-shadow: 0 20px 40px rgb(0 0 0 / 0.55); }
+.sf-room:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sf-room { transition: translate 0.25s ease, box-shadow 0.25s ease; }
+  .sf-room:hover, .sf-room:focus-visible { translate: 0 -0.75rem; }
+}
 .sf-room img { width: 100%; height: auto; border-radius: 7px; background: var(--color-surface); }
 .sf-room h3 { margin-top: 1.25rem; font: 700 2rem var(--font-display); text-transform: uppercase; }
 .sf-room p { position: relative; margin-top: 0.75rem; padding-top: 1.5rem; font: 1.6875rem var(--font-hand); }
