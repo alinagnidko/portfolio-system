@@ -35,14 +35,14 @@ function typeScript(page: Element) {
         opacity: 0,
         duration: 0.01,
         stagger: {
-          each: 0.03,
+          each: 0.015,
           onStart(this: gsap.core.Tween) {
             moveCaret(this.targets<Element>()[0]);
           },
         },
       },
       // A short breath before the next line, as on a typewriter.
-      "+=0.12",
+      "+=0.06",
     );
     // The marker goes over an answer only when its typing starts.
     const mark = line.querySelector("mark");
