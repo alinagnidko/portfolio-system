@@ -72,7 +72,7 @@
 
 /* The premiere */
 .sf-premiere { display: flex; justify-content: center; padding: 3rem 1rem; background: var(--color-canvas); }
-.sf-show { display: flex; flex-direction: column; width: min(100%, 78rem); overflow: hidden; border: 2px solid var(--color-accent); border-radius: 20px; background: var(--color-board); }
+.sf-show { display: flex; flex-direction: column; width: min(100%, 78rem); border: 2px solid var(--color-accent); border-radius: 20px; background: var(--color-board); }
 .sf-big { align-self: center; width: calc(100% - 2rem); height: auto; margin: 1rem; border-radius: 10px; }
 .sf-side { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem; padding: 2rem 1rem; border-top: 2px dashed var(--color-accent); }
 .sf-side img { width: 9.375rem; height: auto; border-radius: 18px; }
@@ -83,8 +83,9 @@
   .sf-big { flex: 1; min-width: 0; width: auto; margin: 2.375rem; }
   .sf-side { width: 21%; border-top: 0; border-left: 2px dashed var(--color-accent); }
   .sf-side::before, .sf-side::after { content: ""; position: absolute; left: -1.3125rem; width: 2.5rem; height: 2.5rem; border: 2px solid var(--color-accent); border-radius: 50%; background: var(--color-canvas); }
-  .sf-side::before { top: -1.375rem; }
-  .sf-side::after { bottom: -1.375rem; }
+  /* The notches cut through the frame: each circle sits on the outer edge and only its inner half is drawn */
+  .sf-side::before { top: calc(-1.25rem - 2px); clip-path: inset(50% 0 0); }
+  .sf-side::after { bottom: calc(-1.25rem - 2px); clip-path: inset(0 0 50%); }
 }
 
 /* End credits */
