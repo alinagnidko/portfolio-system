@@ -27,8 +27,15 @@ function typeScript(page: Element) {
     onComplete: () => moveCaret(),
   });
 
-  sheet.querySelectorAll(".sf-slug > span:first-child, .sf-direction, dt, dd, .sf-cut").forEach((line) => {
+  sheet.querySelectorAll<HTMLElement>(".sf-slug > span:first-child, .sf-direction, dt, dd, .sf-cut").forEach((line) => {
     const { chars } = SplitText.create(line, { type: "words,chars" });
+    // The marker of an answer is drawn behind the line while it is typed, up to the last letter.
+    const mark = line.querySelector("mark");
+    const color = mark ? getComputedStyle(mark).backgroundColor : "";
+    if (mark) {
+      gsap.set(mark, { backgroundColor: "transparent" });
+      gsap.set(line, { backgroundImage: "none", backgroundRepeat: "no-repeat" });
+    }
     typing.from(
       chars,
       {
@@ -37,17 +44,37 @@ function typeScript(page: Element) {
         stagger: {
           each: 0.015,
           onStart(this: gsap.core.Tween) {
-            moveCaret(this.targets<Element>()[0]);
+            const letter = this.targets<Element>()[0];
+            moveCaret(letter);
+            if (mark?.contains(letter)) paintMarker(line, mark, letter, color);
           },
         },
       },
       // A short breath before the next line, as on a typewriter.
       "+=0.06",
     );
-    // The marker goes over an answer only when its typing starts.
-    const mark = line.querySelector("mark");
-    if (mark) typing.from(mark, { backgroundColor: "transparent", duration: 0.2 }, "<");
+    // Typed: the marker goes back to the styles, so it follows the window again.
+    if (mark) {
+      typing.call(() => {
+        line.style.backgroundImage = "none";
+        mark.style.backgroundColor = "";
+      });
+    }
   });
+}
+
+/** Covers the marked text up to this letter: the rows above in full, its own row as far as the letter. */
+function paintMarker(line: HTMLElement, mark: Element, letter: Element, color: string) {
+  const box = line.getBoundingClientRect();
+  const last = letter.getBoundingClientRect();
+  const middle = last.top + last.height / 2;
+  const rows = Array.from(mark.getClientRects()).filter((row) => row.top < middle);
+
+  line.style.backgroundImage = rows.map(() => `linear-gradient(${color}, ${color})`).join();
+  line.style.backgroundSize = rows
+    .map((row) => `${row.bottom < middle ? row.width : last.right - row.left}px ${row.height}px`)
+    .join();
+  line.style.backgroundPosition = rows.map((row) => `${row.left - box.left}px ${row.top - box.top}px`).join();
 }
 
 /** The slogan of a case appears letter by letter, like a title card. */
