@@ -93,15 +93,31 @@ const scenes: Scene[] = [
 ];
 
 /**
- * The scroll position at which the top of the block reaches this share of the window height. It is
- * below zero for a block already there when the page opens, so its scene plays at once. A block at
- * the very end of the page, which cannot climb that high, plays when the page is scrolled down.
+ * The scroll position at which the top of the block reaches this share of the window height. A block
+ * on the first screen gets a position below zero, so its scene plays as soon as the page opens. A
+ * block at the very end of the page, which cannot climb that high, plays when the page is scrolled down.
  */
 function when(block: Element, share: number) {
   return () => {
-    const position = block.getBoundingClientRect().top + window.scrollY - window.innerHeight * share;
-    return Math.min(position, ScrollTrigger.maxScroll(window) - 1);
+    const top = block.getBoundingClientRect().top + window.scrollY;
+    if (top < window.innerHeight) return -1;
+    return Math.min(top - window.innerHeight * share, ScrollTrigger.maxScroll(window) - 1);
   };
+}
+
+/**
+ * Elements standing side by side make one row. Each row waits for the scroll on its own, so in a
+ * column the lower cards do not play before they are on screen.
+ */
+function rows(targets: HTMLElement[]) {
+  const found: { top: number; items: HTMLElement[] }[] = [];
+  for (const item of targets) {
+    const { top } = item.getBoundingClientRect();
+    const row = found.find((one) => Math.abs(one.top - top) < 80);
+    if (row) row.items.push(item);
+    else found.push({ top, items: [item] });
+  }
+  return found.map((row) => row.items);
 }
 
 /**
@@ -115,20 +131,21 @@ export function playScenes(page: Element, still = false) {
     const targets = Array.from(page.querySelectorAll<HTMLElement>(items));
     if (targets.length === 0) continue;
 
-    const vars: gsap.TweenVars = {
-      duration: from.duration ?? 0.8,
-      ease: from.ease ?? "power3.out",
-      stagger,
-      // Gives the elements back to their styles, so hover and tilt work as before.
-      clearProps: "transform,translate,rotate,scale,opacity,filter,clipPath",
-      scrollTrigger: {
-        trigger: (block && page.querySelector(block)) || targets[0],
-        start: when((block && page.querySelector(block)) || targets[0], 0.85),
-        once: true,
-      },
-    };
-    if (to) gsap.fromTo(targets, from, { ...to, ...vars });
-    else gsap.from(targets, { ...from, ...vars });
+    // A scene with its own block plays as a whole; otherwise row by row.
+    const own = block ? page.querySelector(block) : null;
+    for (const group of own ? [targets] : rows(targets)) {
+      const trigger = own ?? group[0];
+      const vars: gsap.TweenVars = {
+        duration: from.duration ?? 0.8,
+        ease: from.ease ?? "power3.out",
+        stagger,
+        // Gives the elements back to their styles, so hover and tilt work as before.
+        clearProps: "transform,translate,rotate,scale,opacity,filter,clipPath",
+        scrollTrigger: { trigger, start: when(trigger, 0.7), once: true },
+      };
+      if (to) gsap.fromTo(group, from, { ...to, ...vars });
+      else gsap.from(group, { ...from, ...vars });
+    }
   }
 
   // The last frame of every page: "The end".
